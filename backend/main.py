@@ -1,0 +1,119 @@
+from contextlib import asynccontextmanager
+
+from fastapi import FastAPI, HTTPException, Request
+from mcp.server.fastmcp import Context, FastMCP
+from starlette.concurrency import run_in_threadpool
+from starlette.routing import Route
+from pydantic import BaseModel, Field, PositiveInt
+from typing import Annotated
+from .commerce import Cart, Restrictions, Results, cart_for, search
+from sqlalchemy import text
+
+from .auth import principal, router
+from .db import engine
+
+mcp = FastMCP("Twiggy Genie", stateless_http=True, streamable_http_path="/mcp")
+transport = mcp.streamable_http_app()
+
+
+@asynccontextmanager
+async def lifespan(app):
+    async with mcp.session_manager.run():
+        yield
+
+
+class AuthenticatedMCP:
+    async def __call__(self, scope, receive, send):
+        request = Request(scope)
+        request.state.user_id = await run_in_threadpool(principal, request)
+        await transport(scope, receive, send)
+
+
+app = FastAPI(lifespan=lifespan)
+app.include_router(router)
+app.router.routes.append(Route("/mcp", AuthenticatedMCP()))
+
+
+class Dish(BaseModel):
+    id: str
+    restaurant_id: str
+    name: str
+    veg_type: str
+    jain_friendly: bool
+    spice_level: int
+    allergens: list[str] | None
+    price: int
+    prep_minutes: int
+    rating: float
+
+
+class Menu(BaseModel):
+    restaurant_id: str
+    name: str
+    is_open: bool
+    open_hours: str
+    dishes: list[Dish]
+
+
+@app.get("/health")
+def health():
+    with engine.connect() as conn:
+        conn.execute(text("SELECT 1"))
+    return {"status": "ok"}
+
+
+@app.get("/api/restaurants/{restaurant_id}/menu")
+def load_menu(restaurant_id: str) -> Menu:
+    params = {"id": restaurant_id}
+    with engine.connect() as conn:
+        restaurant = conn.execute(text("""
+            SELECT id AS restaurant_id, name, is_open, open_hours
+            FROM restaurants WHERE id = :id
+        """), params).mappings().one_or_none()
+        if restaurant is None:
+            raise HTTPException(404, "Restaurant not found")
+        dishes = conn.execute(text("""
+            SELECT id, restaurant_id, name, veg_type, jain_friendly, spice_level,
+                   allergens, price, prep_minutes, rating
+            FROM dishes WHERE restaurant_id = :id ORDER BY id
+        """), params).mappings().all()
+        return Menu(**restaurant, dishes=dishes)
+
+
+@mcp.tool()
+async def get_menu(restaurant_id: str) -> Menu:
+    """Return the restaurant's full catalogue, availability and whole INR prices."""
+    return await run_in_threadpool(load_menu, restaurant_id)
+
+
+@mcp.tool()
+async def search_restaurants(
+    ctx: Context, query: str = "", cuisine: str = "", max_price: PositiveInt | None = None,
+    max_spice: Annotated[int, Field(ge=1, le=5)] | None = None,
+    max_eta_minutes: PositiveInt | None = None, restrictions: Restrictions | None = None,
+    lat: Annotated[float, Field(ge=-90, le=90)] | None = None,
+    lng: Annotated[float, Field(ge=-180, le=180)] | None = None,
+) -> Results:
+    """Search open restaurants in your profile city by name, cuisine or dish.
+    Returns the cheapest qualifying dish per restaurant. Pass any additional
+    restrictions again when adding. Prices are per dish in INR.
+    """
+    return await run_in_threadpool(search, ctx.request_context.request.state.user_id,
+                                   query, cuisine, max_price, max_spice, max_eta_minutes,
+                                   restrictions, lat, lng)
+
+
+@mcp.tool()
+async def add_to_cart(ctx: Context, dish_id: str, quantity: PositiveInt = 1,
+                      restrictions: Restrictions | None = None) -> Cart:
+    """Increment quantity in your single-restaurant cart. Successful adds retain
+    stricter restrictions for the cart. Rejected changes leave it unchanged.
+    """
+    return await run_in_threadpool(cart_for, ctx.request_context.request.state.user_id,
+                                   dish_id, quantity, restrictions)
+
+
+@mcp.tool()
+async def view_cart(ctx: Context) -> Cart:
+    """Read your cart at current INR prices, including any eligibility issues."""
+    return await run_in_threadpool(cart_for, ctx.request_context.request.state.user_id)
