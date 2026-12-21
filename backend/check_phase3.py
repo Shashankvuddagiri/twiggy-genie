@@ -1,5 +1,6 @@
 """Live MCP integration tests. Each run creates fresh local eval users."""
 import asyncio
+import os
 from contextlib import asynccontextmanager
 
 import httpx
@@ -8,13 +9,13 @@ from mcp.client.streamable_http import streamable_http_client
 
 from .check_phase2 import PROFILE, bearer
 
-BASE = "http://127.0.0.1:8013"
+BASE = os.getenv("TWIGGY_TEST_URL", "http://127.0.0.1:8013")
 
 
 @asynccontextmanager
-async def session(headers):
+async def session(headers, base=BASE):
     async with httpx.AsyncClient(headers=headers, timeout=30) as http:
-        async with streamable_http_client(BASE + "/mcp", http_client=http) as (read, write, _):
+        async with streamable_http_client(base + "/mcp", http_client=http) as (read, write, _):
             async with ClientSession(read, write) as client:
                 await client.initialize()
                 yield client

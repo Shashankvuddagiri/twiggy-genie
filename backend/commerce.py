@@ -143,46 +143,50 @@ def search(uid, query, cuisine, max_price, max_spice, max_eta_minutes, restricti
 
 def cart_for(uid, dish_id=None, quantity=1, restrictions=None):
     with engine.begin() as conn:
-        city, rules, extra, revision = policy(conn, uid, restrictions)
-        counts = dict(conn.execute(text("""
-            SELECT dish_id,quantity FROM cart_items WHERE user_id=:id
-        """), {"id": uid}).tuples().all())
-        if dish_id is not None:
-            counts[dish_id] = counts.get(dish_id, 0) + quantity
-        items, issues, restaurants = [], [], set()
-        if counts:
-            rows = conn.execute(text(CATALOGUE + """
-                WHERE d.id = ANY(:ids) ORDER BY d.id FOR SHARE OF d,r
-            """), {"ids": list(counts)})
-            for d in rows:
-                restaurants.add(d.restaurant_id)
-                reason = conflict(d, rules)
-                if reason:
-                    issues.append(f"{d.id}: {reason}")
-                if city != d.city.lower():
-                    issues.append("Restaurant outside delivery city")
-                items.append(Line(dish_id=d.id, name=d.name, price=d.price,
-                                  quantity=counts[d.id], subtotal=d.price * counts[d.id]))
-            if len(items) != len(counts):
-                raise ValueError("Unknown dish ID")
-            if len(restaurants) > 1:
-                raise ValueError("Choose dishes from one restaurant")
-        total = sum(item.subtotal for item in items)
-        if total > rules.budget:
-            issues.append(f"Budget exceeded: INR {total} > {rules.budget}")
-        if dish_id is not None:
-            if issues:
-                raise ValueError("; ".join(issues))
-            revision += 1
-            conn.execute(text("""
-                INSERT INTO carts(user_id,revision,diet,allergens,budget)
-                VALUES (:uid,:revision,:diet,:allergens,:budget)
-                ON CONFLICT(user_id) DO UPDATE SET revision=excluded.revision,
-                    diet=excluded.diet, allergens=excluded.allergens, budget=excluded.budget
-            """), dict(uid=uid, revision=revision, **extra.model_dump()))
-            conn.execute(text("""
-                INSERT INTO cart_items(user_id,dish_id,quantity) VALUES (:uid,:dish,:qty)
-                ON CONFLICT(user_id,dish_id) DO UPDATE SET quantity=excluded.quantity
-            """), dict(uid=uid, dish=dish_id, qty=counts[dish_id]))
-        return Cart(restaurant_id=next(iter(restaurants), None), items=items, total=total,
-                    budget=rules.budget, revision=revision, issues=issues)
+        return cart_in_transaction(conn, uid, dish_id, quantity, restrictions)
+
+
+def cart_in_transaction(conn, uid, dish_id=None, quantity=1, restrictions=None):
+    city, rules, extra, revision = policy(conn, uid, restrictions)
+    counts = dict(conn.execute(text("""
+        SELECT dish_id,quantity FROM cart_items WHERE user_id=:id
+    """), {"id": uid}).tuples().all())
+    if dish_id is not None:
+        counts[dish_id] = counts.get(dish_id, 0) + quantity
+    items, issues, restaurants = [], [], set()
+    if counts:
+        rows = conn.execute(text(CATALOGUE + """
+            WHERE d.id = ANY(:ids) ORDER BY d.id FOR SHARE OF d,r
+        """), {"ids": list(counts)})
+        for d in rows:
+            restaurants.add(d.restaurant_id)
+            reason = conflict(d, rules)
+            if reason:
+                issues.append(f"{d.id}: {reason}")
+            if city != d.city.lower():
+                issues.append("Restaurant outside delivery city")
+            items.append(Line(dish_id=d.id, name=d.name, price=d.price,
+                              quantity=counts[d.id], subtotal=d.price * counts[d.id]))
+        if len(items) != len(counts):
+            raise ValueError("Unknown dish ID")
+        if len(restaurants) > 1:
+            raise ValueError("Choose dishes from one restaurant")
+    total = sum(item.subtotal for item in items)
+    if total > rules.budget:
+        issues.append(f"Budget exceeded: INR {total} > {rules.budget}")
+    if dish_id is not None:
+        if issues:
+            raise ValueError("; ".join(issues))
+        revision += 1
+        conn.execute(text("""
+            INSERT INTO carts(user_id,revision,diet,allergens,budget)
+            VALUES (:uid,:revision,:diet,:allergens,:budget)
+            ON CONFLICT(user_id) DO UPDATE SET revision=excluded.revision,
+                diet=excluded.diet, allergens=excluded.allergens, budget=excluded.budget
+        """), dict(uid=uid, revision=revision, **extra.model_dump()))
+        conn.execute(text("""
+            INSERT INTO cart_items(user_id,dish_id,quantity) VALUES (:uid,:dish,:qty)
+            ON CONFLICT(user_id,dish_id) DO UPDATE SET quantity=excluded.quantity
+        """), dict(uid=uid, dish=dish_id, qty=counts[dish_id]))
+    return Cart(restaurant_id=next(iter(restaurants), None), items=items, total=total,
+                budget=rules.budget, revision=revision, issues=issues)

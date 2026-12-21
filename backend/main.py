@@ -1,4 +1,6 @@
 from contextlib import asynccontextmanager
+from uuid import UUID
+from .checkout import Placement, Preview, place, preview
 
 from fastapi import FastAPI, HTTPException, Request
 from mcp.server.fastmcp import Context, FastMCP
@@ -117,3 +119,21 @@ async def add_to_cart(ctx: Context, dish_id: str, quantity: PositiveInt = 1,
 async def view_cart(ctx: Context) -> Cart:
     """Read your cart at current INR prices, including any eligibility issues."""
     return await run_in_threadpool(cart_for, ctx.request_context.request.state.user_id)
+
+
+@mcp.tool()
+async def preview_order(ctx: Context) -> Preview:
+    """Show the current cart, payable INR, delivery details and expiry to the user.
+    The client must wait for a subsequent affirmative reply before calling place_order.
+    """
+    return await run_in_threadpool(preview, ctx.request_context.request.state.user_id)
+
+
+@mcp.tool()
+async def place_order(ctx: Context, confirmation_id: UUID, confirmed: bool) -> Placement:
+    """Only send true after the user explicitly approves the displayed preview.
+    The client gathers consent. For SECOND_APPROVAL_REQUIRED show the total again,
+    wait for another affirmative user reply and use the new confirmation_id.
+    """
+    return await run_in_threadpool(place, ctx.request_context.request.state.user_id,
+                                   confirmation_id, confirmed)

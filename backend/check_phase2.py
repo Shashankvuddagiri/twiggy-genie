@@ -1,12 +1,13 @@
 """Live integration checks. Creates test accounts on the local server."""
 import asyncio
+import os
 from secrets import token_hex
 
 import httpx
 from mcp import ClientSession
 from mcp.client.streamable_http import streamable_http_client
 
-BASE = "http://127.0.0.1:8012"
+BASE = os.getenv("TWIGGY_TEST_URL", "http://127.0.0.1:8012")
 PROFILE = dict(diet="veg", allergens=["peanut"], city="Bengaluru", budget=500)
 
 

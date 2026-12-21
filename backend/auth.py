@@ -121,4 +121,5 @@ def replace_profile(data: Profile, uid: UUID = Depends(principal)) -> Account:
             UPDATE users SET address=:address,city=:city,diet=:diet,
                 allergens=:allergens,budget=:budget WHERE id=:id
         """), {"id": uid, **data.model_dump()})
+        conn.execute(text("UPDATE carts SET revision=revision+1 WHERE user_id=:id"), {"id": uid})
     return Account(id=uid, **data.model_dump())
