@@ -18,17 +18,17 @@ if (!(Test-Path .env)) {
 docker compose up -d --wait db
 .venv/Scripts/python -m alembic upgrade head
 .venv/Scripts/python -m backend.seed
-.venv/Scripts/python -m uvicorn backend.main:app --port 8015
+.venv/Scripts/python -m uvicorn backend.main:app --port 8018
 ```
 
 PostgreSQL listens on localhost port 55432. Keep the generated password for the lifetime of the Docker volume. The seed command can be repeated safely. It updates records by their original catalogue IDs.
 
 ## Explore the API
 
-Open [Swagger UI](http://127.0.0.1:8015/docs) or try the following in a second PowerShell terminal.
+Open [Swagger UI](http://127.0.0.1:8018/docs) or try the following in a second PowerShell terminal.
 
 ```powershell
-$base = 'http://127.0.0.1:8015'
+$base = 'http://127.0.0.1:8018'
 Invoke-RestMethod "$base/health"
 $menu = Invoke-RestMethod "$base/api/restaurants/R001/menu"
 $menu.dishes.Count
@@ -52,9 +52,32 @@ Invoke-RestMethod "$base/api/profile" -Headers $headers
 
 Use `PUT /api/profile` to replace the profile, including the address if you want to retain it. Supported diets are veg, jain, eggetarian and nonveg. Budgets are positive whole INR amounts.
 
+## Chat with Genie
+
+Genie uses a local scikit-learn linear SVM trained on short intent examples, word and character patterns for food constraints, and explicit checkout rules. It supports a limited English ordering vocabulary. It does not require a hosted model or API key. Keep one Uvicorn worker listening on loopback. Chat connects to the same server's authenticated MCP endpoint with the caller's bearer token.
+
+Use the PowerShell session and headers above. This example stops at the preview.
+
+```powershell
+function Send-GenieTurn($Message, $ReplyTo = $null) {
+    $json = @{ message = $Message; reply_to = $ReplyTo } | ConvertTo-Json
+    Invoke-RestMethod "$base/api/chat" -Method Post -Headers $headers -ContentType application/json -Body $json
+}
+$offer = Send-GenieTurn 'Find a dosa under 400'
+$offer.message
+$cart = Send-GenieTurn 'add it'
+$cart.message
+$preview = Send-GenieTurn 'checkout'
+$preview.message
+```
+
+After reviewing the preview, an affirmative turn such as `Send-GenieTurn 'yes' $preview.id` places the simulated order or requests a second approval. For a second approval, show the new prompt and use its ID only after another affirmative reply. The chat response ID is distinct from the private MCP confirmation ID. Try “track my order” or “cancel my order” after placement.
+
+Use `POST /api/chat?stream=true` for newline-delimited JSON with tool_start and tool_end events for actual calls followed by a reply. Conversation context is local to a bearer session and expires after 30 minutes of inactivity or a restart. Database carts and orders persist. After a restart, request a fresh checkout preview.
+
 ## MCP tools
 
-Connect a Streamable HTTP client to `http://127.0.0.1:8015/mcp`. Include `Authorization: Bearer <token>` on every request.
+Connect a Streamable HTTP client to `http://127.0.0.1:8018/mcp`. Include `Authorization: Bearer <token>` on every request.
 
 | Tool | Example arguments | Result |
 | --- | --- | --- |
@@ -89,17 +112,20 @@ For live updates, send an authenticated GET to `/api/orders/{order_id}/events` w
 
 ## Run integration checks
 
-With the server running on port 8015, run these commands from the repository root in a second terminal. Use a local test database because the live checks create users, carts and orders. The checkout check also sets one test preview to expired in the same database.
+With the server running on port 8018, run these commands from the repository root in a second terminal. Use a local test database because the live checks create users, carts and orders. The checkout check also sets one test preview to expired in the same database.
 
 ```powershell
 .venv/Scripts/python -m backend.check
-$env:TWIGGY_TEST_URL='http://127.0.0.1:8015'
+$env:TWIGGY_TEST_URL='http://127.0.0.1:8018'
 .venv/Scripts/python -m backend.check_phase2
 .venv/Scripts/python -m backend.check_phase3
 .venv/Scripts/python -m backend.check_phase4
 .venv/Scripts/python -m backend.check_phase5
+.venv/Scripts/python -u -m evals.check_genie
 ```
 
 The checks compare stored records with the source catalogue and exercise authentication, MCP discovery, menu retrieval, search filters, cart isolation concurrent budget enforcement, checkout and order ownership. The tracking test follows a full delivery cycle and verifies the event stream and concurrent cancellation.
+
+The chat runner sends all 40 supplied first turns with separate accounts, defaulting missing budgets to INR 2,000. It writes measured latency, tool names, reply text and first-turn checks to `evals/genie_results.json`. The checks cover routing, clarification and selected catalogue constraints. They allow a no-match response and do not measure complete order success. Separate multi-turn tests cover approvals, edits, cancellation and isolation. Hosted model usage and cost are zero. Local compute costs are excluded.
 
 Stop Uvicorn with Ctrl+C and stop PostgreSQL with `docker compose stop db`.

@@ -108,7 +108,8 @@ CATALOGUE = """
 """
 
 
-def search(uid, query, cuisine, max_price, max_spice, max_eta_minutes, restrictions, lat, lng):
+def search(uid, query, cuisine, max_price, max_spice, max_eta_minutes, restrictions, lat, lng,
+           min_spice=None, quantity=1):
     with engine.begin() as conn:
         city, rules, _, _ = policy(conn, uid, restrictions)
         if (lat is None) != (lng is None):
@@ -119,10 +120,12 @@ def search(uid, query, cuisine, max_price, max_spice, max_eta_minutes, restricti
         rows = conn.execute(text(CATALOGUE + """
             WHERE lower(r.city)=:city AND r.is_open AND d.price <= :price
             ORDER BY r.rating DESC, r.id, d.price, d.id
-        """), {"city": city, "price": min(max_price or rules.budget, rules.budget)})
+        """), {"city": city, "price": min(max_price or rules.budget, rules.budget // quantity)})
         matches = {}
         for d in rows:
             if d.restaurant_id in matches or conflict(d, rules):
+                continue
+            if min_spice and d.spice_level < min_spice:
                 continue
             if cuisine and cuisine.casefold() not in d.cuisine.casefold():
                 continue
@@ -141,18 +144,20 @@ def search(uid, query, cuisine, max_price, max_spice, max_eta_minutes, restricti
                        eta_basis="city estimate" if lat is None else "coordinates")
 
 
-def cart_for(uid, dish_id=None, quantity=1, restrictions=None):
+def cart_for(uid, dish_id=None, quantity=1, restrictions=None, set_quantity=False):
     with engine.begin() as conn:
-        return cart_in_transaction(conn, uid, dish_id, quantity, restrictions)
+        return cart_in_transaction(conn, uid, dish_id, quantity, restrictions, set_quantity)
 
 
-def cart_in_transaction(conn, uid, dish_id=None, quantity=1, restrictions=None):
+def cart_in_transaction(conn, uid, dish_id=None, quantity=1, restrictions=None, set_quantity=False):
     city, rules, extra, revision = policy(conn, uid, restrictions)
     counts = dict(conn.execute(text("""
         SELECT dish_id,quantity FROM cart_items WHERE user_id=:id
     """), {"id": uid}).tuples().all())
     if dish_id is not None:
-        counts[dish_id] = counts.get(dish_id, 0) + quantity
+        if set_quantity and dish_id not in counts:
+            raise ValueError("Select an item already in the cart")
+        counts[dish_id] = quantity if set_quantity else counts.get(dish_id, 0) + quantity
     items, issues, restaurants = [], [], set()
     if counts:
         rows = conn.execute(text(CATALOGUE + """

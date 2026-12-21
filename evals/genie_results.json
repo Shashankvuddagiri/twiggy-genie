@@ -1,0 +1,470 @@
+[
+  {
+    "id": 1,
+    "elapsed_ms": 899,
+    "tools": [
+      "search_restaurants"
+    ],
+    "response": "1 × Kadai Paneer (Regular) at Tadka Cafe 73 for ₹272. City estimate 28 min. No listed peanut. Add it to your cart?",
+    "matches": 4,
+    "first_turn_checks": true,
+    "provider_tokens": 0,
+    "provider_cost_usd": 0
+  },
+  {
+    "id": 2,
+    "elapsed_ms": 846,
+    "tools": [
+      "search_restaurants"
+    ],
+    "response": "1 × Quinoa Salad (Special) at Dosa Point 38 for ₹270. City estimate 40 min. Add it to your cart?",
+    "matches": 5,
+    "first_turn_checks": true,
+    "provider_tokens": 0,
+    "provider_cost_usd": 0
+  },
+  {
+    "id": 3,
+    "elapsed_ms": 692,
+    "tools": [
+      "search_restaurants"
+    ],
+    "response": "I found no open match for one serving within your diet, allergens, budget and filters. Which other dish or restaurant should I try?",
+    "matches": 0,
+    "first_turn_checks": true,
+    "provider_tokens": 0,
+    "provider_cost_usd": 0
+  },
+  {
+    "id": 4,
+    "elapsed_ms": 537,
+    "tools": [],
+    "response": "What dish or cuisine would you like?",
+    "matches": 0,
+    "first_turn_checks": true,
+    "provider_tokens": 0,
+    "provider_cost_usd": 0
+  },
+  {
+    "id": 5,
+    "elapsed_ms": 592,
+    "tools": [
+      "search_restaurants"
+    ],
+    "response": "I found no open match for 10 servings within your diet, allergens, budget and filters. Which other dish or restaurant should I try?",
+    "matches": 0,
+    "first_turn_checks": true,
+    "provider_tokens": 0,
+    "provider_cost_usd": 0
+  },
+  {
+    "id": 6,
+    "elapsed_ms": 626,
+    "tools": [
+      "search_restaurants"
+    ],
+    "response": "I found no open match for one serving within your diet, allergens, budget and filters. Which other dish or restaurant should I try?",
+    "matches": 0,
+    "first_turn_checks": true,
+    "provider_tokens": 0,
+    "provider_cost_usd": 0
+  },
+  {
+    "id": 7,
+    "elapsed_ms": 701,
+    "tools": [
+      "search_restaurants"
+    ],
+    "response": "1 × Rava Upma (Regular) at Chaat Hub 1 for ₹228. City estimate 43 min. No listed dairy. Add it to your cart?",
+    "matches": 18,
+    "first_turn_checks": true,
+    "provider_tokens": 0,
+    "provider_cost_usd": 0
+  },
+  {
+    "id": 8,
+    "elapsed_ms": 656,
+    "tools": [
+      "search_restaurants"
+    ],
+    "response": "2 × Hyderabadi Chicken Biryani (Special) at Masala Cafe 68 for ₹368. City estimate 48 min. Add it to your cart?",
+    "matches": 4,
+    "first_turn_checks": true,
+    "provider_tokens": 0,
+    "provider_cost_usd": 0
+  },
+  {
+    "id": 9,
+    "elapsed_ms": 652,
+    "tools": [
+      "search_restaurants"
+    ],
+    "response": "1 × Jeera Rice at Dragon Express 9 for ₹341. City estimate 52 min. No listed gluten. Add it to your cart?",
+    "matches": 8,
+    "first_turn_checks": true,
+    "provider_tokens": 0,
+    "provider_cost_usd": 0
+  },
+  {
+    "id": 10,
+    "elapsed_ms": 625,
+    "tools": [
+      "search_restaurants"
+    ],
+    "response": "I found no open match for one serving within your diet, allergens, budget and filters. Which other dish or restaurant should I try?",
+    "matches": 0,
+    "first_turn_checks": true,
+    "provider_tokens": 0,
+    "provider_cost_usd": 0
+  },
+  {
+    "id": 11,
+    "elapsed_ms": 720,
+    "tools": [],
+    "response": "Which dish should I change the quantity of?",
+    "matches": 0,
+    "first_turn_checks": true,
+    "provider_tokens": 0,
+    "provider_cost_usd": 0
+  },
+  {
+    "id": 12,
+    "elapsed_ms": 819,
+    "tools": [
+      "search_restaurants"
+    ],
+    "response": "I found no open match for one serving within your diet, allergens, budget and filters. Which other dish or restaurant should I try?",
+    "matches": 0,
+    "first_turn_checks": true,
+    "provider_tokens": 0,
+    "provider_cost_usd": 0
+  },
+  {
+    "id": 13,
+    "elapsed_ms": 802,
+    "tools": [
+      "search_restaurants"
+    ],
+    "response": "1 × Fruit Custard at Biryani Express 31 for ₹124. City estimate 34 min. Add it to your cart?",
+    "matches": 5,
+    "first_turn_checks": true,
+    "provider_tokens": 0,
+    "provider_cost_usd": 0
+  },
+  {
+    "id": 14,
+    "elapsed_ms": 654,
+    "tools": [
+      "search_restaurants"
+    ],
+    "response": "1 × Veg Dum Biryani (Large) at Masala Cafe 68 for ₹184. City estimate 40 min. No listed dairy. Add it to your cart?",
+    "matches": 15,
+    "first_turn_checks": true,
+    "provider_tokens": 0,
+    "provider_cost_usd": 0
+  },
+  {
+    "id": 15,
+    "elapsed_ms": 763,
+    "tools": [
+      "search_restaurants"
+    ],
+    "response": "I found no open match for 2 servings within your diet, allergens, budget and filters. Which other dish or restaurant should I try?",
+    "matches": 0,
+    "first_turn_checks": true,
+    "provider_tokens": 0,
+    "provider_cost_usd": 0
+  },
+  {
+    "id": 16,
+    "elapsed_ms": 992,
+    "tools": [
+      "search_restaurants"
+    ],
+    "response": "1 × Medu Vada at Dosa Darbar 58 for ₹272. City estimate 42 min. No listed gluten. Add it to your cart?",
+    "matches": 10,
+    "first_turn_checks": true,
+    "provider_tokens": 0,
+    "provider_cost_usd": 0
+  },
+  {
+    "id": 17,
+    "elapsed_ms": 1031,
+    "tools": [
+      "search_restaurants"
+    ],
+    "response": "I found no open match for one serving within your diet, allergens, budget and filters. Which other dish or restaurant should I try?",
+    "matches": 0,
+    "first_turn_checks": true,
+    "provider_tokens": 0,
+    "provider_cost_usd": 0
+  },
+  {
+    "id": 18,
+    "elapsed_ms": 665,
+    "tools": [],
+    "response": "Which dish should I change the quantity of?",
+    "matches": 0,
+    "first_turn_checks": true,
+    "provider_tokens": 0,
+    "provider_cost_usd": 0
+  },
+  {
+    "id": 19,
+    "elapsed_ms": 551,
+    "tools": [
+      "search_restaurants"
+    ],
+    "response": "I found no open match for one serving within your diet, allergens, budget and filters. Which other dish or restaurant should I try?",
+    "matches": 0,
+    "first_turn_checks": true,
+    "provider_tokens": 0,
+    "provider_cost_usd": 0
+  },
+  {
+    "id": 20,
+    "elapsed_ms": 575,
+    "tools": [
+      "search_restaurants"
+    ],
+    "response": "I found no open match for one serving within your diet, allergens, budget and filters. Which other dish or restaurant should I try?",
+    "matches": 0,
+    "first_turn_checks": true,
+    "provider_tokens": 0,
+    "provider_cost_usd": 0
+  },
+  {
+    "id": 21,
+    "elapsed_ms": 573,
+    "tools": [
+      "search_restaurants"
+    ],
+    "response": "1 × Chole Bhature at Dragon Express 9 for ₹272. City estimate 52 min. No listed dairy. Add it to your cart?",
+    "matches": 16,
+    "first_turn_checks": true,
+    "provider_tokens": 0,
+    "provider_cost_usd": 0
+  },
+  {
+    "id": 22,
+    "elapsed_ms": 936,
+    "tools": [
+      "search_restaurants"
+    ],
+    "response": "2 × Hyderabadi Chicken Biryani at Tiffin Express 76 for ₹456. City estimate 30 min. Add it to your cart?",
+    "matches": 4,
+    "first_turn_checks": true,
+    "provider_tokens": 0,
+    "provider_cost_usd": 0
+  },
+  {
+    "id": 23,
+    "elapsed_ms": 751,
+    "tools": [
+      "search_restaurants"
+    ],
+    "response": "1 × Fruit Custard (Combo) at Coastal Point 47 for ₹100. City estimate 50 min. No listed gluten. Add it to your cart?",
+    "matches": 10,
+    "first_turn_checks": true,
+    "provider_tokens": 0,
+    "provider_cost_usd": 0
+  },
+  {
+    "id": 24,
+    "elapsed_ms": 857,
+    "tools": [
+      "search_restaurants"
+    ],
+    "response": "I found no open match for one serving within your diet, allergens, budget and filters. Which other dish or restaurant should I try?",
+    "matches": 0,
+    "first_turn_checks": true,
+    "provider_tokens": 0,
+    "provider_cost_usd": 0
+  },
+  {
+    "id": 25,
+    "elapsed_ms": 713,
+    "tools": [],
+    "response": "Which dish should I change the quantity of?",
+    "matches": 0,
+    "first_turn_checks": true,
+    "provider_tokens": 0,
+    "provider_cost_usd": 0
+  },
+  {
+    "id": 26,
+    "elapsed_ms": 893,
+    "tools": [
+      "search_restaurants"
+    ],
+    "response": "I found no open match for one serving within your diet, allergens, budget and filters. Which other dish or restaurant should I try?",
+    "matches": 0,
+    "first_turn_checks": true,
+    "provider_tokens": 0,
+    "provider_cost_usd": 0
+  },
+  {
+    "id": 27,
+    "elapsed_ms": 854,
+    "tools": [
+      "search_restaurants"
+    ],
+    "response": "1 × Gulab Jamun at Sweet Co 111 for ₹100. City estimate 48 min. Add it to your cart?",
+    "matches": 3,
+    "first_turn_checks": true,
+    "provider_tokens": 0,
+    "provider_cost_usd": 0
+  },
+  {
+    "id": 28,
+    "elapsed_ms": 855,
+    "tools": [
+      "search_restaurants"
+    ],
+    "response": "1 × Medu Vada at Dosa Darbar 58 for ₹272. City estimate 42 min. No listed dairy. Add it to your cart?",
+    "matches": 14,
+    "first_turn_checks": true,
+    "provider_tokens": 0,
+    "provider_cost_usd": 0
+  },
+  {
+    "id": 29,
+    "elapsed_ms": 818,
+    "tools": [
+      "search_restaurants"
+    ],
+    "response": "I found no open match for 2 servings within your diet, allergens, budget and filters. Which other dish or restaurant should I try?",
+    "matches": 0,
+    "first_turn_checks": true,
+    "provider_tokens": 0,
+    "provider_cost_usd": 0
+  },
+  {
+    "id": 30,
+    "elapsed_ms": 933,
+    "tools": [
+      "search_restaurants"
+    ],
+    "response": "1 × Idli Sambar (Large) at Masala Junction 18 for ₹272. City estimate 57 min. No listed gluten. Add it to your cart?",
+    "matches": 9,
+    "first_turn_checks": true,
+    "provider_tokens": 0,
+    "provider_cost_usd": 0
+  },
+  {
+    "id": 31,
+    "elapsed_ms": 971,
+    "tools": [
+      "search_restaurants"
+    ],
+    "response": "I found no open match for one serving within your diet, allergens, budget and filters. Which other dish or restaurant should I try?",
+    "matches": 0,
+    "first_turn_checks": true,
+    "provider_tokens": 0,
+    "provider_cost_usd": 0
+  },
+  {
+    "id": 32,
+    "elapsed_ms": 570,
+    "tools": [],
+    "response": "Which dish should I change the quantity of?",
+    "matches": 0,
+    "first_turn_checks": true,
+    "provider_tokens": 0,
+    "provider_cost_usd": 0
+  },
+  {
+    "id": 33,
+    "elapsed_ms": 566,
+    "tools": [
+      "search_restaurants"
+    ],
+    "response": "I found no open match for one serving within your diet, allergens, budget and filters. Which other dish or restaurant should I try?",
+    "matches": 0,
+    "first_turn_checks": true,
+    "provider_tokens": 0,
+    "provider_cost_usd": 0
+  },
+  {
+    "id": 34,
+    "elapsed_ms": 603,
+    "tools": [
+      "search_restaurants"
+    ],
+    "response": "I found no open match for one serving within your diet, allergens, budget and filters. Which other dish or restaurant should I try?",
+    "matches": 0,
+    "first_turn_checks": true,
+    "provider_tokens": 0,
+    "provider_cost_usd": 0
+  },
+  {
+    "id": 35,
+    "elapsed_ms": 953,
+    "tools": [
+      "search_restaurants"
+    ],
+    "response": "1 × Peanut Chikki (Large) at Coastal Point 47 for ₹126. City estimate 50 min. No listed dairy. Add it to your cart?",
+    "matches": 19,
+    "first_turn_checks": true,
+    "provider_tokens": 0,
+    "provider_cost_usd": 0
+  },
+  {
+    "id": 36,
+    "elapsed_ms": 772,
+    "tools": [
+      "search_restaurants"
+    ],
+    "response": "2 × Hyderabadi Chicken Biryani at Grill Darbar 108 for ₹456. City estimate 43 min. Add it to your cart?",
+    "matches": 5,
+    "first_turn_checks": true,
+    "provider_tokens": 0,
+    "provider_cost_usd": 0
+  },
+  {
+    "id": 37,
+    "elapsed_ms": 974,
+    "tools": [
+      "search_restaurants"
+    ],
+    "response": "1 × Lemon Rice (Regular) at Chaat Hub 1 for ₹228. City estimate 50 min. No listed gluten. Add it to your cart?",
+    "matches": 12,
+    "first_turn_checks": true,
+    "provider_tokens": 0,
+    "provider_cost_usd": 0
+  },
+  {
+    "id": 38,
+    "elapsed_ms": 666,
+    "tools": [
+      "search_restaurants"
+    ],
+    "response": "I found no open match for one serving within your diet, allergens, budget and filters. Which other dish or restaurant should I try?",
+    "matches": 0,
+    "first_turn_checks": true,
+    "provider_tokens": 0,
+    "provider_cost_usd": 0
+  },
+  {
+    "id": 39,
+    "elapsed_ms": 583,
+    "tools": [],
+    "response": "Which dish should I change the quantity of?",
+    "matches": 0,
+    "first_turn_checks": true,
+    "provider_tokens": 0,
+    "provider_cost_usd": 0
+  },
+  {
+    "id": 40,
+    "elapsed_ms": 792,
+    "tools": [
+      "search_restaurants"
+    ],
+    "response": "I found no open match for one serving within your diet, allergens, budget and filters. Which other dish or restaurant should I try?",
+    "matches": 0,
+    "first_turn_checks": true,
+    "provider_tokens": 0,
+    "provider_cost_usd": 0
+  }
+]

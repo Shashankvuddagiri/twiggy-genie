@@ -1,6 +1,7 @@
 import asyncio
 from contextlib import asynccontextmanager, suppress
 from . import orders
+from . import genie
 from uuid import UUID
 from .checkout import Placement, Preview, place, preview
 
@@ -42,6 +43,7 @@ class AuthenticatedMCP:
 app = FastAPI(lifespan=lifespan)
 app.include_router(router)
 app.include_router(orders.router)
+app.include_router(genie.router)
 app.router.routes.append(Route("/mcp", AuthenticatedMCP()))
 
 
@@ -104,6 +106,8 @@ async def search_restaurants(
     max_eta_minutes: PositiveInt | None = None, restrictions: Restrictions | None = None,
     lat: Annotated[float, Field(ge=-90, le=90)] | None = None,
     lng: Annotated[float, Field(ge=-180, le=180)] | None = None,
+    min_spice: Annotated[int, Field(ge=1, le=5)] | None = None,
+    quantity: PositiveInt = 1,
 ) -> Results:
     """Search open restaurants in your profile city by name, cuisine or dish.
     Returns the cheapest qualifying dish per restaurant. Pass any additional
@@ -111,17 +115,17 @@ async def search_restaurants(
     """
     return await run_in_threadpool(search, ctx.request_context.request.state.user_id,
                                    query, cuisine, max_price, max_spice, max_eta_minutes,
-                                   restrictions, lat, lng)
+                                   restrictions, lat, lng, min_spice, quantity)
 
 
 @mcp.tool()
 async def add_to_cart(ctx: Context, dish_id: str, quantity: PositiveInt = 1,
-                      restrictions: Restrictions | None = None) -> Cart:
-    """Increment quantity in your single-restaurant cart. Successful adds retain
+                      restrictions: Restrictions | None = None, set_quantity: bool = False) -> Cart:
+    """Increment quantity or use set_quantity to replace an existing line's count. Successful adds retain
     stricter restrictions for the cart. Rejected changes leave it unchanged.
     """
     return await run_in_threadpool(cart_for, ctx.request_context.request.state.user_id,
-                                   dish_id, quantity, restrictions)
+                                   dish_id, quantity, restrictions, set_quantity)
 
 
 @mcp.tool()
