@@ -1,1 +1,82 @@
+# Twiggy Genie
 
+Twiggy Genie is a food-ordering backend for browsing menus, finding dishes that fit a user's preferences, and managing a personal cart. It serves a catalogue of 3,000 dishes from 120 restaurants across six Indian cities.
+
+The backend uses FastAPI, PostgreSQL, SQLAlchemy, Alembic and the official Python Model Context Protocol (MCP) SDK. The current release supports discovery and cart management. Checkout and order tracking are not yet available.
+
+## Run locally on Windows
+
+Install Python 3.12 and Docker Desktop with Linux containers enabled. Start Docker Desktop, then run these commands in PowerShell from the repository root.
+
+```powershell
+python scripts/verify_dataset.py
+python -m venv .venv
+.venv/Scripts/python -m pip install -r backend/requirements.txt
+if (!(Test-Path .env)) {
+    "POSTGRES_PASSWORD=$([guid]::NewGuid().ToString('N'))" | Set-Content .env -Encoding ascii
+}
+docker compose up -d --wait db
+.venv/Scripts/python -m alembic upgrade head
+.venv/Scripts/python -m backend.seed
+.venv/Scripts/python -m uvicorn backend.main:app --port 8013
+```
+
+PostgreSQL listens on localhost port 55432. Keep the generated password for the lifetime of the Docker volume. The seed command can be repeated safely. It updates records by their original catalogue IDs.
+
+## Explore the API
+
+Open [Swagger UI](http://127.0.0.1:8013/docs) or try the following in a second PowerShell terminal.
+
+```powershell
+$base = 'http://127.0.0.1:8013'
+Invoke-RestMethod "$base/health"
+$menu = Invoke-RestMethod "$base/api/restaurants/R001/menu"
+$menu.dishes.Count
+$menu.dishes[0]
+```
+
+R001 has 25 dishes. The first is D0001, Mysore Masala Dosa, priced at ₹343.
+
+### Authentication
+
+Register with `POST /api/auth/signup` using email, password, address, city, diet, allergens and budget. Use `POST /api/auth/login` with email and password to start another session. Passwords are hashed with Argon2id. Bearer tokens expire after 24 hours.
+
+For local testing, each call to `POST /api/eval/token` creates a separate account. This example keeps the token in memory and displays only the profile.
+
+```powershell
+$body = '{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}'
+$session = Invoke-RestMethod "$base/api/eval/token" -Method Post -ContentType application/json -Body $body
+$headers = @{ Authorization = "Bearer $($session.token)" }
+Invoke-RestMethod "$base/api/profile" -Headers $headers
+```
+
+Use `PUT /api/profile` to replace the profile, including the address if you want to retain it. Supported diets are veg, jain, eggetarian and nonveg. Budgets are positive whole INR amounts.
+
+## MCP tools
+
+Connect a Streamable HTTP client to `http://127.0.0.1:8013/mcp`. Include `Authorization: Bearer <token>` on every request.
+
+| Tool | Example arguments | Result |
+| --- | --- | --- |
+| `search_restaurants` | `{"query":"dosa","max_price":350,"max_spice":4}` | Cheapest qualifying dish at each matching open restaurant in the profile city |
+| `get_menu` | `{"restaurant_id":"R001"}` | Full menu and availability, including dishes outside the user's restrictions |
+| `add_to_cart` | `{"dish_id":"D0001","quantity":1}` | Updated cart after checking the entire proposed order |
+| `view_cart` | `{}` | Current items, prices, total, budget, revision and eligibility issues |
+
+Search and add accept optional `restrictions`, for example `{"diet":"jain","allergens":["soy"],"budget":450}`. Repeat search restrictions on add to apply them to the cart. Successful additions retain stricter limits. Each cart holds dishes from one restaurant. The total is the sum of unit prices times quantities, with no extra fees.
+
+Allergen checks use catalogue metadata. A missing allergen entry does not guarantee a dish is safe. Search estimates delivery time from preparation time and travel at 20 km/h. Supply both `lat` and `lng` for a delivery location, otherwise search uses a city reference point.
+
+## Run integration checks
+
+With the server running on port 8013, run these commands from the repository root in a second terminal. Use a local test database because the live checks create users and carts.
+
+```powershell
+.venv/Scripts/python -m backend.check
+.venv/Scripts/python -c "import asyncio, backend.check_phase2 as p; p.BASE='http://127.0.0.1:8013'; asyncio.run(p.check(p.accounts()))"
+.venv/Scripts/python -m backend.check_phase3
+```
+
+The checks compare stored records with the source catalogue and exercise authentication, MCP discovery, menu retrieval, search filters, cart isolation and concurrent budget enforcement.
+
+Stop Uvicorn with Ctrl+C and stop PostgreSQL with `docker compose stop db`.

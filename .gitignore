@@ -8,3 +8,9 @@ node_modules/
 dist/
 *.db
 *.sqlite3
+
+# Local development instructions and planning
+/AGENTS.md
+/ARCHITECTURE.md
+/docs/phase-1.md
+/README-original.md
