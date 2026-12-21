@@ -2,7 +2,7 @@
 
 Twiggy Genie is a food-ordering backend for browsing menus, finding dishes that fit a user's preferences, and managing a personal cart. It serves a catalogue of 3,000 dishes from 120 restaurants across six Indian cities.
 
-The backend uses FastAPI, PostgreSQL, SQLAlchemy, Alembic and the official Python Model Context Protocol (MCP) SDK. The current release supports discovery, cart management and checkout. Orders are stored locally with status PLACED. Tracking and cancellation are not yet available.
+The backend uses FastAPI, PostgreSQL, SQLAlchemy, Alembic and the official Python Model Context Protocol (MCP) SDK. It supports discovery, cart management, checkout, tracking and cancellation. All orders are local simulations.
 
 ## Run locally on Windows
 
@@ -18,17 +18,17 @@ if (!(Test-Path .env)) {
 docker compose up -d --wait db
 .venv/Scripts/python -m alembic upgrade head
 .venv/Scripts/python -m backend.seed
-.venv/Scripts/python -m uvicorn backend.main:app --port 8014
+.venv/Scripts/python -m uvicorn backend.main:app --port 8015
 ```
 
 PostgreSQL listens on localhost port 55432. Keep the generated password for the lifetime of the Docker volume. The seed command can be repeated safely. It updates records by their original catalogue IDs.
 
 ## Explore the API
 
-Open [Swagger UI](http://127.0.0.1:8014/docs) or try the following in a second PowerShell terminal.
+Open [Swagger UI](http://127.0.0.1:8015/docs) or try the following in a second PowerShell terminal.
 
 ```powershell
-$base = 'http://127.0.0.1:8014'
+$base = 'http://127.0.0.1:8015'
 Invoke-RestMethod "$base/health"
 $menu = Invoke-RestMethod "$base/api/restaurants/R001/menu"
 $menu.dishes.Count
@@ -54,7 +54,7 @@ Use `PUT /api/profile` to replace the profile, including the address if you want
 
 ## MCP tools
 
-Connect a Streamable HTTP client to `http://127.0.0.1:8014/mcp`. Include `Authorization: Bearer <token>` on every request.
+Connect a Streamable HTTP client to `http://127.0.0.1:8015/mcp`. Include `Authorization: Bearer <token>` on every request.
 
 | Tool | Example arguments | Result |
 | --- | --- | --- |
@@ -64,6 +64,8 @@ Connect a Streamable HTTP client to `http://127.0.0.1:8014/mcp`. Include `Author
 | `view_cart` | `{}` | Current items, prices, total, budget, revision and eligibility issues |
 | `preview_order` | `{}` | Current cart, delivery details, estimated time, expiry and confirmation ID |
 | `place_order` | `{"confirmation_id":"<uuid>","confirmed":true}` | A placed order or a request for a second approval |
+| `track_order` | `{"order_id":"<uuid>"}` | Current status, restaurant, INR total, cancellation eligibility and timestamped history |
+| `cancel_order` | `{"order_id":"<uuid>"}` | Cancel an undelivered order and return its final history |
 
 ### Checkout
 
@@ -75,18 +77,29 @@ Search and add accept optional `restrictions`, for example `{"diet":"jain","alle
 
 Allergen checks use catalogue metadata. A missing allergen entry does not guarantee a dish is safe. Search estimates delivery time from preparation time and travel at 20 km/h. Supply both `lat` and `lng` for a delivery location, otherwise search uses a city reference point.
 
+### Tracking and cancellation
+
+Use the order ID returned by successful checkout. Only the owner can track or cancel an order. The server advances active orders in PostgreSQL about every five seconds per step, independently of client requests.
+
+`PLACED → ACCEPTED → PREPARING → OUT_FOR_DELIVERY → DELIVERED`
+
+This accelerated simulation is independent of the estimated delivery time. While the server is stopped progress pauses. On startup the worker resumes from the last committed event, including previously placed orders. Cancellation is allowed until delivery. Repeating a cancellation returns the same history. Neither DELIVERED nor CANCELLED can advance.
+
+For live updates, send an authenticated GET to `/api/orders/{order_id}/events` with the same bearer header. This server-sent event stream replays the order history, emits committed changes and closes at a final state.
+
 ## Run integration checks
 
-With the server running on port 8014, run these commands from the repository root in a second terminal. Use a local test database because the live checks create users, carts and orders. The checkout check also sets one test preview to expired in the same database.
+With the server running on port 8015, run these commands from the repository root in a second terminal. Use a local test database because the live checks create users, carts and orders. The checkout check also sets one test preview to expired in the same database.
 
 ```powershell
 .venv/Scripts/python -m backend.check
-$env:TWIGGY_TEST_URL='http://127.0.0.1:8014'
+$env:TWIGGY_TEST_URL='http://127.0.0.1:8015'
 .venv/Scripts/python -m backend.check_phase2
 .venv/Scripts/python -m backend.check_phase3
 .venv/Scripts/python -m backend.check_phase4
+.venv/Scripts/python -m backend.check_phase5
 ```
 
-The checks compare stored records with the source catalogue and exercise authentication, MCP discovery, menu retrieval, search filters, cart isolation and concurrent budget enforcement.
+The checks compare stored records with the source catalogue and exercise authentication, MCP discovery, menu retrieval, search filters, cart isolation concurrent budget enforcement, checkout and order ownership. The tracking test follows a full delivery cycle and verifies the event stream and concurrent cancellation.
 
 Stop Uvicorn with Ctrl+C and stop PostgreSQL with `docker compose stop db`.

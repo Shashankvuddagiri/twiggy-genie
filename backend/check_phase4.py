@@ -73,11 +73,13 @@ async def main():
             await reject(a, "place_order", "used", **approval(challenge))
             with engine.connect() as conn:
                 orders = conn.execute(text("""
-                    SELECT id,status,snapshot FROM orders WHERE user_id=:uid ORDER BY placed_at
+                    SELECT o.id,o.snapshot FROM orders o JOIN order_events e
+                    ON e.order_id=o.id AND e.status='PLACED'
+                    WHERE o.user_id=:uid ORDER BY o.placed_at
                 """), {"uid": uid}).all()
                 assert [str(o.id) for o in orders] == [placed["order_id"], final["order_id"]]
                 for order, shown in zip(orders, (valid, high)):
-                    assert order.status == "PLACED" and order.snapshot["cart"] == shown["cart"]
+                    assert order.snapshot["cart"] == shown["cart"]
             print("Two stored orders match both previews. Phase 4 passed.")
 
 

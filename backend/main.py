@@ -1,4 +1,6 @@
-from contextlib import asynccontextmanager
+import asyncio
+from contextlib import asynccontextmanager, suppress
+from . import orders
 from uuid import UUID
 from .checkout import Placement, Preview, place, preview
 
@@ -21,7 +23,13 @@ transport = mcp.streamable_http_app()
 @asynccontextmanager
 async def lifespan(app):
     async with mcp.session_manager.run():
-        yield
+        worker = asyncio.create_task(orders.simulate())
+        try:
+            yield
+        finally:
+            worker.cancel()
+            with suppress(asyncio.CancelledError):
+                await worker
 
 
 class AuthenticatedMCP:
@@ -33,6 +41,7 @@ class AuthenticatedMCP:
 
 app = FastAPI(lifespan=lifespan)
 app.include_router(router)
+app.include_router(orders.router)
 app.router.routes.append(Route("/mcp", AuthenticatedMCP()))
 
 
@@ -137,3 +146,17 @@ async def place_order(ctx: Context, confirmation_id: UUID, confirmed: bool) -> P
     """
     return await run_in_threadpool(place, ctx.request_context.request.state.user_id,
                                    confirmation_id, confirmed)
+
+
+@mcp.tool()
+async def track_order(ctx: Context, order_id: UUID) -> orders.Tracking:
+    """Read your order's current status, INR total and recorded status history."""
+    return await run_in_threadpool(orders.tracking, ctx.request_context.request.state.user_id,
+                                   order_id)
+
+
+@mcp.tool()
+async def cancel_order(ctx: Context, order_id: UUID) -> orders.Tracking:
+    """Cancel your order before delivery. Cancellation is final and safe to retry."""
+    return await run_in_threadpool(orders.tracking, ctx.request_context.request.state.user_id,
+                                   order_id, cancel=True)
