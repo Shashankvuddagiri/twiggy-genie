@@ -109,7 +109,7 @@ CATALOGUE = """
 
 
 def search(uid, query, cuisine, max_price, max_spice, max_eta_minutes, restrictions, lat, lng,
-           min_spice=None, quantity=1):
+           min_spice=None, quantity=1, restaurant="", dish_only=False):
     with engine.begin() as conn:
         city, rules, _, _ = policy(conn, uid, restrictions)
         if (lat is None) != (lng is None):
@@ -129,8 +129,10 @@ def search(uid, query, cuisine, max_price, max_spice, max_eta_minutes, restricti
                 continue
             if cuisine and cuisine.casefold() not in d.cuisine.casefold():
                 continue
-            if not any(query.strip().casefold() in v.casefold() for v in
-                       (d.restaurant_name, d.name, d.cuisine, d.restaurant_id, d.id)):
+            if restaurant and restaurant.casefold() not in (d.restaurant_name.casefold(), d.restaurant_id.casefold()):
+                continue
+            fields = (d.name, d.id) if dish_only else (d.restaurant_name, d.name, d.cuisine, d.restaurant_id, d.id)
+            if not any(query.strip().casefold() in v.casefold() for v in fields):
                 continue
             eta = d.prep_minutes + travel(d, target)
             if (max_spice and d.spice_level > max_spice) or (max_eta_minutes and eta > max_eta_minutes):
@@ -144,8 +146,22 @@ def search(uid, query, cuisine, max_price, max_spice, max_eta_minutes, restricti
                        eta_basis="city estimate" if lat is None else "coordinates")
 
 
-def cart_for(uid, dish_id=None, quantity=1, restrictions=None, set_quantity=False):
+def cart_for(uid, dish_id=None, quantity=1, restrictions=None, set_quantity=False, remove=False):
     with engine.begin() as conn:
+        if remove:
+            policy(conn, uid, None)
+            params = {"uid": uid, "dish": dish_id}
+            deleted = conn.execute(text("""
+                DELETE FROM cart_items WHERE user_id=:uid AND dish_id=:dish
+            """), params)
+            if not deleted.rowcount:
+                raise ValueError("Item no longer in cart")
+            conn.execute(text("UPDATE carts SET revision=revision+1 WHERE user_id=:uid"), params)
+            conn.execute(text("""
+                UPDATE carts SET diet=NULL, allergens='{}', budget=NULL WHERE user_id=:uid
+                AND NOT EXISTS (SELECT 1 FROM cart_items WHERE user_id=:uid)
+            """), params)
+            return cart_in_transaction(conn, uid)
         return cart_in_transaction(conn, uid, dish_id, quantity, restrictions, set_quantity)
 
 

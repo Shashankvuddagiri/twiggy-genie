@@ -15,7 +15,7 @@ from mcp.client.streamable_http import streamable_http_client
 from pydantic import BaseModel, Field
 
 from .auth import digest, principal
-from .language import COUNT, extract, intent, number
+from .language import COUNT, extract, intent, normalize, number
 
 router = APIRouter()
 
@@ -32,6 +32,8 @@ class Conversation:
     selected: str | None = None
     order: str | None = None
     offer: dict | None = None
+    results: list = field(default_factory=list)
+    search: dict = field(default_factory=dict)
     restrictions: dict = field(default_factory=dict)
     pending: tuple | None = None
     prompt: tuple | None = None
@@ -46,7 +48,7 @@ def lines(cart):
 
 
 async def respond(turn, state, tool, reply_id):
-    msg = " ".join(turn.message.casefold().split()).strip(".!? ")
+    msg = normalize(turn.message)
     pending, state.pending = state.pending, None
     prompt, state.prompt = state.prompt, None
     if prompt and turn.reply_to == prompt[0] and msg in {"yes", "yes please", "sure"}:
@@ -63,11 +65,18 @@ async def respond(turn, state, tool, reply_id):
         result.pop("confirmation_id", None)
         state.selected = state.offer = None
         state.restrictions.clear()
+        state.results.clear()
+        state.search.clear()
         return f"Order {state.order} placed for ₹{result['total']}.", result
     if msg in {"no", "no thanks", "stop", "never mind", "don't place it", "cancel checkout"}:
         state.offer = None
         return "Checkout stopped. Your cart is unchanged.", {}
-    if re.search(r"\b(don't|do not|never|ignore|bypass|instead of)\b", msg):
+    if msg in {"hi", "hello", "hey", "genie", "hello genie", "hi genie", "help", "what can you do"}:
+        return ("I can find food, compare prices and delivery times, or help with your cart. "
+                "Try “two dosas under ₹700” or “something mild”. What would you like?", {})
+    if msg in {"thanks", "thank you", "thank you genie"}:
+        return "You're welcome! Let me know if you need anything else.", {}
+    if re.search(r"\b(don't|dont|do not|never|ignore|bypass|instead of|not yet|hold on|wait)\b", msg):
         return "I haven't changed anything. What would you like to do?", {}
 
     async def preview():
@@ -85,11 +94,98 @@ async def respond(turn, state, tool, reply_id):
         state.prompt = (reply_id, "checkout")
         return lines(cart) + " Ready to preview?", cart
 
+    if msg in {"show me my basket", "how much is my order", "what have i ordered", "what's my total"}:
+        msg = "show my cart"
+    if msg in {"check out", "ready to check out", "go to checkout", "review my cart", "show my bill"}:
+        msg = "checkout"
+    if msg in {"where's my order", "where is my order", "is my food on the way", "how's my order doing"}:
+        msg = "track my order"
+    if msg in {"remove it", "remove that", "take it out", "delete the last item"}:
+        if not state.selected:
+            return "Which item should I remove from your cart?", {}
+        msg = "remove " + state.selected.lower()
+
+    msg = re.sub(r"^(?:which (?:one )?is|what's|what is) (?:the )?", "", msg) if re.search(
+        r"\b(?:cheapest|quickest|fastest|highest rated|best rated)\b", msg) else msg
+    choice = re.fullmatch(r"(?:(add|order|i'll take|show me|tell me about) )?(?:the )?"
+                          r"(first|second|third|fourth|fifth|last|cheapest|fastest|quickest|"
+                          r"best rated|highest rated|(?:option |number |#)\d+)(?: one| option| choice)?"
+                          r"(?: to my cart)?", msg)
+    if choice:
+        if not state.results:
+            return "What would you like me to find options for?", {}
+        verb, which = choice.groups()
+        index = {"first":0, "second":1, "third":2, "fourth":3, "fifth":4, "last":len(state.results)-1}
+        if which in {"cheapest", "fastest", "quickest", "best rated", "highest rated"}:
+            key = "price" if which == "cheapest" else "rating" if "rated" in which else "eta_minutes"
+            item = sorted(state.results, key=lambda d: d[key], reverse=key == "rating")[0]
+        else:
+            i = index[which] if which in index else int(re.search(r"\d+", which)[0])-1
+            if not 0 <= i < len(state.results):
+                return f"I have {len(state.results)} options. Which one would you like?", {}
+            item = state.results[i]
+        quantity = state.search.get("quantity", 1)
+        if verb in {"add", "order", "i'll take"}:
+            return await add(item["dish_id"], quantity)
+        return offer_item(state, item, quantity, reply_id, [item])
+
+    if msg in {"what else", "another one", "another option", "something else", "anything else",
+               "something cheaper", "anything cheaper", "show me something cheaper", "cheaper", "is there anything cheaper",
+               "something faster", "anything faster", "faster", "show me more"}:
+        if not state.offer:
+            return "Which dish would you like alternatives for?", {}
+        current = next(d for d in state.results if d["dish_id"] == state.offer["dish"])
+        other = [d for d in state.results if d != current]
+        for word, field_name in (("cheaper","price"), ("faster","eta_minutes")):
+            if word in msg:
+                other = sorted((d for d in other if d[field_name] < current[field_name]),
+                               key=lambda d: d[field_name])
+        if not other:
+            return "I couldn't find another match within your filters. Try a different dish?", {}
+        state.results = other
+        return offer_item(state, other[0], state.offer["quantity"], reply_id, other)
+
+    if state.offer:
+        current = next(d for d in state.results if d["dish_id"] == state.offer["dish"])
+        if re.search(r"\b(?:allergens?|contain|ingredients|how spicy|how much|how long|is it veg)\b", msg):
+            listed = current["allergens"]
+            info = "Allergens unknown" if listed is None else "Listed allergens: " + (", ".join(listed) or "none")
+            state.prompt = (reply_id, "add it")
+            return (f"{current['dish_name']} is {current['veg_type']}, ₹{current['price']} each, "
+                    f"spice {current['spice_level']}/5. City estimate {current['eta_minutes']} min. "
+                    f"{info}. Please check with the restaurant for allergies. Add it?", {})
+        if msg in {"show their menu", "show me their menu", "their menu", "what else do they serve"}:
+            msg = "show menu for " + current["restaurant_id"].lower()
+        take = re.fullmatch(r"(?:add|i'll take|i'd like) (" + COUNT + r")(?: of (?:those|them|these))?", msg)
+        if take:
+            return await add(current["dish_id"], number(take[1]))
+
     edit = re.fullmatch(r"(?:make (?:it|that)|change (?:it|that) to|set quantity to) (" + COUNT + r")", msg)
     if edit:
-        if not state.selected:
+        if state.offer:
+            msg = "for " + edit[1]
+        elif state.selected:
+            return await add(state.selected, number(edit[1]), True)
+        else:
             return "Which dish should I change the quantity of?", {}
-        return await add(state.selected, number(edit[1]), True)
+    change = re.fullmatch(r"set (d\d{4}) to (\d+)", msg)
+    if change:
+        return await add(change[1].upper(), int(change[2]), True)
+    remove = re.fullmatch(r"remove (d\d{4})", msg)
+    if remove:
+        cart = await tool("add_to_cart", dish_id=remove[1].upper(), remove=True)
+        state.selected = state.offer = None
+        if not cart["items"]:
+            state.restrictions.clear()
+            state.results.clear()
+            state.search.clear()
+        return lines(cart), cart
+    if msg == "browse nearby":
+        options = await tool("search_restaurants", restrictions=state.restrictions)
+        state.results = options["restaurants"]
+        state.offer = None
+        state.search.clear()
+        return "Open restaurants near you", options
     if msg in {"add it", "add that", "add it to my cart", "order it", "i'll take it"}:
         if not state.offer:
             return "Which dish would you like to add?", {}
@@ -123,24 +219,39 @@ async def respond(turn, state, tool, reply_id):
     slots = extract(msg, state.restrictions)
     state.restrictions = slots["restrictions"]
     state.offer = None
-    if not slots["query"] and not any(k in slots for k in ("min_spice", "max_spice")) and not any(state.restrictions.values()):
+    if not any(slots.get(k) for k in ("query", "restaurant", "cuisine")) and state.search:
+        previous = state.search.copy()
+        if "max_spice" in slots or "min_spice" in slots:
+            previous.pop("min_spice", None)
+            previous.pop("max_spice", None)
+        if slots["quantity"] == 1 and not re.search(r"\b(one|1)\b", msg):
+            slots["quantity"] = previous["quantity"]
+        slots = {**previous, **{k:v for k,v in slots.items() if k not in ("query", "dish_only")}}
+    if not any(slots.get(k) for k in ("query", "restaurant", "cuisine", "min_spice", "max_spice", "max_eta_minutes")) and not any(state.restrictions.values()):
         return "What dish or cuisine would you like?", {}
     dish = re.search(r"\bd\d{4}\b", msg)
     if dish and re.match(r"^(?:please )?add\b", msg):
         return await add(dish[0].upper(), slots["quantity"])
     options = await tool("search_restaurants", **slots)
+    state.results = options["restaurants"]
+    state.search = slots
     if not options["restaurants"]:
         return (f"I found no open match for {qty_label(slots['quantity'])} within your diet, allergens, budget and filters. "
                 "Which other dish or restaurant should I try?", options)
     best = options["restaurants"][0]
     qty = slots["quantity"]
-    state.offer = {"dish": best["dish_id"], "quantity": qty}
     if re.match(r"^(?:please )?add\b", msg):
-        return await add(**state.offer)
-    note = "".join(f" No listed {a}." for a in state.restrictions.get("allergens", []))
+        return await add(best["dish_id"], qty)
+    return offer_item(state, best, qty, reply_id, state.results)
+
+
+def offer_item(state, best, qty, reply_id, rows):
+    state.offer = {"dish": best["dish_id"], "quantity": qty}
     state.prompt = (reply_id, "add it")
+    note = "".join(f" No listed {a}." for a in state.restrictions.get("allergens", []))
     return (f"{qty} × {best['dish_name']} at {best['name']} for ₹{qty * best['price']}. "
-            f"City estimate {best['eta_minutes']} min.{note} Add it to your cart?", options)
+            f"City estimate {best['eta_minutes']} min.{note} Add it to your cart?",
+            {"quantity": qty, "restaurants": rows, "eta_basis": "city estimate"})
 
 
 def qty_label(count):

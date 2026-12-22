@@ -6,7 +6,7 @@ from time import perf_counter
 
 import httpx
 
-BASE = os.getenv("TWIGGY_TEST_URL", "http://127.0.0.1:8018")
+BASE = os.getenv("TWIGGY_TEST_URL", "http://127.0.0.1:8020")
 ROOT = Path(__file__).resolve().parents[1]
 
 

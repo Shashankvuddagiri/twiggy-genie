@@ -108,6 +108,7 @@ async def search_restaurants(
     lng: Annotated[float, Field(ge=-180, le=180)] | None = None,
     min_spice: Annotated[int, Field(ge=1, le=5)] | None = None,
     quantity: PositiveInt = 1,
+    restaurant: str = "", dish_only: bool = False,
 ) -> Results:
     """Search open restaurants in your profile city by name, cuisine or dish.
     Returns the cheapest qualifying dish per restaurant. Pass any additional
@@ -115,17 +116,18 @@ async def search_restaurants(
     """
     return await run_in_threadpool(search, ctx.request_context.request.state.user_id,
                                    query, cuisine, max_price, max_spice, max_eta_minutes,
-                                   restrictions, lat, lng, min_spice, quantity)
+                                   restrictions, lat, lng, min_spice, quantity, restaurant, dish_only)
 
 
 @mcp.tool()
 async def add_to_cart(ctx: Context, dish_id: str, quantity: PositiveInt = 1,
-                      restrictions: Restrictions | None = None, set_quantity: bool = False) -> Cart:
+                      restrictions: Restrictions | None = None, set_quantity: bool = False,
+                      remove: bool = False) -> Cart:
     """Increment quantity or use set_quantity to replace an existing line's count. Successful adds retain
-    stricter restrictions for the cart. Rejected changes leave it unchanged.
+    stricter restrictions for the cart. Set remove to delete the line.
     """
     return await run_in_threadpool(cart_for, ctx.request_context.request.state.user_id,
-                                   dish_id, quantity, restrictions, set_quantity)
+                                   dish_id, quantity, restrictions, set_quantity, remove)
 
 
 @mcp.tool()

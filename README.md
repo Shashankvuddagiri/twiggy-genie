@@ -1,6 +1,6 @@
 # Twiggy Genie
 
-Twiggy Genie is a food-ordering backend for browsing menus, finding dishes that fit a user's preferences, and managing a personal cart. It serves a catalogue of 3,000 dishes from 120 restaurants across six Indian cities.
+Twiggy Genie is a React and TypeScript food-ordering app for browsing menus, finding dishes that fit a user's preferences, and managing a personal cart. It serves a catalogue of 3,000 dishes from 120 restaurants across six Indian cities.
 
 The backend uses FastAPI, PostgreSQL, SQLAlchemy, Alembic and the official Python Model Context Protocol (MCP) SDK. It supports discovery, cart management, checkout, tracking and cancellation. All orders are local simulations.
 
@@ -18,17 +18,43 @@ if (!(Test-Path .env)) {
 docker compose up -d --wait db
 .venv/Scripts/python -m alembic upgrade head
 .venv/Scripts/python -m backend.seed
-.venv/Scripts/python -m uvicorn backend.main:app --port 8018
+.venv/Scripts/python -m uvicorn backend.main:app --port 8020
 ```
 
 PostgreSQL listens on localhost port 55432. Keep the generated password for the lifetime of the Docker volume. The seed command can be repeated safely. It updates records by their original catalogue IDs.
 
-## Explore the API
+## Open the web app
 
-Open [Swagger UI](http://127.0.0.1:8018/docs) or try the following in a second PowerShell terminal.
+Keep FastAPI running on port 8020. Install Node.js 22.12+ or 24 and open a second PowerShell terminal at the repository root.
 
 ```powershell
-$base = 'http://127.0.0.1:8018'
+Set-Location frontend
+npm.cmd ci
+npm.cmd run dev
+```
+
+Open [Twiggy Genie](http://127.0.0.1:5173/). The Vite development server proxies API requests to FastAPI. A new tab starts a temporary Bengaluru vegetarian demo session with a ₹1,000 budget and no declared allergies. Use the profile icon to change preferences, sign in or register. Set your restrictions before choosing dishes. The illustrations are decorative. Open a menu to see listed allergens.
+
+Try “Find a dosa under 400”, add a dish and adjust its quantity. Review the cart and approve the preview to place a simulated order. A total above ₹2,000 requires a separate second approval. Orders shows updates for orders placed in the current tab. Reloading clears the chat transcript but keeps the current session and its order IDs. Signing out clears the local session.
+
+### Browser tests
+
+With both servers running and Google Chrome installed, open another terminal at the repository root. Use a test database because the tests create accounts and simulated orders.
+
+```powershell
+Set-Location frontend
+npm.cmd run build
+npm.cmd test -- --reporter=list
+```
+
+The production build is written to `frontend/dist`. Serve it with a same-origin reverse proxy for `/api` that supports streaming. The development server is intended for local use.
+
+## Explore the API
+
+Open [Swagger UI](http://127.0.0.1:8020/docs) or try the following in a second PowerShell terminal.
+
+```powershell
+$base = 'http://127.0.0.1:8020'
 Invoke-RestMethod "$base/health"
 $menu = Invoke-RestMethod "$base/api/restaurants/R001/menu"
 $menu.dishes.Count
@@ -54,7 +80,9 @@ Use `PUT /api/profile` to replace the profile, including the address if you want
 
 ## Chat with Genie
 
-Genie uses a local scikit-learn linear SVM trained on short intent examples, word and character patterns for food constraints, and explicit checkout rules. It supports a limited English ordering vocabulary. It does not require a hosted model or API key. Keep one Uvicorn worker listening on loopback. Chat connects to the same server's authenticated MCP endpoint with the caller's bearer token.
+Genie uses a local scikit-learn linear SVM trained on short intent examples, word and character patterns for food constraints, and explicit checkout rules. It supports English ordering phrases and a small set of Romanized Hindi phrases. It does not require a hosted model or API key. Keep one Uvicorn worker listening on loopback. Chat connects to the same server's authenticated MCP endpoint with the caller's bearer token.
+
+Try a conversation such as “Find a couple of dosas under ₹1,000”, “Which is fastest?”, “Does it contain dairy?” and “Add the second one”. Comparisons use the current search results. For fresh matches, try “Also no peanuts or gluten” or “Within 30 minutes”. You can ask for “masala dosa from Chaat Hub 1” or “Mujhe dosa 400 ke andar dikhao”. Listed allergens are catalogue information, not a safety guarantee.
 
 Use the PowerShell session and headers above. This example stops at the preview.
 
@@ -77,7 +105,7 @@ Use `POST /api/chat?stream=true` for newline-delimited JSON with tool_start and 
 
 ## MCP tools
 
-Connect a Streamable HTTP client to `http://127.0.0.1:8018/mcp`. Include `Authorization: Bearer <token>` on every request.
+Connect a Streamable HTTP client to `http://127.0.0.1:8020/mcp`. Include `Authorization: Bearer <token>` on every request.
 
 | Tool | Example arguments | Result |
 | --- | --- | --- |
@@ -112,16 +140,17 @@ For live updates, send an authenticated GET to `/api/orders/{order_id}/events` w
 
 ## Run integration checks
 
-With the server running on port 8018, run these commands from the repository root in a second terminal. Use a local test database because the live checks create users, carts and orders. The checkout check also sets one test preview to expired in the same database.
+With the server running on port 8020, run these commands from the repository root in a second terminal. Use a local test database because the live checks create users, carts and orders. The checkout check also sets one test preview to expired in the same database.
 
 ```powershell
 .venv/Scripts/python -m backend.check
-$env:TWIGGY_TEST_URL='http://127.0.0.1:8018'
+$env:TWIGGY_TEST_URL='http://127.0.0.1:8020'
 .venv/Scripts/python -m backend.check_phase2
 .venv/Scripts/python -m backend.check_phase3
 .venv/Scripts/python -m backend.check_phase4
 .venv/Scripts/python -m backend.check_phase5
 .venv/Scripts/python -u -m evals.check_genie
+.venv/Scripts/python -X utf8 -m evals.check_language
 ```
 
 The checks compare stored records with the source catalogue and exercise authentication, MCP discovery, menu retrieval, search filters, cart isolation concurrent budget enforcement, checkout and order ownership. The tracking test follows a full delivery cycle and verifies the event stream and concurrent cancellation.

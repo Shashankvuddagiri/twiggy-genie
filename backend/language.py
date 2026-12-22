@@ -28,15 +28,15 @@ def classifier():
 
 
 def intent(message):
-    if re.match(r"^(?:please )?(?:order|add|find|get|recommend|suggest)\b", message):
-        return "search"
-    if re.search(r"\b(menu|basket|cart|preview|checkout|track|status)\b", message):
-        if "checkout" in message or "preview" in message:
-            return "preview"
+    if re.search(r"\b(?:menu|status|track|checkout|preview)\b", message):
         if "menu" in message:
             return "menu"
-        if re.search(r"\b(track|status)\b", message):
-            return "track"
+        if "checkout" in message or "preview" in message:
+            return "preview"
+        return "track"
+    if re.match(r"^(?:please )?(?:order|add|find|get|recommend|suggest)\b", message):
+        return "search"
+    if re.search(r"\b(basket|cart)\b", message):
         if not re.search(r"\b(add|put)\b", message):
             return "cart"
     model = classifier()
@@ -46,62 +46,110 @@ def intent(message):
 
 NUMBERS = dict(zip("one two three four five six seven eight nine ten".split(), range(1, 11)))
 COUNT = r"\d+|" + "|".join(NUMBERS)
-ALLERGEN = r"peanuts?|tree[ _-]?nuts?|dairy|milk|gluten|soy|shellfish|eggs?|nuts?"
-LIMIT = r"(?:under|below|within|up to|max(?:imum)?|budget(?: of)?|less than|at most)\s*(?:₹|rs\.?|inr)?\s*(\d+)\b"
+ALLERGEN = r"peanuts?|tree[ _-]?nuts?|dairy|milk|gluten|soy(?:a)?|shellfish|eggs?|nuts?"
+LIMIT = (r"(?:under|below|within|up to|max(?:imum)?|budget(?: of| is)?|less than|at most|"
+         r"no more than|not more than|cheaper than|spend)\s*(?:₹|rs\.?|inr)?\s*(\d+)\b")
 TIME = r"(?:in|within|under|arrives in|delivered in)?\s*(\d+)\s*min(?:ute)?s?\b"
+CUISINES = {"south indian", "north indian", "chinese", "healthy", "street food", "seafood", "desserts"}
 
 
 def number(word):
     return int(word) if word.isdigit() else NUMBERS[word]
 
 
+def normalize(message):
+    text = " ".join(message.casefold().replace("’", "'").split()).strip(".!? ")
+    text = re.sub(r"(?<=\d),(?=\d{3}\b)", "", text)
+    text = re.sub(r"^(?:(?:hey|hi|hello)(?: genie)?|genie|please|could you|would you|can you|kindly)[, ]+", "", text)
+    text = re.sub(r"^(?:please|could you|would you|can you|kindly)[, ]+", "", text)
+    text = re.sub(r"[, ]+(?:please|thanks|thank you)$", "", text)
+    text = re.sub(r"\b(?:half an hour|half hour|30 mins?)\b", "30 minutes", text)
+    text = re.sub(r"\b(?:biryani|biriyani|briyani|biryaani)s?\b", "biryani", text)
+    text = re.sub(r"\b(?:dosas?|dosai|dosey)\b", "dosa", text)
+    text = re.sub(r"\b(?:a couple of|a pair of)\b", "two", text)
+    text = re.sub(r"\b(?:idlis|parathas|samosas|salads|thalis)\b", lambda m: m[0][:-1], text)
+    text = re.sub(r"\b(?:panner|panir)\b", "paneer", text)
+    text = re.sub(r"\b(?:mujhe|dikhao|chahiye|batao|kuch)\b", " ", text)
+    text = re.sub(r"\b(\d+)\s*(?:rs|rupees)?\s*ke (?:andar|neeche)\b", r"under \1", text)
+    text = re.sub(r"\b(?:teekha|tikha)\b", "spicy", text)
+    text = re.sub(r"\b(?:bina|without any)\b", "without", text)
+    text = re.sub(r"\b(?:i'm|i am) (?:really )?(?:hungry for|in the mood for|craving)\b", "", text)
+    text = re.sub(r"^(?:i'd like to|i want to|let's) ", "", text)
+    return " ".join(text.split())
+
+
+def exclusions(text):
+    avoid = set()
+
+    def collect(match):
+        for item in re.findall(r"\b(?:" + ALLERGEN + r")\b", match[0]):
+            if item.startswith("nut"):
+                avoid.update(["peanut", "tree_nut"])
+            elif item.startswith("tree"):
+                avoid.add("tree_nut")
+            else:
+                avoid.add({"milk":"dairy", "soya":"soy"}.get(item, item.rstrip("s")))
+        return " "
+
+    item = r"(?:" + ALLERGEN + r")\b"
+    group = item + r"(?:\s*(?:,|and|or|&|/)\s*(?:and\s+)?" + item + r")*"
+    text = re.sub(r"\b(?:(?:without|no|avoid|allergic to|allergy to|exclude|free of|skip|"
+                  r"can't eat|cannot eat)\s+(?:any )?" + group + r"|" + group +
+                  r"(?:[ -]free| allergies?| allergy))\b", collect, text)
+    return text, sorted(avoid)
+
+
 def extract(message, previous):
-    """Return MCP search slots and any restrictions to retain for this order."""
-    text = message.replace("biryanis", "biryani").replace("dosas", "dosa")
+    """Read only explicit constraints. The MCP server also applies saved restrictions."""
+    text = message
     eta = re.search(TIME, text)
     text = re.sub(TIME, " ", text)
+    text = re.sub(r"(?:₹|rs\.? |inr )?(\d+)\s*(?:rupees )?(?:or less|max|or below)\b", r"under \1", text)
     limit = re.search(LIMIT, text)
     budget = int(limit[1]) if limit else None
     if budget is not None and not 0 < budget <= 2147483647:
         raise ValueError("What positive budget in rupees should I use?")
     text = re.sub(LIMIT, " ", text)
+    text, avoid = exclusions(text)
+    text = re.sub(r"\bnon[ -]veg(?:etarian)?\b", "nonveg", text)
     diet = None
     for term, label in (("jain", "jain"), ("veg(?:etarian)?", "veg"), ("eggetarian", "eggetarian")):
         if re.search(r"\b" + term + r"\b", text):
             diet = label
             break
-    avoid = set()
-    for part in re.findall(r"(?:without|no |avoid |allergic to |allergy to |exclude )[^,.]+|"
-                           r"(?:" + ALLERGEN + r")[ -]free", text):
-        for item in re.findall(r"\b(?:" + ALLERGEN + r")\b", part):
-            if item.startswith("nut"):
-                avoid.update(["peanut", "tree_nut"])
-            else:
-                avoid.add("tree_nut" if item.startswith("tree") else
-                          "dairy" if item == "milk" else item.rstrip("s"))
-    rules = combine(Restrictions(**previous), Restrictions(diet=diet, allergens=sorted(avoid), budget=budget))
+    rules = combine(Restrictions(**previous), Restrictions(diet=diet, allergens=avoid, budget=budget))
     slots = {"restrictions": rules.model_dump(exclude_none=True)}
     if eta:
+        if not int(eta[1]):
+            raise ValueError("How many minutes do you have for delivery?")
         slots["max_eta_minutes"] = int(eta[1])
-    if re.search(r"\b(mild|not spicy|low spice)\b", text):
+    mild = r"\b(?:mild|not (?:too )?spicy|less spicy|low spice|no spice|non[- ]spicy)\b"
+    if re.search(mild, text):
         slots["max_spice"] = 2
+        text = re.sub(mild, " ", text)
     elif "spicy" in text:
         slots["min_spice"] = 4
-    named = re.search(r"\bfrom (.+?)(?:,|$)", text)
-    qty = re.search(r"\b(" + COUNT + r")\b", text[:named.start()] if named else text)
+    named = re.search(r"\b(?:from|at)\s+([^,]+)", text)
+    if named:
+        slots["restaurant"] = named[1].strip()
+        text = text[:named.start()]
+    qty = re.search(r"\b(" + COUNT + r")\b", text)
     slots["quantity"] = number(qty[1]) if qty else 1
     if not 1 <= slots["quantity"] <= 10000:
         raise ValueError("How many servings would you like?")
-    if named:
-        slots["query"] = named[1].strip()
-        return slots
-    text = re.sub(r"\b(?:no|without|avoid|allergic to|allergy to|exclude)\s+(?:" + ALLERGEN +
-                  r")\b|\b(?:" + ALLERGEN + r")[ -]free\b", " ", text)
-    text = re.sub(r"\b(?:for the office|to my cart|i am|i'm|i want|i'd like|can you|not spicy|"
-                  r"low spice|show me|find|recommend|suggest|please|order|add|get|bring|me|my|some|"
+    text = re.sub(r"\b(?:for the office|(?:in|into|to) (?:my|the) (?:basket|cart)|i am|i'm|i want|i'd like|"
+                  r"i feel like|in the mood for|looking for|i need|i love|craving|can i (?:get|have)|"
+                  r"do you have|what about|how about|anything else|near me|nearby|around here|options?|"
+                  r"restaurants?|places?|is there|any|actually|instead|also|only|keep it|make it|"
+                  r"can you|show me|find|recommend|suggest|please|order|add|get|bring|me|my|some|"
                   r"something|anything|nice|good|a|an|the|for|of|and|with|that|food|dishes|dish|"
-                  r"servings?|portions?|lunch|dinner|meal|breakfast|spicy|mild|vegetarian|veg|jain|"
+                  r"servings?|portions?|plates?|people|lunch|dinner|meal|breakfast|spicy|mild|vegetarian|veg|jain|"
                   r"eggetarian|rupees|rs|inr|" + COUNT + r")\b", " ", text)
     query = " ".join(re.findall(r"[a-z0-9]+", text))
-    slots["query"] = {"light": "healthy", "dessert": "desserts"}.get(query, query)
+    query = {"light":"healthy", "dessert":"desserts", "sweet":"desserts",
+             "sweets":"desserts",}.get(query, query)
+    if query in CUISINES:
+        slots["cuisine"], query = query, ""
+    slots["query"] = query
+    slots["dish_only"] = bool(query) and not re.fullmatch(r"r\d{3}|.+ \d+", query)
     return slots
