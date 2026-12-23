@@ -11,7 +11,7 @@ dist/
 
 # Local development instructions and planning
 /AGENTS.md
-/ARCHITECTURE.md
+/docs/architecture-private.md
 /docs/phase-1.md
 /README-original.md
 .neon
