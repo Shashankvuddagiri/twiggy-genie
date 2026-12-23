@@ -39,6 +39,8 @@ def intent(message):
     if re.search(r"\b(basket|cart)\b", message):
         if not re.search(r"\b(add|put)\b", message):
             return "cart"
+    if re.match(r"^(?:do you have|can i get|can i have|i feel like|i fancy) ", message):
+        return "search"
     model = classifier()
     scores = model.decision_function([message])[0]
     return str(model.classes_[scores.argmax()]) if scores.max() > -0.15 else "search"
@@ -70,13 +72,51 @@ def normalize(message):
     text = re.sub(r"\b(?:a couple of|a pair of)\b", "two", text)
     text = re.sub(r"\b(?:idlis|parathas|samosas|salads|thalis)\b", lambda m: m[0][:-1], text)
     text = re.sub(r"\b(?:panner|panir)\b", "paneer", text)
+    text = re.sub(r"^(?:bhai|yaar|genie)[, ]+", "", text)
+    text = re.sub(r"\b(?:zara|thoda|thodi|yaar)\b", " ", text)
+    text = re.sub(r"\b(?:mat|nahi|nahin|nhi)\b", "do not", text)
+    text = re.sub(r"\b(?:se kam|ke neeche|ke andar)\b", "ke andar", text)
+    text = re.sub(r"\b(?:dikha do|dikha de|dikhana|mil sakta hai|khana hai)\b", " ", text)
+    text = re.sub(r"\b(?:cart|basket) (?:mein|me|mai) (?:daal|dal|add) (?:do|karo|kar do)\b", "add", text)
+    text = re.sub(r"\b(?:add kar do|add karo|daal do|dal do)\b", "add", text)
+    text = re.sub(r"\b(?:pehla|pehli|pahla)\b", "first", text)
+    text = re.sub(r"\b(?:dusra|doosra|dusri|doosri)\b", "second", text)
+    text = re.sub(r"\b(?:teesra|teesri)\b", "third", text)
+    text = re.sub(r"\b(?:wala|wali|waala)\b", "one", text)
+    text = re.sub(r"\b(?:isko|ise|yeh|ye|usko|yahi|wahi)\b", "it", text)
+    # Hindi "do" is also an English verb and a Hindi imperative.
+    text = re.sub(r"\bdo (?=plates?\b|servings?\b|kar\b|portions?\b|dosa\b|idli\b|paratha\b)", "two ", text)
+    hindi_numbers = {"ek":"one","teen":"three","chaar":"four","char":"four","paanch":"five"}
+    text = re.sub(r"\b(ek|teen|chaar|char|paanch)\b", lambda m: hindi_numbers[m[1]], text)
+    text = re.sub(r"\b(?:plates?|servings?) kar do$", "kar do", text)
+    text = re.sub(r"\b(?:sabse|sab se) (?:sasta|sasti|cheap)\b", "cheapest", text)
+    text = re.sub(r"\b(?:sasta|sasti|kam daam)\b", "cheaper", text)
+    text = re.sub(r"\b(?:sabse |sab se )?(?:jaldi|fast) (?:aayega|ayega|milegi|milega|delivery)\b", "fastest", text)
+    text = re.sub(r"\b(?:peanuts?|dairy|gluten|soy|eggs?|nuts?) ke bina\b",
+                  lambda m: "without " + m[0].split()[0], text)
+    text = re.sub(r"\b(?:kam teekha|kam tikha)\b", "mild", text)
     text = re.sub(r"\b(?:mujhe|dikhao|chahiye|batao|kuch)\b", " ", text)
     text = re.sub(r"\b(\d+)\s*(?:rs|rupees)?\s*ke (?:andar|neeche)\b", r"under \1", text)
     text = re.sub(r"\b(?:teekha|tikha)\b", "spicy", text)
     text = re.sub(r"\b(?:bina|without any)\b", "without", text)
     text = re.sub(r"\b(?:i'm|i am) (?:really )?(?:hungry for|in the mood for|craving)\b", "", text)
     text = re.sub(r"^(?:i'd like to|i want to|let's) ", "", text)
-    return " ".join(text.split())
+    text = " ".join(text.split())
+    text = re.sub(r"^(?:mera |meri |my )?(?:cart|basket)(?: kya hai| mein kya hai| me kya hai)?$", "show my cart", text)
+    text = re.sub(r"^(?:it |quantity )?(one|two|three|four|five) kar do$", r"make it \1", text)
+    text = re.sub(r"^(it|(?:first|second|third|cheapest|fastest)(?: one)?) add$", r"add \1", text)
+    text = re.sub(r"^(?:kaun sa |kaunsa |konsa |which one )?(cheapest|fastest|cheaper)(?: one)?(?: kaunsa| konsa| kaun sa)?(?: hai| aayega| ayega)?$", r"\1", text)
+    text = re.sub(r"^(?:it |cart se )?(?:hata do|remove karo)$", "remove it", text)
+    text = re.sub(r"^(?:iska |it |iski )?(?:price|daam|kitne ka hai|kitna hai|price kya hai)$", "how much", text)
+    text = re.sub(r"^(?:kitni der|kitna time)(?: lagega| lagegi)?$", "how long", text)
+    text = re.sub(r"^(?:is it|how) (?:hot|spicy)(?: is it)?$", "how spicy", text)
+    text = re.sub(r"^(?:what about |how about |can i see )(?:the )?(first|second|third|last)(?: one)?$", r"\1", text)
+    text = re.sub(r"^(?:put|add) (?:that|this|it)(?: one)? (?:in|into|to) (?:the |my )?(?:basket|cart)$", "add it", text)
+    text = re.sub(r"^(?:which|what) (?:one |option )?(?:costs the least|is least expensive)$", "cheapest", text)
+    text = re.sub(r"^(?:which|what) (?:one |option )?(?:gets here|arrives|comes) (?:first|soonest|earliest)$", "fastest", text)
+    text = re.sub(r"^(?:i'll go with|go with|put) (?:the )?(first|second|third|last|cheapest|fastest)(?: one)?(?: in my cart)?$", r"add \1", text)
+    text = re.sub(r"^(?:make that|change (?:the )?quantity to|can we make it) (\w+)$", r"make it \1", text)
+    return text
 
 
 def exclusions(text):
@@ -133,7 +173,7 @@ def extract(message, previous):
     # Remove the destination before capturing a restaurant name and its numeric suffix.
     text = re.sub(r"\s+(?:in|into|to) (?:(?:my|the) )?(?:cart|basket)$", "", text)
     named = re.search(r"\b(?:from|at)\s+([^,]+)", text)
-    if named:
+    if named and not re.fullmatch(r"(?:south|north|east|west) india", named[1].strip()):
         slots["restaurant"] = named[1].strip()
         text = text[:named.start()]
     qty = re.search(r"\b(" + COUNT + r")\b", text)
@@ -146,7 +186,7 @@ def extract(message, previous):
                   r"restaurants?|places?|is there|any|actually|instead|also|only|keep it|make it|"
                   r"can you|show me|find|recommend|suggest|please|order|add|get|bring|me|my|some|"
                   r"something|anything|nice|good|a|an|the|for|of|and|with|that|food|dishes|dish|"
-                  r"servings?|portions?|plates?|people|lunch|dinner|meal|breakfast|spicy|mild|vegetarian|veg|jain|"
+                  r"servings?|portions?|plates?|people|today|tonight|lunch|dinner|meal|breakfast|spicy|mild|vegetarian|veg|jain|"
                   r"eggetarian|rupees|rs|inr|" + COUNT + r")\b", " ", text)
     # A common description of dosa, also useful when the planner is offline.
     rice_crepe = re.search(r"\brice (?:crepes?|pancakes?)\b", text)

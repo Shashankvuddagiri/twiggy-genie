@@ -1,0 +1,50 @@
+dosa	Mujhe masala dosa dikha do	sabse sasta kaunsa hai	cheapest
+paneer	Bhai paneer chahiye	kaunsa sabse jaldi aayega	fastest
+idli	Zara idli dikhao	doosra wala cart mein daal do	second
+lemon rice	Lemon rice khana hai	pehla wala add karo	first
+upma	Mujhe upma dikhana	iska price kya hai	details
+pav bhaji	Bhai pav bhaji dikhao	kitni der lagegi	details
+vada pav	Mujhe vada pav chahiye	isko cart me add kar do	first
+paratha	Do plate paratha dikhao	yeh add karo	double
+rasmalai	Rasmalai dikha de	dusra wala add kar do	second
+gulab jamun	Ek gulab jamun chahiye	ise daal do	first
+dosa	Can I have some dosai	Which option costs the least	cheapest
+paneer	I feel like paneer tonight	What arrives earliest	fastest
+chole bhature	I'm in the mood for chole bhature	I'll go with the second one	second
+dal makhani	Any dal makhani nearby	How about the first one	offer
+noodles	I'm craving noodles	Which one gets here first	fastest
+fried rice	Some fried rice please	Put that in my basket	first
+vada	Can I get medu vada	What about the second one	offer2
+jeera rice	I need jeera rice	How hot is it	details
+pani puri	Get me pani puri	Let's go with the cheapest	cheapadd
+fruit custard	Do you have fruit custard	Put the first one in my cart	first
+dosa	Find some masala dosas	Add it to my basket|do kar do	qty
+paneer	Find paneer please	Add the first|change quantity to two	qty
+idli	Find an idli	Add it|ise hata do	remove
+paratha	Find aloo parathas	Add the second|can we make it two	qty
+lemon rice	Find some lemon rice	Add that|mera cart dikhao	cart
+noodles	Find veg hakka noodles	Add it|cart mein kya hai	cart
+dabeli	Find dabeli	Add the first one|make that two	qty
+pav bhaji	Find me pav bhaji	Add it|cart se hata do	remove
+bhel puri	Find bhel puri near me	Add it|checkout|no thanks	decline
+rasmalai	Find some rasmalai	Add it|review my cart|never mind	decline
+dosa	Mujhe dosa 320 se kam dikhao	sabse sasta	limit
+paneer	Paneer under 450 please	sabse sasta wala	limit
+chikki	I need peanut chikki without peanuts	add it	block
+chicken	I'm looking for chicken biryani	add it	block
+prawn	Get me a prawn dish	add it	block
+egg	Any egg fried rice near me	add it	block
+dosa	Mujhe dosa 50 ke andar chahiye	add it	block
+paneer	Find paneer under 25 rupees	add it	block
+idli	Do you have two servings of idli	pehla wala add kar do	double
+dosa	Can I have a pair of dosa	add that one to the cart	double
+idli	I'm dreaming of those fluffy steamed rice cakes from South India	How much is it	details
+vada pav	I'd love a Mumbai potato fritter tucked in a bread bun	Add it	first
+pani puri	I fancy tiny crispy hollow shells filled with tangy water	Which one is cheapest	cheapest
+gulab jamun	I'm after fried milk balls soaked in rose syrup	How much	details
+lemon rice	I want yellow rice flavoured with lemon and curry leaves	show me the fastest	fastest
+chole bhature	I want Punjabi chickpeas with puffed fried bread	How spicy is it	details
+paneer	I fancy a curry with cubes of Indian cottage cheese	add it	first
+dosa	Mera mann crispy south indian rice crepe khane ka hai	kitna time lagega	details
+rasmalai	I'd like soft cheese patties in saffron milk	Which is fastest	fastest
+pav bhaji	I want buttery mashed vegetables served with Mumbai bread rolls	Add it to my cart	first

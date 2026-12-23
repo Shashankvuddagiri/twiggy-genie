@@ -49,6 +49,7 @@ function Message({reply,send,latest}:{reply:Reply;send:Send;latest:boolean}){
  const placed=d.status==="PLACED"&&reply.tools.includes("place_order")
  return <div className="response">
  <div className="agent"><img src="/genie.webp" alt=""/> Genie {reply.tools.map((t,i)=><small className={reply.ok?"":"failed"} key={i}>{reply.ok?<Check/>:<X/>}{t}</small>)}</div>
+ {reply.usage&&reply.planner==="local"&&<small role="note">{reply.usage.error==="HTTP 429"?"Model quota reached.":"Model unavailable."} Using local language rules.</small>}
  {d.cart?<section className="bill"><div className="row"><h3>Review your order</h3><span><Clock3/> ~{d.eta_minutes} min</span></div>
  <small>{d.restaurant} · City estimate</small>
  {d.cart.items.map(i=><div className="row receipt" key={i.dish_id}><Food name={i.name}/><strong>{i.quantity} × {i.name}</strong>₹{i.subtotal}</div>)}

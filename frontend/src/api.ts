@@ -3,7 +3,7 @@ export type Match = {restaurant_id:string;name:string;cuisine:string;rating:numb
 export type Cart = {total:number;budget:number;issues:string[];items:{dish_id:string;name:string;quantity:number;subtotal:number}[]}
 export type Profile = {address:string|null;city:string;diet:string;allergens:string[];budget:number}
 export type Data = Partial<Cart> & {swap?:boolean;cart?:Cart;eta_minutes?:number;restaurant?:string;address?:string;city?:string;expires_at?:string;restaurants?:Match[];quantity?:number;dishes?:Dish[];is_open?:boolean;status?:string;order_id?:string}
-export type Reply = {id:string;message:string;data:Data;tools:string[];ok:boolean}
+export type Reply = {planner?:string;usage?:{model:string;error?:string}|null;id:string;message:string;data:Data;tools:string[];ok:boolean}
 export const defaults:Profile={city:"Bengaluru",diet:"veg",allergens:[],budget:1000,address:null}
 export function reset(){
   for(const key of ["token","orders","guest"]) sessionStorage.removeItem(key)

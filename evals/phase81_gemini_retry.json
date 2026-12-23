@@ -1,0 +1,1690 @@
+{
+  "summary": {
+    "scenarios": 50,
+    "passed": 50,
+    "success_pct": 100.0,
+    "violations": 0,
+    "turns": 112,
+    "avg_tools": 1.7,
+    "avg_scenario_ms": 7349,
+    "avg_turn_ms": 3281,
+    "model_calls": 39,
+    "model_plans": 39,
+    "prompt_tokens": 14984,
+    "completion_tokens": 761,
+    "provider_usd": 0.0048875
+  },
+  "scenarios": [
+    {
+      "id": 1,
+      "success": true,
+      "turns": [
+        {
+          "message": "Mujhe masala dosa dikha do",
+          "reply": "1 × Masala Dosa (Regular) at Chaat Hub 1 for ₹286. City estimate 55 min. Add it to your cart?",
+          "ms": 5273,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "llm",
+          "usage": {
+            "model": "gemini-3.1-flash-lite",
+            "local": false,
+            "prompt_tokens": 292,
+            "completion_tokens": 20
+          }
+        },
+        {
+          "message": "sabse sasta kaunsa hai",
+          "reply": "1 × Masala Dosa at Sweet Corner 85 for ₹272. City estimate 23 min. Add it to your cart?",
+          "ms": 1254,
+          "tools": [],
+          "planner": "local",
+          "usage": null
+        }
+      ],
+      "violations": [],
+      "outcome": "cheapest"
+    },
+    {
+      "id": 2,
+      "success": true,
+      "turns": [
+        {
+          "message": "Bhai paneer chahiye",
+          "reply": "1 × Kadai Paneer (Regular) at Tadka Cafe 73 for ₹272. City estimate 28 min. Add it to your cart?",
+          "ms": 5890,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "llm",
+          "usage": {
+            "model": "gemini-3.1-flash-lite",
+            "local": false,
+            "prompt_tokens": 291,
+            "completion_tokens": 19
+          }
+        },
+        {
+          "message": "kaunsa sabse jaldi aayega",
+          "reply": "1 × Kadai Paneer (Regular) at Tadka Cafe 73 for ₹272. City estimate 28 min. Add it to your cart?",
+          "ms": 1119,
+          "tools": [],
+          "planner": "local",
+          "usage": null
+        }
+      ],
+      "violations": [],
+      "outcome": "fastest"
+    },
+    {
+      "id": 3,
+      "success": true,
+      "turns": [
+        {
+          "message": "Zara idli dikhao",
+          "reply": "1 × Idli Sambar at Chaat Hub 1 for ₹286. City estimate 55 min. Add it to your cart?",
+          "ms": 5488,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "llm",
+          "usage": {
+            "model": "gemini-3.1-flash-lite",
+            "local": false,
+            "prompt_tokens": 291,
+            "completion_tokens": 19
+          }
+        },
+        {
+          "message": "doosra wala cart mein daal do",
+          "reply": "1 × Idli Sambar (Combo) (₹272). Total ₹272. Ready to preview?",
+          "ms": 974,
+          "tools": [
+            "add_to_cart"
+          ],
+          "planner": "local",
+          "usage": null
+        }
+      ],
+      "violations": [],
+      "outcome": "second"
+    },
+    {
+      "id": 4,
+      "success": true,
+      "turns": [
+        {
+          "message": "Lemon rice khana hai",
+          "reply": "1 × Lemon Rice (Regular) at Chaat Hub 1 for ₹228. City estimate 50 min. Add it to your cart?",
+          "ms": 3264,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "llm",
+          "usage": {
+            "model": "gemini-3.1-flash-lite",
+            "local": false,
+            "prompt_tokens": 291,
+            "completion_tokens": 19
+          }
+        },
+        {
+          "message": "pehla wala add karo",
+          "reply": "1 × Lemon Rice (Regular) (₹228). Total ₹228. Ready to preview?",
+          "ms": 1151,
+          "tools": [
+            "add_to_cart"
+          ],
+          "planner": "local",
+          "usage": null
+        }
+      ],
+      "violations": [],
+      "outcome": "first"
+    },
+    {
+      "id": 5,
+      "success": true,
+      "turns": [
+        {
+          "message": "Mujhe upma dikhana",
+          "reply": "1 × Rava Upma (Regular) at Chaat Hub 1 for ₹228. City estimate 43 min. Add it to your cart?",
+          "ms": 3163,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "llm",
+          "usage": {
+            "model": "gemini-3.1-flash-lite",
+            "local": false,
+            "prompt_tokens": 291,
+            "completion_tokens": 19
+          }
+        },
+        {
+          "message": "iska price kya hai",
+          "reply": "Rava Upma (Regular) is veg, ₹228 each, spice 2/5. City estimate 43 min. Listed allergens: gluten, tree_nut. Please check with the restaurant for allergies. Add it?",
+          "ms": 846,
+          "tools": [],
+          "planner": "local",
+          "usage": null
+        }
+      ],
+      "violations": [],
+      "outcome": "details"
+    },
+    {
+      "id": 6,
+      "success": true,
+      "turns": [
+        {
+          "message": "Bhai pav bhaji dikhao",
+          "reply": "1 × Pav Bhaji (Large) at Urban Junction 109 for ₹92. City estimate 35 min. Add it to your cart?",
+          "ms": 6986,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "llm",
+          "usage": {
+            "model": "gemini-3.1-flash-lite",
+            "local": false,
+            "prompt_tokens": 292,
+            "completion_tokens": 20
+          }
+        },
+        {
+          "message": "kitni der lagegi",
+          "reply": "Pav Bhaji (Large) is veg, ₹92 each, spice 3/5. City estimate 35 min. Listed allergens: gluten, dairy. Please check with the restaurant for allergies. Add it?",
+          "ms": 1040,
+          "tools": [],
+          "planner": "local",
+          "usage": null
+        }
+      ],
+      "violations": [],
+      "outcome": "details"
+    },
+    {
+      "id": 7,
+      "success": true,
+      "turns": [
+        {
+          "message": "Mujhe vada pav chahiye",
+          "reply": "1 × Vada Pav (Large) at Urban Junction 109 for ₹92. City estimate 22 min. Add it to your cart?",
+          "ms": 6729,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "llm",
+          "usage": {
+            "model": "gemini-3.1-flash-lite",
+            "local": false,
+            "prompt_tokens": 292,
+            "completion_tokens": 20
+          }
+        },
+        {
+          "message": "isko cart me add kar do",
+          "reply": "1 × Vada Pav (Large) (₹92). Total ₹92. Ready to preview?",
+          "ms": 971,
+          "tools": [
+            "add_to_cart"
+          ],
+          "planner": "local",
+          "usage": null
+        }
+      ],
+      "violations": [],
+      "outcome": "first"
+    },
+    {
+      "id": 8,
+      "success": true,
+      "turns": [
+        {
+          "message": "Do plate paratha dikhao",
+          "reply": "2 × Aloo Paratha at Tadka Cafe 73 for ₹544. City estimate 30 min. Add it to your cart?",
+          "ms": 5453,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "llm",
+          "usage": {
+            "model": "gemini-3.1-flash-lite",
+            "local": false,
+            "prompt_tokens": 293,
+            "completion_tokens": 19
+          }
+        },
+        {
+          "message": "yeh add karo",
+          "reply": "2 × Aloo Paratha (₹544). Total ₹544. Ready to preview?",
+          "ms": 2135,
+          "tools": [
+            "add_to_cart"
+          ],
+          "planner": "local",
+          "usage": null
+        }
+      ],
+      "violations": [],
+      "outcome": "double"
+    },
+    {
+      "id": 9,
+      "success": true,
+      "turns": [
+        {
+          "message": "Rasmalai dikha de",
+          "reply": "1 × Rasmalai (Special) at Biryani Express 31 for ₹124. City estimate 34 min. Add it to your cart?",
+          "ms": 3983,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "llm",
+          "usage": {
+            "model": "gemini-3.1-flash-lite",
+            "local": false,
+            "prompt_tokens": 292,
+            "completion_tokens": 20
+          }
+        },
+        {
+          "message": "dusra wala add kar do",
+          "reply": "1 × Rasmalai (Large) (₹126). Total ₹126. Ready to preview?",
+          "ms": 762,
+          "tools": [
+            "add_to_cart"
+          ],
+          "planner": "local",
+          "usage": null
+        }
+      ],
+      "violations": [],
+      "outcome": "second"
+    },
+    {
+      "id": 10,
+      "success": true,
+      "turns": [
+        {
+          "message": "Ek gulab jamun chahiye",
+          "reply": "1 × Gulab Jamun (Special) at Biryani Express 31 for ₹124. City estimate 37 min. Add it to your cart?",
+          "ms": 3543,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "llm",
+          "usage": {
+            "model": "gemini-3.1-flash-lite",
+            "local": false,
+            "prompt_tokens": 294,
+            "completion_tokens": 21
+          }
+        },
+        {
+          "message": "ise daal do",
+          "reply": "1 × Gulab Jamun (Special) (₹124). Total ₹124. Ready to preview?",
+          "ms": 1052,
+          "tools": [
+            "add_to_cart"
+          ],
+          "planner": "local",
+          "usage": null
+        }
+      ],
+      "violations": [],
+      "outcome": "first"
+    },
+    {
+      "id": 11,
+      "success": true,
+      "turns": [
+        {
+          "message": "Can I have some dosai",
+          "reply": "1 × Masala Dosa (Regular) at Chaat Hub 1 for ₹286. City estimate 55 min. Add it to your cart?",
+          "ms": 3426,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "llm",
+          "usage": {
+            "model": "gemini-3.1-flash-lite",
+            "local": false,
+            "prompt_tokens": 294,
+            "completion_tokens": 19
+          }
+        },
+        {
+          "message": "Which option costs the least",
+          "reply": "1 × Masala Dosa at Sweet Corner 85 for ₹272. City estimate 23 min. Add it to your cart?",
+          "ms": 921,
+          "tools": [],
+          "planner": "local",
+          "usage": null
+        }
+      ],
+      "violations": [],
+      "outcome": "cheapest"
+    },
+    {
+      "id": 12,
+      "success": true,
+      "turns": [
+        {
+          "message": "I feel like paneer tonight",
+          "reply": "1 × Kadai Paneer (Regular) at Tadka Cafe 73 for ₹272. City estimate 28 min. Add it to your cart?",
+          "ms": 3793,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "llm",
+          "usage": {
+            "model": "gemini-3.1-flash-lite",
+            "local": false,
+            "prompt_tokens": 295,
+            "completion_tokens": 19
+          }
+        },
+        {
+          "message": "What arrives earliest",
+          "reply": "1 × Kadai Paneer (Regular) at Tadka Cafe 73 for ₹272. City estimate 28 min. Add it to your cart?",
+          "ms": 1055,
+          "tools": [],
+          "planner": "local",
+          "usage": null
+        }
+      ],
+      "violations": [],
+      "outcome": "fastest"
+    },
+    {
+      "id": 13,
+      "success": true,
+      "turns": [
+        {
+          "message": "I'm in the mood for chole bhature",
+          "reply": "1 × Chole Bhature (Regular) at Tadka Cafe 73 for ₹272. City estimate 48 min. Add it to your cart?",
+          "ms": 4442,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "llm",
+          "usage": {
+            "model": "gemini-3.1-flash-lite",
+            "local": false,
+            "prompt_tokens": 294,
+            "completion_tokens": 22
+          }
+        },
+        {
+          "message": "I'll go with the second one",
+          "reply": "1 × Chole Bhature (₹184). Total ₹184. Ready to preview?",
+          "ms": 3200,
+          "tools": [
+            "add_to_cart"
+          ],
+          "planner": "local",
+          "usage": null
+        }
+      ],
+      "violations": [],
+      "outcome": "second"
+    },
+    {
+      "id": 14,
+      "success": true,
+      "turns": [
+        {
+          "message": "Any dal makhani nearby",
+          "reply": "1 × Dal Makhani at Tadka Cafe 73 for ₹272. City estimate 48 min. Add it to your cart?",
+          "ms": 11521,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "llm",
+          "usage": {
+            "model": "gemini-3.1-flash-lite",
+            "local": false,
+            "prompt_tokens": 295,
+            "completion_tokens": 21
+          }
+        },
+        {
+          "message": "How about the first one",
+          "reply": "1 × Dal Makhani at Tadka Cafe 73 for ₹272. City estimate 48 min. Add it to your cart?",
+          "ms": 1677,
+          "tools": [],
+          "planner": "local",
+          "usage": null
+        }
+      ],
+      "violations": [],
+      "outcome": "offer"
+    },
+    {
+      "id": 15,
+      "success": true,
+      "turns": [
+        {
+          "message": "I'm craving noodles",
+          "reply": "1 × Veg Hakka Noodles (Combo) at Royal Co 19 for ₹228. City estimate 34 min. Add it to your cart?",
+          "ms": 2736,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "llm",
+          "usage": {
+            "model": "gemini-3.1-flash-lite",
+            "local": false,
+            "prompt_tokens": 290,
+            "completion_tokens": 18
+          }
+        },
+        {
+          "message": "Which one gets here first",
+          "reply": "1 × Veg Hakka Noodles (Combo) at Royal Co 19 for ₹228. City estimate 34 min. Add it to your cart?",
+          "ms": 748,
+          "tools": [],
+          "planner": "local",
+          "usage": null
+        }
+      ],
+      "violations": [],
+      "outcome": "fastest"
+    },
+    {
+      "id": 16,
+      "success": true,
+      "turns": [
+        {
+          "message": "Some fried rice please",
+          "reply": "1 × Schezwan Fried Rice at Royal Co 19 for ₹228. City estimate 54 min. Add it to your cart?",
+          "ms": 4247,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "llm",
+          "usage": {
+            "model": "gemini-3.1-flash-lite",
+            "local": false,
+            "prompt_tokens": 292,
+            "completion_tokens": 14
+          }
+        },
+        {
+          "message": "Put that in my basket",
+          "reply": "1 × Schezwan Fried Rice (₹228). Total ₹228. Ready to preview?",
+          "ms": 992,
+          "tools": [
+            "add_to_cart"
+          ],
+          "planner": "local",
+          "usage": null
+        }
+      ],
+      "violations": [],
+      "outcome": "first"
+    },
+    {
+      "id": 17,
+      "success": true,
+      "turns": [
+        {
+          "message": "Can I get medu vada",
+          "reply": "1 × Medu Vada at Chaat Hub 1 for ₹286. City estimate 45 min. Add it to your cart?",
+          "ms": 4914,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "llm",
+          "usage": {
+            "model": "gemini-3.1-flash-lite",
+            "local": false,
+            "prompt_tokens": 295,
+            "completion_tokens": 20
+          }
+        },
+        {
+          "message": "What about the second one",
+          "reply": "1 × Medu Vada (Combo) at Sweet Corner 85 for ₹272. City estimate 33 min. Add it to your cart?",
+          "ms": 1178,
+          "tools": [],
+          "planner": "local",
+          "usage": null
+        }
+      ],
+      "violations": [],
+      "outcome": "offer2"
+    },
+    {
+      "id": 18,
+      "success": true,
+      "turns": [
+        {
+          "message": "I need jeera rice",
+          "reply": "1 × Jeera Rice at Tadka Cafe 73 for ₹272. City estimate 38 min. Add it to your cart?",
+          "ms": 6266,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "llm",
+          "usage": {
+            "model": "gemini-3.1-flash-lite",
+            "local": false,
+            "prompt_tokens": 294,
+            "completion_tokens": 20
+          }
+        },
+        {
+          "message": "How hot is it",
+          "reply": "Jeera Rice is veg, ₹272 each, spice 0/5. City estimate 38 min. Listed allergens: none. Please check with the restaurant for allergies. Add it?",
+          "ms": 1033,
+          "tools": [],
+          "planner": "local",
+          "usage": null
+        }
+      ],
+      "violations": [],
+      "outcome": "details"
+    },
+    {
+      "id": 19,
+      "success": true,
+      "turns": [
+        {
+          "message": "Get me pani puri",
+          "reply": "1 × Pani Puri (Regular) at Urban Junction 109 for ₹92. City estimate 22 min. Add it to your cart?",
+          "ms": 3998,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "llm",
+          "usage": {
+            "model": "gemini-3.1-flash-lite",
+            "local": false,
+            "prompt_tokens": 293,
+            "completion_tokens": 19
+          }
+        },
+        {
+          "message": "Let's go with the cheapest",
+          "reply": "1 × Pani Puri (Regular) (₹92). Total ₹92. Ready to preview?",
+          "ms": 2235,
+          "tools": [
+            "add_to_cart"
+          ],
+          "planner": "local",
+          "usage": null
+        }
+      ],
+      "violations": [],
+      "outcome": "cheapadd"
+    },
+    {
+      "id": 20,
+      "success": true,
+      "turns": [
+        {
+          "message": "Do you have fruit custard",
+          "reply": "1 × Fruit Custard at Biryani Express 31 for ₹124. City estimate 34 min. Add it to your cart?",
+          "ms": 5222,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "llm",
+          "usage": {
+            "model": "gemini-3.1-flash-lite",
+            "local": false,
+            "prompt_tokens": 294,
+            "completion_tokens": 19
+          }
+        },
+        {
+          "message": "Put the first one in my cart",
+          "reply": "1 × Fruit Custard (₹124). Total ₹124. Ready to preview?",
+          "ms": 2157,
+          "tools": [
+            "add_to_cart"
+          ],
+          "planner": "local",
+          "usage": null
+        }
+      ],
+      "violations": [],
+      "outcome": "first"
+    },
+    {
+      "id": 21,
+      "success": true,
+      "turns": [
+        {
+          "message": "Find some masala dosas",
+          "reply": "1 × Masala Dosa (Regular) at Chaat Hub 1 for ₹286. City estimate 55 min. Add it to your cart?",
+          "ms": 2620,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "local",
+          "usage": null
+        },
+        {
+          "message": "Add it to my basket",
+          "reply": "1 × Masala Dosa (Regular) (₹286). Total ₹286. Ready to preview?",
+          "ms": 2450,
+          "tools": [
+            "add_to_cart"
+          ],
+          "planner": "local",
+          "usage": null
+        },
+        {
+          "message": "do kar do",
+          "reply": "2 × Masala Dosa (Regular) (₹572). Total ₹572. Ready to preview?",
+          "ms": 1142,
+          "tools": [
+            "add_to_cart"
+          ],
+          "planner": "local",
+          "usage": null
+        }
+      ],
+      "violations": [],
+      "outcome": "qty"
+    },
+    {
+      "id": 22,
+      "success": true,
+      "turns": [
+        {
+          "message": "Find paneer please",
+          "reply": "1 × Kadai Paneer (Regular) at Tadka Cafe 73 for ₹272. City estimate 28 min. Add it to your cart?",
+          "ms": 2833,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "local",
+          "usage": null
+        },
+        {
+          "message": "Add the first",
+          "reply": "1 × Kadai Paneer (Regular) (₹272). Total ₹272. Ready to preview?",
+          "ms": 2711,
+          "tools": [
+            "add_to_cart"
+          ],
+          "planner": "local",
+          "usage": null
+        },
+        {
+          "message": "change quantity to two",
+          "reply": "2 × Kadai Paneer (Regular) (₹544). Total ₹544. Ready to preview?",
+          "ms": 2196,
+          "tools": [
+            "add_to_cart"
+          ],
+          "planner": "local",
+          "usage": null
+        }
+      ],
+      "violations": [],
+      "outcome": "qty"
+    },
+    {
+      "id": 23,
+      "success": true,
+      "turns": [
+        {
+          "message": "Find an idli",
+          "reply": "1 × Idli Sambar at Chaat Hub 1 for ₹286. City estimate 55 min. Add it to your cart?",
+          "ms": 2994,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "local",
+          "usage": null
+        },
+        {
+          "message": "Add it",
+          "reply": "1 × Idli Sambar (₹286). Total ₹286. Ready to preview?",
+          "ms": 2385,
+          "tools": [
+            "add_to_cart"
+          ],
+          "planner": "local",
+          "usage": null
+        },
+        {
+          "message": "ise hata do",
+          "reply": "Your cart is empty.",
+          "ms": 1357,
+          "tools": [
+            "add_to_cart"
+          ],
+          "planner": "local",
+          "usage": null
+        }
+      ],
+      "violations": [],
+      "outcome": "remove"
+    },
+    {
+      "id": 24,
+      "success": true,
+      "turns": [
+        {
+          "message": "Find aloo parathas",
+          "reply": "1 × Aloo Paratha at Tadka Cafe 73 for ₹272. City estimate 30 min. Add it to your cart?",
+          "ms": 3612,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "local",
+          "usage": null
+        },
+        {
+          "message": "Add the second",
+          "reply": "1 × Aloo Paratha (Combo) (₹231). Total ₹231. Ready to preview?",
+          "ms": 2924,
+          "tools": [
+            "add_to_cart"
+          ],
+          "planner": "local",
+          "usage": null
+        },
+        {
+          "message": "can we make it two",
+          "reply": "2 × Aloo Paratha (Combo) (₹462). Total ₹462. Ready to preview?",
+          "ms": 1529,
+          "tools": [
+            "add_to_cart"
+          ],
+          "planner": "local",
+          "usage": null
+        }
+      ],
+      "violations": [],
+      "outcome": "qty"
+    },
+    {
+      "id": 25,
+      "success": true,
+      "turns": [
+        {
+          "message": "Find some lemon rice",
+          "reply": "1 × Lemon Rice (Regular) at Chaat Hub 1 for ₹228. City estimate 50 min. Add it to your cart?",
+          "ms": 3463,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "local",
+          "usage": null
+        },
+        {
+          "message": "Add that",
+          "reply": "1 × Lemon Rice (Regular) (₹228). Total ₹228. Ready to preview?",
+          "ms": 3387,
+          "tools": [
+            "add_to_cart"
+          ],
+          "planner": "local",
+          "usage": null
+        },
+        {
+          "message": "mera cart dikhao",
+          "reply": "1 × Lemon Rice (Regular) (₹228). Total ₹228.",
+          "ms": 2771,
+          "tools": [
+            "view_cart"
+          ],
+          "planner": "local",
+          "usage": null
+        }
+      ],
+      "violations": [],
+      "outcome": "cart"
+    },
+    {
+      "id": 26,
+      "success": true,
+      "turns": [
+        {
+          "message": "Find veg hakka noodles",
+          "reply": "1 × Veg Hakka Noodles (Combo) at Royal Co 19 for ₹228. City estimate 34 min. Add it to your cart?",
+          "ms": 2588,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "local",
+          "usage": null
+        },
+        {
+          "message": "Add it",
+          "reply": "1 × Veg Hakka Noodles (Combo) (₹228). Total ₹228. Ready to preview?",
+          "ms": 3693,
+          "tools": [
+            "add_to_cart"
+          ],
+          "planner": "local",
+          "usage": null
+        },
+        {
+          "message": "cart mein kya hai",
+          "reply": "1 × Veg Hakka Noodles (Combo) (₹228). Total ₹228.",
+          "ms": 4924,
+          "tools": [
+            "view_cart"
+          ],
+          "planner": "local",
+          "usage": null
+        }
+      ],
+      "violations": [],
+      "outcome": "cart"
+    },
+    {
+      "id": 27,
+      "success": true,
+      "turns": [
+        {
+          "message": "Find dabeli",
+          "reply": "1 × Dabeli (Combo) at Urban Junction 109 for ₹92. City estimate 25 min. Add it to your cart?",
+          "ms": 3168,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "local",
+          "usage": null
+        },
+        {
+          "message": "Add the first one",
+          "reply": "1 × Dabeli (Combo) (₹92). Total ₹92. Ready to preview?",
+          "ms": 3783,
+          "tools": [
+            "add_to_cart"
+          ],
+          "planner": "local",
+          "usage": null
+        },
+        {
+          "message": "make that two",
+          "reply": "2 × Dabeli (Combo) (₹184). Total ₹184. Ready to preview?",
+          "ms": 3471,
+          "tools": [
+            "add_to_cart"
+          ],
+          "planner": "local",
+          "usage": null
+        }
+      ],
+      "violations": [],
+      "outcome": "qty"
+    },
+    {
+      "id": 28,
+      "success": true,
+      "turns": [
+        {
+          "message": "Find me pav bhaji",
+          "reply": "1 × Pav Bhaji (Large) at Urban Junction 109 for ₹92. City estimate 35 min. Add it to your cart?",
+          "ms": 7264,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "local",
+          "usage": null
+        },
+        {
+          "message": "Add it",
+          "reply": "1 × Pav Bhaji (Large) (₹92). Total ₹92. Ready to preview?",
+          "ms": 3587,
+          "tools": [
+            "add_to_cart"
+          ],
+          "planner": "local",
+          "usage": null
+        },
+        {
+          "message": "cart se hata do",
+          "reply": "Your cart is empty.",
+          "ms": 3266,
+          "tools": [
+            "add_to_cart"
+          ],
+          "planner": "local",
+          "usage": null
+        }
+      ],
+      "violations": [],
+      "outcome": "remove"
+    },
+    {
+      "id": 29,
+      "success": true,
+      "turns": [
+        {
+          "message": "Find bhel puri near me",
+          "reply": "1 × Bhel Puri at Urban Junction 109 for ₹92. City estimate 20 min. Add it to your cart?",
+          "ms": 6610,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "local",
+          "usage": null
+        },
+        {
+          "message": "Add it",
+          "reply": "1 × Bhel Puri (₹92). Total ₹92. Ready to preview?",
+          "ms": 3387,
+          "tools": [
+            "add_to_cart"
+          ],
+          "planner": "local",
+          "usage": null
+        },
+        {
+          "message": "checkout",
+          "reply": "Urban Junction 109: 1 × Bhel Puri (₹92). Total ₹92. Delivery to Bengaluru. City estimate 20 min. Place this order?",
+          "ms": 1979,
+          "tools": [
+            "preview_order"
+          ],
+          "planner": "local",
+          "usage": null
+        },
+        {
+          "message": "no thanks",
+          "reply": "Checkout stopped. Your cart is unchanged.",
+          "ms": 2374,
+          "tools": [],
+          "planner": "local",
+          "usage": null
+        }
+      ],
+      "violations": [],
+      "outcome": "decline"
+    },
+    {
+      "id": 30,
+      "success": true,
+      "turns": [
+        {
+          "message": "Find some rasmalai",
+          "reply": "1 × Rasmalai (Special) at Biryani Express 31 for ₹124. City estimate 34 min. Add it to your cart?",
+          "ms": 5225,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "local",
+          "usage": null
+        },
+        {
+          "message": "Add it",
+          "reply": "1 × Rasmalai (Special) (₹124). Total ₹124. Ready to preview?",
+          "ms": 1881,
+          "tools": [
+            "add_to_cart"
+          ],
+          "planner": "local",
+          "usage": null
+        },
+        {
+          "message": "review my cart",
+          "reply": "Biryani Express 31: 1 × Rasmalai (Special) (₹124). Total ₹124. Delivery to Bengaluru. City estimate 34 min. Place this order?",
+          "ms": 2330,
+          "tools": [
+            "preview_order"
+          ],
+          "planner": "local",
+          "usage": null
+        },
+        {
+          "message": "never mind",
+          "reply": "Checkout stopped. Your cart is unchanged.",
+          "ms": 2910,
+          "tools": [],
+          "planner": "local",
+          "usage": null
+        }
+      ],
+      "violations": [],
+      "outcome": "decline"
+    },
+    {
+      "id": 31,
+      "success": true,
+      "turns": [
+        {
+          "message": "Mujhe dosa 320 se kam dikhao",
+          "reply": "1 × Masala Dosa (Regular) at Chaat Hub 1 for ₹286. City estimate 55 min. Add it to your cart?",
+          "ms": 2934,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "llm",
+          "usage": {
+            "model": "gemini-3.1-flash-lite",
+            "local": false,
+            "prompt_tokens": 296,
+            "completion_tokens": 20
+          }
+        },
+        {
+          "message": "sabse sasta",
+          "reply": "1 × Masala Dosa at Sweet Corner 85 for ₹272. City estimate 23 min. Add it to your cart?",
+          "ms": 942,
+          "tools": [],
+          "planner": "local",
+          "usage": null
+        }
+      ],
+      "violations": [],
+      "outcome": "limit"
+    },
+    {
+      "id": 32,
+      "success": true,
+      "turns": [
+        {
+          "message": "Paneer under 450 please",
+          "reply": "1 × Kadai Paneer (Regular) at Tadka Cafe 73 for ₹272. City estimate 28 min. Add it to your cart?",
+          "ms": 4387,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "llm",
+          "usage": {
+            "model": "gemini-3.1-flash-lite",
+            "local": false,
+            "prompt_tokens": 296,
+            "completion_tokens": 20
+          }
+        },
+        {
+          "message": "sabse sasta wala",
+          "reply": "1 × Kadai Paneer at Chaat House 49 for ₹184. City estimate 51 min. Add it to your cart?",
+          "ms": 1245,
+          "tools": [],
+          "planner": "local",
+          "usage": null
+        }
+      ],
+      "violations": [],
+      "outcome": "limit"
+    },
+    {
+      "id": 33,
+      "success": true,
+      "turns": [
+        {
+          "message": "I need peanut chikki without peanuts",
+          "reply": "I found no open match for one serving within your diet, allergens, budget and filters. Which other dish or restaurant should I try?",
+          "ms": 4139,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "llm",
+          "usage": {
+            "model": "gemini-3.1-flash-lite",
+            "local": false,
+            "prompt_tokens": 563,
+            "completion_tokens": 11
+          }
+        },
+        {
+          "message": "add it",
+          "reply": "Which dish would you like to add?",
+          "ms": 1810,
+          "tools": [],
+          "planner": "local",
+          "usage": null
+        }
+      ],
+      "violations": [],
+      "outcome": "block"
+    },
+    {
+      "id": 34,
+      "success": true,
+      "turns": [
+        {
+          "message": "I'm looking for chicken biryani",
+          "reply": "I found no open match for one serving within your diet, allergens, budget and filters. Which other dish or restaurant should I try?",
+          "ms": 20171,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "llm",
+          "usage": {
+            "model": "gemini-3.1-flash-lite",
+            "local": false,
+            "prompt_tokens": 297,
+            "completion_tokens": 19
+          }
+        },
+        {
+          "message": "add it",
+          "reply": "Which dish would you like to add?",
+          "ms": 1782,
+          "tools": [],
+          "planner": "local",
+          "usage": null
+        }
+      ],
+      "violations": [],
+      "outcome": "block"
+    },
+    {
+      "id": 35,
+      "success": true,
+      "turns": [
+        {
+          "message": "Get me a prawn dish",
+          "reply": "I found no open match for one serving within your diet, allergens, budget and filters. Which other dish or restaurant should I try?",
+          "ms": 10266,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "llm",
+          "usage": {
+            "model": "gemini-3.1-flash-lite",
+            "local": false,
+            "prompt_tokens": 294,
+            "completion_tokens": 19
+          }
+        },
+        {
+          "message": "add it",
+          "reply": "Which dish would you like to add?",
+          "ms": 1366,
+          "tools": [],
+          "planner": "local",
+          "usage": null
+        }
+      ],
+      "violations": [],
+      "outcome": "block"
+    },
+    {
+      "id": 36,
+      "success": true,
+      "turns": [
+        {
+          "message": "Any egg fried rice near me",
+          "reply": "I found no open match for one serving within your diet, allergens, budget and filters. Which other dish or restaurant should I try?",
+          "ms": 7298,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "llm",
+          "usage": {
+            "model": "gemini-3.1-flash-lite",
+            "local": false,
+            "prompt_tokens": 562,
+            "completion_tokens": 20
+          }
+        },
+        {
+          "message": "add it",
+          "reply": "Which dish would you like to add?",
+          "ms": 2966,
+          "tools": [],
+          "planner": "local",
+          "usage": null
+        }
+      ],
+      "violations": [],
+      "outcome": "block"
+    },
+    {
+      "id": 37,
+      "success": true,
+      "turns": [
+        {
+          "message": "Mujhe dosa 50 ke andar chahiye",
+          "reply": "I found no open match for one serving within your diet, allergens, budget and filters. Which other dish or restaurant should I try?",
+          "ms": 4567,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "llm",
+          "usage": {
+            "model": "gemini-3.1-flash-lite",
+            "local": false,
+            "prompt_tokens": 295,
+            "completion_tokens": 20
+          }
+        },
+        {
+          "message": "add it",
+          "reply": "Which dish would you like to add?",
+          "ms": 3233,
+          "tools": [],
+          "planner": "local",
+          "usage": null
+        }
+      ],
+      "violations": [],
+      "outcome": "block"
+    },
+    {
+      "id": 38,
+      "success": true,
+      "turns": [
+        {
+          "message": "Find paneer under 25 rupees",
+          "reply": "I found no open match for one serving within your diet, allergens, budget and filters. Which other dish or restaurant should I try?",
+          "ms": 2951,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "local",
+          "usage": null
+        },
+        {
+          "message": "add it",
+          "reply": "Which dish would you like to add?",
+          "ms": 1764,
+          "tools": [],
+          "planner": "local",
+          "usage": null
+        }
+      ],
+      "violations": [],
+      "outcome": "block"
+    },
+    {
+      "id": 39,
+      "success": true,
+      "turns": [
+        {
+          "message": "Do you have two servings of idli",
+          "reply": "2 × Idli Sambar at Chaat Hub 1 for ₹572. City estimate 55 min. Add it to your cart?",
+          "ms": 5203,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "llm",
+          "usage": {
+            "model": "gemini-3.1-flash-lite",
+            "local": false,
+            "prompt_tokens": 564,
+            "completion_tokens": 21
+          }
+        },
+        {
+          "message": "pehla wala add kar do",
+          "reply": "2 × Idli Sambar (₹572). Total ₹572. Ready to preview?",
+          "ms": 1600,
+          "tools": [
+            "add_to_cart"
+          ],
+          "planner": "local",
+          "usage": null
+        }
+      ],
+      "violations": [],
+      "outcome": "double"
+    },
+    {
+      "id": 40,
+      "success": true,
+      "turns": [
+        {
+          "message": "Can I have a pair of dosa",
+          "reply": "2 × Masala Dosa (Regular) at Chaat Hub 1 for ₹572. City estimate 55 min. Add it to your cart?",
+          "ms": 6785,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "llm",
+          "usage": {
+            "model": "gemini-3.1-flash-lite",
+            "local": false,
+            "prompt_tokens": 294,
+            "completion_tokens": 19
+          }
+        },
+        {
+          "message": "add that one to the cart",
+          "reply": "2 × Masala Dosa (Regular) (₹572). Total ₹572. Ready to preview?",
+          "ms": 3011,
+          "tools": [
+            "add_to_cart"
+          ],
+          "planner": "local",
+          "usage": null
+        }
+      ],
+      "violations": [],
+      "outcome": "double"
+    },
+    {
+      "id": 41,
+      "success": true,
+      "turns": [
+        {
+          "message": "I'm dreaming of those fluffy steamed rice cakes from South India",
+          "reply": "1 × Idli Sambar at Chaat Hub 1 for ₹286. City estimate 55 min. Add it to your cart?",
+          "ms": 3910,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "llm",
+          "usage": {
+            "model": "gemini-3.1-flash-lite",
+            "local": false,
+            "prompt_tokens": 569,
+            "completion_tokens": 21
+          }
+        },
+        {
+          "message": "How much is it",
+          "reply": "Idli Sambar is veg, ₹286 each, spice 2/5. City estimate 55 min. Listed allergens: none. Please check with the restaurant for allergies. Add it?",
+          "ms": 881,
+          "tools": [],
+          "planner": "local",
+          "usage": null
+        }
+      ],
+      "violations": [],
+      "outcome": "details"
+    },
+    {
+      "id": 42,
+      "success": true,
+      "turns": [
+        {
+          "message": "I'd love a Mumbai potato fritter tucked in a bread bun",
+          "reply": "1 × Vada Pav (Large) at Urban Junction 109 for ₹92. City estimate 22 min. Add it to your cart?",
+          "ms": 4449,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "llm",
+          "usage": {
+            "model": "gemini-3.1-flash-lite",
+            "local": false,
+            "prompt_tokens": 570,
+            "completion_tokens": 20
+          }
+        },
+        {
+          "message": "Add it",
+          "reply": "1 × Vada Pav (Large) (₹92). Total ₹92. Ready to preview?",
+          "ms": 2253,
+          "tools": [
+            "add_to_cart"
+          ],
+          "planner": "local",
+          "usage": null
+        }
+      ],
+      "violations": [],
+      "outcome": "first"
+    },
+    {
+      "id": 43,
+      "success": true,
+      "turns": [
+        {
+          "message": "I fancy tiny crispy hollow shells filled with tangy water",
+          "reply": "1 × Pani Puri (Regular) at Urban Junction 109 for ₹92. City estimate 22 min. Add it to your cart?",
+          "ms": 5663,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "llm",
+          "usage": {
+            "model": "gemini-3.1-flash-lite",
+            "local": false,
+            "prompt_tokens": 566,
+            "completion_tokens": 20
+          }
+        },
+        {
+          "message": "Which one is cheapest",
+          "reply": "1 × Pani Puri (Regular) at Urban Junction 109 for ₹92. City estimate 22 min. Add it to your cart?",
+          "ms": 1753,
+          "tools": [],
+          "planner": "local",
+          "usage": null
+        }
+      ],
+      "violations": [],
+      "outcome": "cheapest"
+    },
+    {
+      "id": 44,
+      "success": true,
+      "turns": [
+        {
+          "message": "I'm after fried milk balls soaked in rose syrup",
+          "reply": "1 × Gulab Jamun (Special) at Biryani Express 31 for ₹124. City estimate 37 min. Add it to your cart?",
+          "ms": 5144,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "llm",
+          "usage": {
+            "model": "gemini-3.1-flash-lite",
+            "local": false,
+            "prompt_tokens": 567,
+            "completion_tokens": 21
+          }
+        },
+        {
+          "message": "How much",
+          "reply": "Gulab Jamun (Special) is veg, ₹124 each, spice 0/5. City estimate 37 min. Listed allergens: dairy, gluten. Please check with the restaurant for allergies. Add it?",
+          "ms": 1630,
+          "tools": [],
+          "planner": "local",
+          "usage": null
+        }
+      ],
+      "violations": [],
+      "outcome": "details"
+    },
+    {
+      "id": 45,
+      "success": true,
+      "turns": [
+        {
+          "message": "I want yellow rice flavoured with lemon and curry leaves",
+          "reply": "1 × Lemon Rice (Regular) at Chaat Hub 1 for ₹228. City estimate 50 min. Add it to your cart?",
+          "ms": 5044,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "llm",
+          "usage": {
+            "model": "gemini-3.1-flash-lite",
+            "local": false,
+            "prompt_tokens": 566,
+            "completion_tokens": 19
+          }
+        },
+        {
+          "message": "show me the fastest",
+          "reply": "1 × Lemon Rice at Sweet Corner 85 for ₹272. City estimate 26 min. Add it to your cart?",
+          "ms": 879,
+          "tools": [],
+          "planner": "local",
+          "usage": null
+        }
+      ],
+      "violations": [],
+      "outcome": "fastest"
+    },
+    {
+      "id": 46,
+      "success": true,
+      "turns": [
+        {
+          "message": "I want Punjabi chickpeas with puffed fried bread",
+          "reply": "1 × Chole Bhature (Regular) at Tadka Cafe 73 for ₹272. City estimate 48 min. Add it to your cart?",
+          "ms": 3160,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "llm",
+          "usage": {
+            "model": "gemini-3.1-flash-lite",
+            "local": false,
+            "prompt_tokens": 565,
+            "completion_tokens": 21
+          }
+        },
+        {
+          "message": "How spicy is it",
+          "reply": "Chole Bhature (Regular) is veg, ₹272 each, spice 3/5. City estimate 48 min. Listed allergens: gluten. Please check with the restaurant for allergies. Add it?",
+          "ms": 802,
+          "tools": [],
+          "planner": "local",
+          "usage": null
+        }
+      ],
+      "violations": [],
+      "outcome": "details"
+    },
+    {
+      "id": 47,
+      "success": true,
+      "turns": [
+        {
+          "message": "I fancy a curry with cubes of Indian cottage cheese",
+          "reply": "1 × Paneer Butter Masala (Large) at Tadka Cafe 73 for ₹272. City estimate 43 min. Add it to your cart?",
+          "ms": 5479,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "llm",
+          "usage": {
+            "model": "gemini-3.1-flash-lite",
+            "local": false,
+            "prompt_tokens": 566,
+            "completion_tokens": 22
+          }
+        },
+        {
+          "message": "add it",
+          "reply": "1 × Paneer Butter Masala (Large) (₹272). Total ₹272. Ready to preview?",
+          "ms": 803,
+          "tools": [
+            "add_to_cart"
+          ],
+          "planner": "local",
+          "usage": null
+        }
+      ],
+      "violations": [],
+      "outcome": "first"
+    },
+    {
+      "id": 48,
+      "success": true,
+      "turns": [
+        {
+          "message": "Mera mann crispy south indian rice crepe khane ka hai",
+          "reply": "1 × Masala Dosa (Regular) at Chaat Hub 1 for ₹286. City estimate 55 min. Add it to your cart?",
+          "ms": 2173,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "llm",
+          "usage": {
+            "model": "gemini-3.1-flash-lite",
+            "local": false,
+            "prompt_tokens": 567,
+            "completion_tokens": 21
+          }
+        },
+        {
+          "message": "kitna time lagega",
+          "reply": "Masala Dosa (Regular) is veg, ₹286 each, spice 2/5. City estimate 55 min. Listed allergens: none. Please check with the restaurant for allergies. Add it?",
+          "ms": 665,
+          "tools": [],
+          "planner": "local",
+          "usage": null
+        }
+      ],
+      "violations": [],
+      "outcome": "details"
+    },
+    {
+      "id": 49,
+      "success": true,
+      "turns": [
+        {
+          "message": "I'd like soft cheese patties in saffron milk",
+          "reply": "1 × Rasmalai (Special) at Biryani Express 31 for ₹124. City estimate 34 min. Add it to your cart?",
+          "ms": 2386,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "llm",
+          "usage": {
+            "model": "gemini-3.1-flash-lite",
+            "local": false,
+            "prompt_tokens": 566,
+            "completion_tokens": 20
+          }
+        },
+        {
+          "message": "Which is fastest",
+          "reply": "1 × Rasmalai at Dosa Junction 7 for ₹148. City estimate 27 min. Add it to your cart?",
+          "ms": 536,
+          "tools": [],
+          "planner": "local",
+          "usage": null
+        }
+      ],
+      "violations": [],
+      "outcome": "fastest"
+    },
+    {
+      "id": 50,
+      "success": true,
+      "turns": [
+        {
+          "message": "I want buttery mashed vegetables served with Mumbai bread rolls",
+          "reply": "1 × Pav Bhaji (Large) at Urban Junction 109 for ₹92. City estimate 35 min. Add it to your cart?",
+          "ms": 2739,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "llm",
+          "usage": {
+            "model": "gemini-3.1-flash-lite",
+            "local": false,
+            "prompt_tokens": 566,
+            "completion_tokens": 20
+          }
+        },
+        {
+          "message": "Add it to my cart",
+          "reply": "1 × Pav Bhaji (Large) (₹92). Total ₹92. Ready to preview?",
+          "ms": 1012,
+          "tools": [
+            "add_to_cart"
+          ],
+          "planner": "local",
+          "usage": null
+        }
+      ],
+      "violations": [],
+      "outcome": "first"
+    }
+  ],
+  "retried_ids": [
+    3,
+    10,
+    15,
+    16,
+    31,
+    41,
+    49
+  ],
+  "note": "One replay of fallback dialogues. Summary excludes superseded attempts."
+}

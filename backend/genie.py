@@ -38,6 +38,7 @@ class Conversation:
     search: dict = field(default_factory=dict)
     restrictions: dict = field(default_factory=dict)
     swap: tuple | None = None
+    usage: dict | None = None
     planner: str = "local"
     pending: tuple | None = None
     prompt: tuple | None = None
@@ -53,6 +54,7 @@ def lines(cart):
 
 async def respond(turn, state, tool, reply_id):
     msg = normalize(turn.message)
+    state.usage = None
     state.planner = "local"
     swap, state.swap = state.swap, None
     if swap and turn.reply_to == swap[0]:
@@ -259,7 +261,9 @@ async def respond(turn, state, tool, reply_id):
 
     slots = extract(msg, state.restrictions)
     original_query = slots["query"]
-    if plan and plan.action == "search" and plan.query and not slots.get("cuisine") and not slots.get("restaurant") and slots["query"]:
+    # Never broaden an explicit short dish name (e.g. chicken biryani to biryani).
+    if (plan and plan.action == "search" and plan.query and not slots.get("cuisine")
+            and not slots.get("restaurant") and len(original_query.split()) > 3):
         slots.update(query=normalize(plan.query), dish_only=True)
     state.restrictions = slots["restrictions"]
     state.offer = None
@@ -284,6 +288,9 @@ async def respond(turn, state, tool, reply_id):
     state.results = options["restaurants"]
     state.search = slots
     if not options["restaurants"]:
+        if slots.get("restaurant"):
+            return ("I couldn't find a qualifying match at that restaurant. "
+                    "Can you check the restaurant name or share its ID?", options)
         return (f"I found no open match for {qty_label(slots['quantity'])} within your diet, allergens, budget and filters. "
                 "Which other dish or restaurant should I try?", options)
     best = options["restaurants"][0]
@@ -343,8 +350,8 @@ async def run_turn(turn, state, headers, url, emit):
                         ok = True
                     except ValueError as exc:
                         message, data, ok = str(exc), {}, False
-        planner = state.planner
-    return {"planner": planner, "event": "reply", "id": str(reply_id), "message": message,
+        planner, usage = state.planner, state.usage
+    return {"usage": usage, "planner": planner, "event": "reply", "id": str(reply_id), "message": message,
             "tools": calls, "data": data, "ok": ok}
 
 

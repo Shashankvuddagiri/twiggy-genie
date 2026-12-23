@@ -51,12 +51,22 @@ def advance():
                 WHEN 'OUT_FOR_DELIVERY' THEN 'DELIVERED'
             END FROM due WHERE o.id=due.id AND o.status=due.status
         """))
+        # A single API worker owns the simulator. Check once on startup for unfinished orders.
+        return conn.scalar(text("""
+            SELECT EXISTS(SELECT 1 FROM orders WHERE status NOT IN ('DELIVERED','CANCELLED'))
+        """))
+
+
+wake_simulator = asyncio.Event()
 
 
 async def simulate():
     while True:
         try:
-            await run_in_threadpool(advance)
+            wake_simulator.clear()
+            if not await run_in_threadpool(advance):
+                await wake_simulator.wait()
+                continue
         except SQLAlchemyError:
             logging.getLogger(__name__).exception("Order simulation failed, retrying")
         await asyncio.sleep(0.5)

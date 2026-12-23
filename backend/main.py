@@ -1,4 +1,7 @@
 import asyncio
+import os
+from starlette.staticfiles import StaticFiles
+from mcp.server.transport_security import TransportSecuritySettings
 from contextlib import asynccontextmanager, suppress
 from . import orders
 from . import genie
@@ -15,9 +18,17 @@ from .commerce import Cart, Restrictions, Results, cart_for, search
 from sqlalchemy import text
 
 from .auth import principal, router
-from .db import engine
+from .db import ROOT, engine
 
-mcp = FastMCP("Twiggy Genie", stateless_http=True, streamable_http_path="/mcp")
+public_host = os.getenv("RENDER_EXTERNAL_HOSTNAME") or os.getenv("TWIGGY_PUBLIC_HOST")
+security = None
+if public_host:
+    security = TransportSecuritySettings(
+        allowed_hosts=[public_host, public_host + ":443", "127.0.0.1:*", "localhost:*"],
+        allowed_origins=["https://" + public_host, "http://127.0.0.1:*", "http://localhost:*"],
+    )
+mcp = FastMCP("Twiggy Genie", stateless_http=True, streamable_http_path="/mcp",
+              transport_security=security)
 transport = mcp.streamable_http_app()
 
 
@@ -66,6 +77,11 @@ class Menu(BaseModel):
     is_open: bool
     open_hours: str
     dishes: list[Dish]
+
+
+@app.get("/livez")
+def live():
+    return {"status": "ok"}
 
 
 @app.get("/health")
@@ -154,8 +170,11 @@ async def place_order(ctx: Context, confirmation_id: UUID, confirmed: bool) -> P
     The client gathers consent. For SECOND_APPROVAL_REQUIRED show the total again,
     wait for another affirmative user reply and use the new confirmation_id.
     """
-    return await run_in_threadpool(place, ctx.request_context.request.state.user_id,
-                                   confirmation_id, confirmed)
+    result = await run_in_threadpool(place, ctx.request_context.request.state.user_id,
+                                     confirmation_id, confirmed)
+    if result.status == "PLACED":
+        orders.wake_simulator.set()
+    return result
 
 
 @mcp.tool()
@@ -170,3 +189,9 @@ async def cancel_order(ctx: Context, order_id: UUID) -> orders.Tracking:
     """Cancel your order before delivery. Cancellation is final and safe to retry."""
     return await run_in_threadpool(orders.tracking, ctx.request_context.request.state.user_id,
                                    order_id, cancel=True)
+
+
+# Keep this last so API routes and the exact MCP path retain precedence.
+dist = ROOT / "frontend" / "dist"
+if dist.is_dir():
+    app.mount("/", StaticFiles(directory=dist, html=True), name="frontend")
