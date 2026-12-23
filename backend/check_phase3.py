@@ -44,6 +44,15 @@ async def main():
         def account(**changes):
             return bearer(http.post("/api/eval/token", json=dict(PROFILE, **changes)))
 
+        async with session(account(budget=500)) as c:
+            added = await call(c, "add_to_cart", dish_id="D0001")
+            swap = dict(replace_dish_id="D0001", expected_revision=added["revision"])
+            await reject(c, "D0002", "Diet conflict", **swap)
+            await reject(c, "D0004", "Budget exceeded", restrictions={"budget": 100}, **swap)
+            await call(c, "add_to_cart", dish_id="D0001", set_quantity=True)
+            await reject(c, "D0004", "cart changed", **swap)
+            print("Atomic swap rollback and stale revision passed")
+
         owner = account()
         async with session(owner) as c:
             tools = (await c.list_tools()).tools

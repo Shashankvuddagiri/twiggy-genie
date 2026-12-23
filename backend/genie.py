@@ -14,6 +14,8 @@ from mcp import ClientSession
 from mcp.client.streamable_http import streamable_http_client
 from pydantic import BaseModel, Field
 
+from .planner import interpret
+from .swaps import propose
 from .auth import digest, principal
 from .language import COUNT, extract, intent, normalize, number
 
@@ -35,6 +37,8 @@ class Conversation:
     results: list = field(default_factory=list)
     search: dict = field(default_factory=dict)
     restrictions: dict = field(default_factory=dict)
+    swap: tuple | None = None
+    planner: str = "local"
     pending: tuple | None = None
     prompt: tuple | None = None
 
@@ -49,6 +53,19 @@ def lines(cart):
 
 async def respond(turn, state, tool, reply_id):
     msg = normalize(turn.message)
+    state.planner = "local"
+    swap, state.swap = state.swap, None
+    if swap and turn.reply_to == swap[0]:
+        if msg in {"yes", "yes please", "confirm", "swap it", "sure"}:
+            cart = await tool("add_to_cart", **swap[1])
+            state.selected = swap[1]["dish_id"]
+            state.restrictions = swap[1]["restrictions"]
+            state.results.clear()
+            state.search.clear()
+            state.prompt = (reply_id, "checkout")
+            return lines(cart) + " Ready to preview?", cart
+        if msg in {"no", "no thanks", "keep it"}:
+            return "Kept your original cart.", {}
     pending, state.pending = state.pending, None
     prompt, state.prompt = state.prompt, None
     if prompt and turn.reply_to == prompt[0] and msg in {"yes", "yes please", "sure"}:
@@ -129,6 +146,12 @@ async def respond(turn, state, tool, reply_id):
             return await add(item["dish_id"], quantity)
         return offer_item(state, item, quantity, reply_id, [item])
 
+    comparative = re.fullmatch(
+        r"(?:(?:find|show|get|suggest|recommend)(?: me)? |is there |do you have )?"
+        r"(?:(?:a|any|something|anything|another) )?(cheaper|faster|quicker)"
+        r"(?: one| option| alternative| dish)?", msg)
+    if comparative:
+        msg = "cheaper" if comparative[1] == "cheaper" else "faster"
     if msg in {"what else", "another one", "another option", "something else", "anything else",
                "something cheaper", "anything cheaper", "show me something cheaper", "cheaper", "is there anything cheaper",
                "something faster", "anything faster", "faster", "show me more"}:
@@ -148,12 +171,7 @@ async def respond(turn, state, tool, reply_id):
     if state.offer:
         current = next(d for d in state.results if d["dish_id"] == state.offer["dish"])
         if re.search(r"\b(?:allergens?|contain|ingredients|how spicy|how much|how long|is it veg)\b", msg):
-            listed = current["allergens"]
-            info = "Allergens unknown" if listed is None else "Listed allergens: " + (", ".join(listed) or "none")
-            state.prompt = (reply_id, "add it")
-            return (f"{current['dish_name']} is {current['veg_type']}, ₹{current['price']} each, "
-                    f"spice {current['spice_level']}/5. City estimate {current['eta_minutes']} min. "
-                    f"{info}. Please check with the restaurant for allergies. Add it?", {})
+            return details(state, current, reply_id)
         if msg in {"show their menu", "show me their menu", "their menu", "what else do they serve"}:
             msg = "show menu for " + current["restaurant_id"].lower()
         take = re.fullmatch(r"(?:add|i'll take|i'd like) (" + COUNT + r")(?: of (?:those|them|these))?", msg)
@@ -192,6 +210,29 @@ async def respond(turn, state, tool, reply_id):
         return await add(**state.offer)
 
     action = intent(msg)
+    explicit_swap = re.search(r"\b(swap|switch|trade|replace)\b", msg)
+    plan = None
+    if explicit_swap or (action == "search" and not re.match(
+            r"^(?:add|order|cancel|place|remove|set|find|show menu)\b", msg)):
+        plan = await interpret(msg, state)
+        if plan:
+            state.planner = "llm"
+    if explicit_swap or (plan and plan.action == "swap"):
+        state.offer = None
+        return await propose(msg, state, tool, reply_id, plan)
+    if plan and plan.action == "cart":
+        action = "cart"
+    if plan and state.results and plan.action in {"cheapest", "fastest", "details"}:
+        filters = extract(msg, state.restrictions)
+        if filters["restrictions"] == state.restrictions and not any(
+                k in filters for k in ("max_spice", "min_spice", "max_eta_minutes")):
+            if plan.action == "details" and state.offer:
+                current = next(r for r in state.results if r["dish_id"] == state.offer["dish"])
+                return details(state, current, reply_id)
+            if plan.action != "details":
+                key = "price" if plan.action == "cheapest" else "eta_minutes"
+                best = min(state.results, key=lambda d: d[key])
+                return offer_item(state, best, state.search.get("quantity", 1), reply_id, [best])
     if msg == "place order" or msg == "place my order":
         action = "preview"
     cancel = re.fullmatch(r"cancel (?:my |the |this |last )?(?:order|it)(?: [a-f0-9-]{36})?", msg)
@@ -217,6 +258,9 @@ async def respond(turn, state, tool, reply_id):
         return f"{menu['name']} is {availability}. Full menu, unfiltered. {names}.", menu
 
     slots = extract(msg, state.restrictions)
+    original_query = slots["query"]
+    if plan and plan.action == "search" and plan.query and not slots.get("cuisine") and not slots.get("restaurant") and slots["query"]:
+        slots.update(query=normalize(plan.query), dish_only=True)
     state.restrictions = slots["restrictions"]
     state.offer = None
     if not any(slots.get(k) for k in ("query", "restaurant", "cuisine")) and state.search:
@@ -233,6 +277,10 @@ async def respond(turn, state, tool, reply_id):
     if dish and re.match(r"^(?:please )?add\b", msg):
         return await add(dish[0].upper(), slots["quantity"])
     options = await tool("search_restaurants", **slots)
+    if not options["restaurants"] and original_query and slots["query"] != original_query:
+        # Retry the parsed dish without changing any user constraints.
+        slots["query"] = original_query
+        options = await tool("search_restaurants", **slots)
     state.results = options["restaurants"]
     state.search = slots
     if not options["restaurants"]:
@@ -243,6 +291,15 @@ async def respond(turn, state, tool, reply_id):
     if re.match(r"^(?:please )?add\b", msg):
         return await add(best["dish_id"], qty)
     return offer_item(state, best, qty, reply_id, state.results)
+
+
+def details(state, current, reply_id):
+    listed = current["allergens"]
+    info = "Allergens unknown" if listed is None else "Listed allergens: " + (", ".join(listed) or "none")
+    state.prompt = (reply_id, "add it")
+    return (f"{current['dish_name']} is {current['veg_type']}, ₹{current['price']} each, "
+            f"spice {current['spice_level']}/5. City estimate {current['eta_minutes']} min. "
+            f"{info}. Please check with the restaurant for allergies. Add it?", {})
 
 
 def offer_item(state, best, qty, reply_id, rows):
@@ -286,7 +343,8 @@ async def run_turn(turn, state, headers, url, emit):
                         ok = True
                     except ValueError as exc:
                         message, data, ok = str(exc), {}, False
-    return {"event": "reply", "id": str(reply_id), "message": message,
+        planner = state.planner
+    return {"planner": planner, "event": "reply", "id": str(reply_id), "message": message,
             "tools": calls, "data": data, "ok": ok}
 
 

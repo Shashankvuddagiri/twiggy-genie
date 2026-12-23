@@ -1,21 +1,12 @@
-// Original inline artwork. Food is illustrative and selected by cuisine.
 export function Genie(){
-  return <svg aria-hidden="true" viewBox="0 0 240 174" className="genie">
-    <g fill="#ed8b48"><path d="M43 31q0 15 14 17-14 1-14 17-2-15-15-17 14-3 15-17M190 20q0 11 10 12-10 1-10 12-2-11-11-12 10-2 11-12M205 94q0 18 16 19-15 2-16 18-2-16-17-18 15-3 17-19"/></g>
-    <g stroke="#184a3c" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round">
-    <path fill="#65c79c" d="M63 108Q40 113 41 91C23 87 18 70 27 69q3-9 11 2 0-18 9-11l5 16q6-8 11-2 3 7-5 15l13 2M163 90q19 12 28-12l13 4q-3 39-48 33"/>
-    <path fill="#fffaf1" d="M163 72h67l-8 7h-51zM169 71q3-23 27-24 24 0 28 24z"/><circle cx="196" cy="43" r="4" fill="#f4ad45"/>
-    <path fill="#65c79c" d="M115 37c-34-3-54 17-55 54-2 41 32 53 65 47 17-3 18 12 1 15q42 9 48-16c5-17-11-19-6-41 5-33-18-58-53-59z"/>
-    <path fill="#fffdf4" d="M83 58L72 40Q49 28 65 13q11-10 26-2 23-18 36 4 18-2 22 12 4 14-16 19l-3 6z"/>
-    <path fill="none" d="M81 49l49-6m-28-2-4-13m19 11 2-11"/>
-    <path fill="#f8aa51" d="M75 116q33 19 75-1l-6 11q-32 17-65 1z"/>
-    <path fill="#f8aa51" d="M118 126l22 15-15 2-9-12-10 13-14-1 18-17z"/>
-    <path d="M88 79v5m45-5v5" strokeWidth="7"/><path d="M103 92q8 11 16-1" fill="none"/>
-    </g><g fill="#ffc29b"><ellipse cx="79" cy="93" rx="8" ry="4"/><ellipse cx="143" cy="93" rx="8" ry="4"/></g>
-  </svg>
+ return <img className="genie" src="/genie.webp" alt="" />
 }
 
+// Photos represent dish families. Keep an illustration for dishes without a suitable photo.
+const photos = [/upma|khichdi/i,/custard/i,/paratha/i,/dosa/i,/biryani|rice/i,/paneer|manchurian/i,/noodles/i,/salad|quinoa|sprouts/i,/idli|vada$/i,/jamun/i,/chole/i,/brownie/i,/chicken/i,/pav bhaji/i,/dal makhani/i,/puri|chaat/i]
 export function Food({name}:{name:string}){
+ const tile=photos.findIndex(pattern=>pattern.test(name))
+ if(tile>=0)return <span className="food photo" aria-hidden="true"><img loading="lazy" src="/food.webp" alt="" style={{left:(-100*(tile%4)-1)+"%",top:(-100*Math.floor(tile/4)-1)+"%"}}/></span>
   const rice=/rice|biryani|khichdi/i.test(name)
   const sweet=/custard|dessert|chikki|rasmalai|brownie|jamun/i.test(name)
   const dosa=/dosa|roll|paratha/i.test(name)

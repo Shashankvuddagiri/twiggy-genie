@@ -1,0 +1,76 @@
+.account .entryLink { background:var(--wash);color:#a53814;padding:10px 17px;border-radius:24px }
+.profileBox {width:min(850px,95vw);max-width:none;max-height:94dvh;border:none;padding:0;border-radius:28px;color:var(--ink);box-shadow:0 28px 100px #29160740}
+.profileBox::backdrop{background:#27150e70;backdrop-filter:blur(7px)}
+.profileLayout{display:grid;grid-template-columns:35% 1fr;max-height:94dvh;grid-template-rows:minmax(0,1fr)}
+.profileArt{display:flex;flex-direction:column;align-items:flex-start;overflow:hidden;isolation:isolate;position:relative;background:linear-gradient(140deg,#fff1df,#ffcc96);padding:32px 26px 25px}
+.profileArt:before{position:absolute;content:"";width:118%;aspect-ratio:1;border-radius:50%;left:-12%;top:29%;z-index:-1;background:#ffffff38;box-shadow:0 0 0 1px #fff7,0 0 0 22px #fffa5c11,0 0 0 23px #fff6,0 0 0 49px #ffffff1c}
+.profileArt .wordmark{display:flex;align-items:center;gap:5px;font:600 21px Fraunces,serif;letter-spacing:-1px}
+.wordmark svg{width:32px;height:32px;color:white;background:#da501f;border-radius:11px;padding:5px;margin-right:4px}
+.profileArt em{color:var(--brand)}
+.pitch{font:600 39px/1.05 Fraunces,serif;letter-spacing:-1.8px;margin:clamp(20px,5vh,50px) 0 14px}
+.profileArt img{width:118%;align-self:center;min-height:0;object-fit:contain;margin:auto;filter:drop-shadow(0 9px 9px #ac52151c)}
+.profileFoot{margin-top:24px;width:100%;border-top:1px solid #8b441527;padding-top:18px}
+.profileFoot span{font-weight:700;font-size:14px}
+.profileFoot p{color:#754d35;font-size:13px;margin-top:5px}
+.profileFoot button,.mobileNote button{padding:6px 0;color:#883714;font-size:13px;margin-top:6px}
+.profileFoot svg,.mobileNote svg{width:16px}
+.profileMain,.profileMain form{min-height:0;min-width:0;display:flex;flex-direction:column}
+.profileMain{--pad:34px}
+.profileTop{display:flex;align-items:center;justify-content:space-between;padding:23px var(--pad) 14px}
+.profileTop>button{border-radius:50%;background:#f7f5f1}
+.switcher{background:#f6f4f0;border-radius:16px;padding:4px;display:flex;gap:2px}
+.switcher button{font-size:13px;padding:9px 15px;color:#74665b}
+.switcher button[aria-pressed=true]{background:white;color:var(--brand);box-shadow:0 1px 5px #6233111c}
+.profileContent{overflow:auto;overscroll-behavior:contain;padding:10px var(--pad) 5px;scrollbar-width:thin}
+.profileContent h2{font-size:33px;line-height:1.1;margin-bottom:7px;display:block}
+.profileContent p{font-size:14px;margin-bottom:24px}
+.profileContent label,.profileContent legend{font-size:14px;font-weight:650;display:flex;gap:8px;align-items:center;margin:0 0 7px;padding:0}
+.profileContent small{font-size:12px;font-weight:400}
+.fields{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}
+.fields>div{min-width:0}
+.entry{background:#fdfcfb;border:1px solid #e5ded6;border-radius:13px;padding:0 13px;height:46px;display:flex;align-items:center;gap:10px;margin-bottom:17px}
+.entry svg{width:17px;color:#907e70}
+.entry input,.entry select{min-width:0;flex:1;width:100%;font:inherit;border:0;outline:none;background:transparent;padding:0;height:100%;font-size:14px}
+.entry select{appearance:none;cursor:pointer}
+.entry:focus-within{border-color:#df673e;box-shadow:0 0 0 3px #ffeada}
+.entry button{padding:5px}
+.profileContent fieldset{margin:0 0 15px}
+.dietTiles{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.dietTiles button,.allergyList button{border:1px solid #e6dfd8;gap:6px;font-size:13px;font-weight:550}
+.dietTiles button{flex-direction:column;padding:11px 3px}
+.dietTiles svg{color:#427355}
+.dietTiles button:nth-child(3) svg{color:#bd771b}
+.dietTiles button:last-child svg{color:#b6482e}
+.profileContent button[aria-pressed=true]{background:#fff2e7;color:#aa390f;border-color:#e87e51}
+.allergyList{display:flex;gap:7px;flex-wrap:wrap}
+.allergyList button{border-radius:24px;padding:7px 12px;overflow-wrap:anywhere;max-width:100%}
+.allergyList svg{width:14px;height:14px}
+.profileActions{padding:16px var(--pad) 25px;background:white}
+.profileActions button{min-height:46px}
+.profileActions [role=alert]{font-size:14px;margin-bottom:12px}
+.stepLabel{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:#aa390f;margin-bottom:16px}
+.stepLabel i{display:block;width:36px;height:4px;background:#f3e7da;border-radius:6px}
+.stepLabel i:first-child,.stepLabel i.filled{background:#de5824}
+.mobileNote{display:none}
+@media(max-width:980px){.account .entryLink{display:none}}
+@media(max-width:760px){
+ .profileBox{width:min(510px,96vw);border-radius:23px}
+ .profileLayout{display:flex;flex-direction:column}
+ .profileArt{display:none}
+ .profileMain{--pad:20px}
+ .profileTop{background:linear-gradient(120deg,#fff1e5,#ffdcba);padding:15px var(--pad)}
+ .switcher{background:#ffffff80}
+ .switcher button{padding:8px 10px}
+ .profileContent{padding-top:22px}
+ .profileContent h2{font-size:28px}
+ .profileContent p{margin-bottom:17px}
+ .profileActions{border-top:1px solid var(--line);padding:12px var(--pad)}
+ .mobileNote{display:block;margin-top:15px}
+ .dietTiles button{font-size:11px}
+ .entry input,.entry select{font-size:16px}
+ .fields{gap:8px}
+ .entry{padding:0 8px;gap:5px}
+ .allergyList button{padding:7px 9px}
+}
+@media(max-width:370px){.profileMain{--pad:13px}.switcher button{padding:8px}.dietTiles{grid-template-columns:repeat(2,1fr)}}
+@media(max-height:560px){.profileArt .pitch{display:none}.profileFoot{margin-top:5px}.profileTop{padding-block:9px}.profileActions{padding-block:10px}}

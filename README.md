@@ -103,6 +103,37 @@ After reviewing the preview, an affirmative turn such as `Send-GenieTurn 'yes' $
 
 Use `POST /api/chat?stream=true` for newline-delimited JSON with tool_start and tool_end events for actual calls followed by a reply. Conversation context is local to a bearer session and expires after 30 minutes of inactivity or a restart. Database carts and orders persist. After a restart, request a fresh checkout preview.
 
+### Optional local LLM
+
+I tested Qwen2.5 1.5B Instruct Q4_K_M with llama.cpp b6500 on Windows x64. From the repository root with the virtual environment created, download once and start the model in its own PowerShell window.
+
+```powershell
+curl.exe -fLsS https://github.com/ggml-org/llama.cpp/releases/download/b6500/llama-b6500-bin-win-cpu-x64.zip -o .venv/llama.zip
+if ((Get-FileHash .venv/llama.zip).Hash -ne '73e00267e852e666a6fce2c3fb7a2603dd1934a37259f3f45c2c1b6983fa605a') { throw 'Unexpected archive' }
+Expand-Archive .venv/llama.zip .venv/llama -Force
+curl.exe -fLsS https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/main/qwen2.5-1.5b-instruct-q4_k_m.gguf -o .venv/qwen.gguf
+.venv/llama/llama-server.exe -m .venv/qwen.gguf --port 8091 -a qwen -c 2048
+```
+
+Start the API with these settings in place of the normal Uvicorn command.
+
+```powershell
+$env:GENIE_LLM_URL='http://127.0.0.1:8091/v1'
+.venv/Scripts/python -m uvicorn backend.main:app --port 8020
+```
+
+In another terminal run the live checks. They create test users.
+
+```powershell
+$env:TWIGGY_TEST_URL='http://127.0.0.1:8020'
+.venv/Scripts/python -X utf8 -u -m evals.check_planner
+.venv/Scripts/python -X utf8 -u -m backend.check_phase3
+```
+
+A compatible chat completions endpoint must support JSON schema. Optional server variables GENIE_LLM_MODEL and GENIE_LLM_KEY select a model and provider key. With a remote endpoint, the provider receives the current normalized message, previous query and selected food names. Use a trusted endpoint and avoid personal details in chat. Genie never forwards the session bearer, profile or full catalogue. If disabled, unavailable or malformed, the planner falls back to local parsing. The reply's planner field indicates llm or local. The model suggests intents and food keywords. MCP supplies prices and eligibility and the application formats responses.
+
+Try “Add D0001”, “Swap it for something cheaper”, then approve the swap using its reply ID. A proposal keeps the same restaurant and quantity. The add_to_cart tool accepts replace_dish_id and expected_revision for atomic swaps. Changed carts require a new proposal. Checkout always needs a fresh preview and separate approval.
+
 ## MCP tools
 
 Connect a Streamable HTTP client to `http://127.0.0.1:8020/mcp`. Include `Authorization: Bearer <token>` on every request.

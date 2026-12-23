@@ -102,7 +102,7 @@ async def get_menu(restaurant_id: str) -> Menu:
 @mcp.tool()
 async def search_restaurants(
     ctx: Context, query: str = "", cuisine: str = "", max_price: PositiveInt | None = None,
-    max_spice: Annotated[int, Field(ge=1, le=5)] | None = None,
+    max_spice: Annotated[int, Field(ge=0, le=5)] | None = None,
     max_eta_minutes: PositiveInt | None = None, restrictions: Restrictions | None = None,
     lat: Annotated[float, Field(ge=-90, le=90)] | None = None,
     lng: Annotated[float, Field(ge=-180, le=180)] | None = None,
@@ -122,12 +122,16 @@ async def search_restaurants(
 @mcp.tool()
 async def add_to_cart(ctx: Context, dish_id: str, quantity: PositiveInt = 1,
                       restrictions: Restrictions | None = None, set_quantity: bool = False,
-                      remove: bool = False) -> Cart:
+                      remove: bool = False, replace_dish_id: str | None = None,
+                      expected_revision: int | None = None) -> Cart:
     """Increment quantity or use set_quantity to replace an existing line's count. Successful adds retain
     stricter restrictions for the cart. Set remove to delete the line.
+    For an atomic swap supply replace_dish_id and expected_revision from view_cart.
+    This moves the entire old quantity onto dish_id, merging existing lines.
     """
     return await run_in_threadpool(cart_for, ctx.request_context.request.state.user_id,
-                                   dish_id, quantity, restrictions, set_quantity, remove)
+                                   dish_id, quantity, restrictions, set_quantity, remove,
+                                   replace_dish_id, expected_revision)
 
 
 @mcp.tool()

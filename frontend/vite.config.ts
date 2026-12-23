@@ -1,5 +1,5 @@
 import {defineConfig} from "vite"
 export default defineConfig({
   server: {host:"127.0.0.1",port:5173,strictPort:true,
-    proxy:{"/api":"http://127.0.0.1:8020"}}
+    proxy:{"/api":process.env.TWIGGY_API_URL||"http://127.0.0.1:8020"}}
 })

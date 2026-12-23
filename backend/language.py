@@ -58,6 +58,7 @@ def number(word):
 
 
 def normalize(message):
+    message = message.strip().strip('“”‘’"\'').strip()
     text = " ".join(message.casefold().replace("’", "'").split()).strip(".!? ")
     text = re.sub(r"(?<=\d),(?=\d{3}\b)", "", text)
     text = re.sub(r"^(?:(?:hey|hi|hello)(?: genie)?|genie|please|could you|would you|can you|kindly)[, ]+", "", text)
@@ -129,6 +130,8 @@ def extract(message, previous):
         text = re.sub(mild, " ", text)
     elif "spicy" in text:
         slots["min_spice"] = 4
+    # Remove the destination before capturing a restaurant name and its numeric suffix.
+    text = re.sub(r"\s+(?:in|into|to) (?:(?:my|the) )?(?:cart|basket)$", "", text)
     named = re.search(r"\b(?:from|at)\s+([^,]+)", text)
     if named:
         slots["restaurant"] = named[1].strip()
@@ -145,7 +148,11 @@ def extract(message, previous):
                   r"something|anything|nice|good|a|an|the|for|of|and|with|that|food|dishes|dish|"
                   r"servings?|portions?|plates?|people|lunch|dinner|meal|breakfast|spicy|mild|vegetarian|veg|jain|"
                   r"eggetarian|rupees|rs|inr|" + COUNT + r")\b", " ", text)
+    # A common description of dosa, also useful when the planner is offline.
+    rice_crepe = re.search(r"\brice (?:crepes?|pancakes?)\b", text)
     query = " ".join(re.findall(r"[a-z0-9]+", text))
+    if rice_crepe and ("south indian" in text or "south india" in text or "fermented" in text):
+        query = "dosa"
     query = {"light":"healthy", "dessert":"desserts", "sweet":"desserts",
              "sweets":"desserts",}.get(query, query)
     if query in CUISINES:

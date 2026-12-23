@@ -135,7 +135,7 @@ def search(uid, query, cuisine, max_price, max_spice, max_eta_minutes, restricti
             if not any(query.strip().casefold() in v.casefold() for v in fields):
                 continue
             eta = d.prep_minutes + travel(d, target)
-            if (max_spice and d.spice_level > max_spice) or (max_eta_minutes and eta > max_eta_minutes):
+            if (max_spice is not None and d.spice_level > max_spice) or (max_eta_minutes and eta > max_eta_minutes):
                 continue
             matches[d.restaurant_id] = Match(
                 restaurant_id=d.restaurant_id, name=d.restaurant_name, city=d.city,
@@ -146,8 +146,25 @@ def search(uid, query, cuisine, max_price, max_spice, max_eta_minutes, restricti
                        eta_basis="city estimate" if lat is None else "coordinates")
 
 
-def cart_for(uid, dish_id=None, quantity=1, restrictions=None, set_quantity=False, remove=False):
+def cart_for(uid, dish_id=None, quantity=1, restrictions=None, set_quantity=False, remove=False,
+             replace_dish_id=None, expected_revision=None):
     with engine.begin() as conn:
+        if replace_dish_id is not None:
+            if (remove or set_quantity or quantity != 1 or not dish_id or
+                    replace_dish_id == dish_id or expected_revision is None):
+                raise ValueError("Provide distinct swap items and the current cart revision")
+            _, _, _, revision = policy(conn, uid, restrictions)
+            if revision != expected_revision:
+                raise ValueError("Your cart changed. Please request a new swap.")
+            # The user lock and transaction span both deletion and full cart validation.
+            quantity = conn.execute(text("""
+                DELETE FROM cart_items WHERE user_id=:uid AND dish_id=:old
+                RETURNING quantity
+            """), {"uid": uid, "old": replace_dish_id}).scalar_one_or_none()
+            if quantity is None:
+                raise ValueError("Item no longer in cart")
+        elif expected_revision is not None:
+            raise ValueError("Revision requires a swap target")
         if remove:
             policy(conn, uid, None)
             params = {"uid": uid, "dish": dish_id}
