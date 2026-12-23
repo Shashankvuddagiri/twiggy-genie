@@ -1,0 +1,54 @@
+{
+  "summary": {
+    "scenarios": 1,
+    "passed": 1,
+    "success_pct": 100.0,
+    "violations": 0,
+    "turns": 2,
+    "avg_tools": 1.0,
+    "avg_scenario_ms": 2147,
+    "avg_turn_ms": 1074,
+    "model_calls": 1,
+    "model_plans": 1,
+    "prompt_tokens": 566,
+    "completion_tokens": 20,
+    "provider_usd": 0.0001715
+  },
+  "scenarios": [
+    {
+      "id": 43,
+      "success": true,
+      "turns": [
+        {
+          "message": "I fancy tiny crispy hollow shells filled with tangy water",
+          "reply": "1 × Pani Puri (Regular) at Urban Junction 109 for ₹92. City estimate 22 min. Add it to your cart?",
+          "ms": 1567,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "llm",
+          "usage": {
+            "model": "gemini-3.1-flash-lite",
+            "local": false,
+            "prompt_tokens": 566,
+            "completion_tokens": 20
+          }
+        },
+        {
+          "message": "Which one is cheapest",
+          "reply": "1 × Pani Puri (Regular) at Urban Junction 109 for ₹92. City estimate 22 min. Add it to your cart?",
+          "ms": 580,
+          "tools": [],
+          "planner": "local",
+          "usage": null
+        }
+      ],
+      "violations": [],
+      "outcome": "cheapest",
+      "final_cart": {}
+    }
+  ],
+  "origin": "https://twiggy-genie-5xam.onrender.com",
+  "started_utc": "2026-12-23T17:09:24.284163+00:00",
+  "suite": "additional"
+}

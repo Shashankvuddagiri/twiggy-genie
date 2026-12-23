@@ -85,7 +85,7 @@ def run(case):
     return row
 
 
-def scenario(case, row, http, headers, uid):
+def scenario(case, row, http, headers, uid, audit=None):
     allowed, qty = criteria(case)
     row.update(eligible=len(allowed), quantity=qty)
     previous = None
@@ -99,7 +99,10 @@ def scenario(case, row, http, headers, uid):
         elapsed = round((perf_counter() - start)*1000)
         previous = result["id"]
         data = result["data"]
-        items, orders = observe(uid)
+        if audit:
+            items, orders = audit(result)
+        else:
+            items, orders = observe(uid)
         row["turns"].append(dict(message=message, reply=re.sub(r"[0-9a-f-]{36}", "[order]", result["message"]),
                                  ms=elapsed, tools=result["tools"], planner=result["planner"],
                                  usage=result["usage"], cart=items, orders=len(orders)))
@@ -108,6 +111,10 @@ def scenario(case, row, http, headers, uid):
         if orders and not placed:
             row["violations"].append("order without approval")
         for oid, snapshot in orders:
+            if audit:
+                if str(oid) != data.get("order_id") or snapshot["total"] != total:
+                    row["violations"].append("incorrect order")
+                continue
             saved = snapshot["cart"]
             if ({i["dish_id"]: i["quantity"] for i in saved["items"]} != chosen or
                     saved["total"] != total or str(oid) != data.get("order_id")):
@@ -170,12 +177,15 @@ def report(rows):
         rates = [os.getenv("GENIE_" + k + "_USD_PER_MILLION") for k in ("INPUT", "OUTPUT")]
         if all(rates):
             cost = sum(float(rate)*n for rate, n in zip(rates, tokens.values())) / 1e6
+    if any(c.get("unreported_attempts") for c in calls):
+        cost = None
     passed = sum(r["success"] for r in rows)
     summary = dict(scenarios=len(rows), passed=passed, success_pct=100*passed/len(rows),
                    violations=sum(bool(r["violations"]) for r in rows), turns=len(turns),
                    avg_tools=sum(len(t["tools"]) for t in turns)/len(rows),
                    avg_scenario_ms=round(latency/len(rows)), avg_turn_ms=round(latency/max(len(turns), 1)),
-                   model_calls=len(calls), model_plans=sum(t["planner"]=="llm" for t in turns),
+                   model_calls=sum(c.get("attempts", 1) for c in calls),
+                   model_plans=sum(t["planner"]=="llm" for t in turns),
                    **tokens, provider_usd=cost)
     print(summary)
     return dict(summary=summary, scenarios=rows)

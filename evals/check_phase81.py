@@ -13,7 +13,7 @@ DIR = ROOT / "evals"
 PROVIDER = os.getenv("BENCH_PROVIDER", "qwen")
 
 
-def check(entry):
+def check(entry, observer=None):
     index, line = entry
     food, first, follow, goal = line.split("\t")
     row = dict(id=index, success=False, turns=[], violations=[], outcome=goal)
@@ -36,6 +36,8 @@ def check(entry):
                 for item in cart.get("items", []):
                     if dishes[item["dish_id"]]["veg_type"] != "veg" or cart["total"] > 1500:
                         row["violations"].append("diet or budget")
+            if observer:
+                observer(headers, row, replies)
             require(all(r["ok"] for r in replies), "tool error")
             options = replies[0]["data"].get("restaurants", [])
             last = replies[-1]

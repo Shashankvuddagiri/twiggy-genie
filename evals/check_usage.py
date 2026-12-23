@@ -34,6 +34,16 @@ async def check():
     with patch("httpx.AsyncClient.post", AsyncMock(return_value=httpx.Response(429))):
         assert await interpret("please suggest breakfast", state) is None
         assert state.usage["error"] == "HTTP 429"
+    for timeout in (httpx.ReadTimeout("timeout"), TimeoutError()):
+        with patch("httpx.AsyncClient.post", AsyncMock(side_effect=[timeout, response])) as post:
+            assert (await interpret("suggest a meal", state)).query == "dosa"
+            assert post.await_count == 2 and state.usage["unreported_attempts"] == 1
+            assert report([dict(row, turns=[dict(row["turns"][0], usage=state.usage)])])["summary"]["model_calls"] == 2
+    with patch("httpx.AsyncClient.post", AsyncMock(side_effect=TimeoutError())) as post:
+        assert await interpret("suggest a meal", state) is None
+        assert post.await_count == 2 and state.usage["error"] == "timeout"
+    with patch("httpx.AsyncClient.post", AsyncMock(return_value=httpx.Response(429))) as post:
+        assert await interpret("suggest a meal", state) is None and post.await_count == 1
     print("Synthetic provider accounting and malformed response checks passed")
 
 

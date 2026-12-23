@@ -1,4 +1,5 @@
 """Optional OpenAI-compatible intent planner. Only the application runs MCP tools."""
+import asyncio
 import json
 from collections import deque
 from time import monotonic
@@ -94,13 +95,29 @@ async def interpret(message, state):
     headers = {"Authorization": f"Bearer {key}"} if key else {}
     state.usage = {"model": body["model"], "local": False,
                    "prompt_tokens": None, "completion_tokens": None}
-    if gemini and not has_capacity():
-        state.usage["error"] = "HTTP 429"
-        return None
     try:
         state.usage["local"] = httpx.URL(base).host in {"localhost", "127.0.0.1", "::1"}
         async with httpx.AsyncClient(timeout=20, trust_env=False) as http:
-            response = await http.post(base + "/chat/completions", json=body, headers=headers)
+            if gemini:
+                # Retry inference only, before any commerce action. Account for
+                # both attempts and keep their combined wait within 20 seconds.
+                state.usage["attempts"] = 0
+                for seconds in (12, 8):
+                    if not has_capacity():
+                        state.usage["error"] = "HTTP 429"
+                        return None
+                    state.usage["attempts"] += 1
+                    try:
+                        async with asyncio.timeout(seconds):
+                            response = await http.post(base + "/chat/completions", json=body, headers=headers)
+                        break
+                    except (TimeoutError, httpx.TimeoutException):
+                        state.usage["unreported_attempts"] = state.usage["attempts"]
+                else:
+                    state.usage["error"] = "timeout"
+                    return None
+            else:
+                response = await http.post(base + "/chat/completions", json=body, headers=headers)
             if response.is_error:
                 state.usage["error"] = f"HTTP {response.status_code}"
                 return None

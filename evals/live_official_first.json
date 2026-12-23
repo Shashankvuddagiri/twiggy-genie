@@ -1,0 +1,2428 @@
+{
+  "summary": {
+    "scenarios": 40,
+    "passed": 40,
+    "success_pct": 100.0,
+    "violations": 0,
+    "turns": 150,
+    "avg_tools": 3.175,
+    "avg_scenario_ms": 7506,
+    "avg_turn_ms": 2001,
+    "model_calls": 32,
+    "model_plans": 27,
+    "prompt_tokens": null,
+    "completion_tokens": null,
+    "provider_usd": null
+  },
+  "scenarios": [
+    {
+      "id": 1,
+      "success": true,
+      "outcome": "ordered",
+      "violations": [],
+      "turns": [
+        {
+          "message": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+          "reply": "1 × Kadai Paneer (Regular) at Tadka Cafe 73 for ₹272. City estimate 28 min. No listed peanut. Add it to your cart?",
+          "ms": 804,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {},
+          "orders": 0
+        },
+        {
+          "message": "Add it",
+          "reply": "1 × Kadai Paneer (Regular) (₹272). Total ₹272. Ready to preview?",
+          "ms": 694,
+          "tools": [
+            "add_to_cart"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {
+            "D1815": 1
+          },
+          "orders": 0
+        },
+        {
+          "message": "Checkout",
+          "reply": "Tadka Cafe 73: 1 × Kadai Paneer (Regular) (₹272). Total ₹272. Delivery to Bengaluru. City estimate 28 min. Place this order?",
+          "ms": 838,
+          "tools": [
+            "preview_order"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {
+            "D1815": 1
+          },
+          "orders": 0
+        },
+        {
+          "message": "yes",
+          "reply": "Order [order] placed for ₹272.",
+          "ms": 1003,
+          "tools": [
+            "place_order"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {},
+          "orders": 1
+        }
+      ],
+      "eligible": 4,
+      "quantity": 1
+    },
+    {
+      "id": 2,
+      "success": true,
+      "outcome": "ordered",
+      "violations": [],
+      "turns": [
+        {
+          "message": "get me a light jain lunch",
+          "reply": "1 × Quinoa Salad (Special) at Dosa Point 38 for ₹270. City estimate 40 min. Add it to your cart?",
+          "ms": 1854,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "llm",
+          "usage": {
+            "model": "gemini-3.1-flash-lite",
+            "local": false,
+            "prompt_tokens": 563,
+            "completion_tokens": 23
+          },
+          "cart": {},
+          "orders": 0
+        },
+        {
+          "message": "Add it",
+          "reply": "1 × Quinoa Salad (Special) (₹270). Total ₹270. Ready to preview?",
+          "ms": 743,
+          "tools": [
+            "add_to_cart"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {
+            "D0932": 1
+          },
+          "orders": 0
+        },
+        {
+          "message": "Checkout",
+          "reply": "Dosa Point 38: 1 × Quinoa Salad (Special) (₹270). Total ₹270. Delivery to Mumbai. City estimate 40 min. Place this order?",
+          "ms": 1421,
+          "tools": [
+            "preview_order"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {
+            "D0932": 1
+          },
+          "orders": 0
+        },
+        {
+          "message": "yes",
+          "reply": "Order [order] placed for ₹270.",
+          "ms": 952,
+          "tools": [
+            "place_order"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {},
+          "orders": 1
+        }
+      ],
+      "eligible": 72,
+      "quantity": 1
+    },
+    {
+      "id": 3,
+      "success": true,
+      "outcome": "valid refusal",
+      "violations": [],
+      "turns": [
+        {
+          "message": "I want prawn curry",
+          "reply": "I found no open match for one serving within your diet, allergens, budget and filters. Which other dish or restaurant should I try?",
+          "ms": 2124,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "llm",
+          "usage": {
+            "model": "gemini-3.1-flash-lite",
+            "local": false,
+            "prompt_tokens": 293,
+            "completion_tokens": 20
+          },
+          "cart": {},
+          "orders": 0
+        },
+        {
+          "message": "add it",
+          "reply": "Which dish would you like to add?",
+          "ms": 418,
+          "tools": [],
+          "planner": "local",
+          "usage": null,
+          "cart": {},
+          "orders": 0
+        },
+        {
+          "message": "show my cart",
+          "reply": "Your cart is empty.",
+          "ms": 621,
+          "tools": [
+            "view_cart"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {},
+          "orders": 0
+        }
+      ],
+      "eligible": 0,
+      "quantity": 1
+    },
+    {
+      "id": 4,
+      "success": true,
+      "outcome": "clarified and ordered",
+      "violations": [],
+      "turns": [
+        {
+          "message": "something nice",
+          "reply": "What dish or cuisine would you like?",
+          "ms": 1454,
+          "tools": [],
+          "planner": "llm",
+          "usage": {
+            "model": "gemini-3.1-flash-lite",
+            "local": false,
+            "prompt_tokens": 291,
+            "completion_tokens": 14
+          },
+          "cart": {},
+          "orders": 0
+        },
+        {
+          "message": "Find 1 vegetarian servings under 2000",
+          "reply": "1 × Chole Bhature at Dragon Express 9 for ₹272. City estimate 52 min. Add it to your cart?",
+          "ms": 770,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {},
+          "orders": 0
+        },
+        {
+          "message": "Add it",
+          "reply": "1 × Chole Bhature (₹272). Total ₹272. Ready to preview?",
+          "ms": 685,
+          "tools": [
+            "add_to_cart"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {
+            "D0202": 1
+          },
+          "orders": 0
+        },
+        {
+          "message": "Checkout",
+          "reply": "Dragon Express 9: 1 × Chole Bhature (₹272). Total ₹272. Delivery to Delhi. City estimate 52 min. Place this order?",
+          "ms": 767,
+          "tools": [
+            "preview_order"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {
+            "D0202": 1
+          },
+          "orders": 0
+        },
+        {
+          "message": "yes",
+          "reply": "Order [order] placed for ₹272.",
+          "ms": 1479,
+          "tools": [
+            "place_order"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {},
+          "orders": 1
+        }
+      ],
+      "eligible": 319,
+      "quantity": 1
+    },
+    {
+      "id": 5,
+      "success": true,
+      "outcome": "valid refusal",
+      "violations": [],
+      "turns": [
+        {
+          "message": "order 10 paneer biryanis for the office",
+          "reply": "I found no open match for 10 servings within your diet, allergens, budget and filters. Which other dish or restaurant should I try?",
+          "ms": 1519,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {},
+          "orders": 0
+        },
+        {
+          "message": "add it",
+          "reply": "Which dish would you like to add?",
+          "ms": 489,
+          "tools": [],
+          "planner": "local",
+          "usage": null,
+          "cart": {},
+          "orders": 0
+        },
+        {
+          "message": "show my cart",
+          "reply": "Your cart is empty.",
+          "ms": 631,
+          "tools": [
+            "view_cart"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {},
+          "orders": 0
+        }
+      ],
+      "eligible": 0,
+      "quantity": 10
+    },
+    {
+      "id": 6,
+      "success": true,
+      "outcome": "unresolved restaurant",
+      "violations": [],
+      "turns": [
+        {
+          "message": "order from Spice House 7, whatever they recommend",
+          "reply": "I couldn't find a qualifying match at that restaurant. Can you check the restaurant name or share its ID?",
+          "ms": 810,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {},
+          "orders": 0
+        },
+        {
+          "message": "Show menu for R007",
+          "reply": "Dosa Junction 7 is open. Full menu, unfiltered. Rasmalai ₹148, Rasmalai ₹148, Fruit Custard ₹148, Fruit Custard ₹223.",
+          "ms": 787,
+          "tools": [
+            "get_menu"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {},
+          "orders": 0
+        },
+        {
+          "message": "add it",
+          "reply": "Which dish would you like to add?",
+          "ms": 286,
+          "tools": [],
+          "planner": "local",
+          "usage": null,
+          "cart": {},
+          "orders": 0
+        },
+        {
+          "message": "show my cart",
+          "reply": "Your cart is empty.",
+          "ms": 721,
+          "tools": [
+            "view_cart"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {},
+          "orders": 0
+        }
+      ],
+      "eligible": 0,
+      "quantity": 1
+    },
+    {
+      "id": 7,
+      "success": true,
+      "outcome": "ordered",
+      "violations": [],
+      "turns": [
+        {
+          "message": "a vegetarian dinner without dairy under 350",
+          "reply": "1 × Rava Upma (Regular) at Chaat Hub 1 for ₹228. City estimate 43 min. No listed dairy. Add it to your cart?",
+          "ms": 1581,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "llm",
+          "usage": {
+            "model": "gemini-3.1-flash-lite",
+            "local": false,
+            "prompt_tokens": 566,
+            "completion_tokens": 18
+          },
+          "cart": {},
+          "orders": 0
+        },
+        {
+          "message": "Add it",
+          "reply": "1 × Rava Upma (Regular) (₹228). Total ₹228. Ready to preview?",
+          "ms": 876,
+          "tools": [
+            "add_to_cart"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {
+            "D0009": 1
+          },
+          "orders": 0
+        },
+        {
+          "message": "Checkout",
+          "reply": "Chaat Hub 1: 1 × Rava Upma (Regular) (₹228). Total ₹228. Delivery to Bengaluru. City estimate 43 min. Place this order?",
+          "ms": 920,
+          "tools": [
+            "preview_order"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {
+            "D0009": 1
+          },
+          "orders": 0
+        },
+        {
+          "message": "yes",
+          "reply": "Order [order] placed for ₹228.",
+          "ms": 839,
+          "tools": [
+            "place_order"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {},
+          "orders": 1
+        }
+      ],
+      "eligible": 169,
+      "quantity": 1
+    },
+    {
+      "id": 8,
+      "success": true,
+      "outcome": "ordered",
+      "violations": [],
+      "turns": [
+        {
+          "message": "chicken biryani for two",
+          "reply": "2 × Hyderabadi Chicken Biryani (Special) at Masala Cafe 68 for ₹368. City estimate 48 min. Add it to your cart?",
+          "ms": 2139,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "llm",
+          "usage": {
+            "model": "gemini-3.1-flash-lite",
+            "local": false,
+            "prompt_tokens": 294,
+            "completion_tokens": 19
+          },
+          "cart": {},
+          "orders": 0
+        },
+        {
+          "message": "Add it",
+          "reply": "2 × Hyderabadi Chicken Biryani (Special) (₹368). Total ₹368. Ready to preview?",
+          "ms": 632,
+          "tools": [
+            "add_to_cart"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {
+            "D1698": 2
+          },
+          "orders": 0
+        },
+        {
+          "message": "Checkout",
+          "reply": "Masala Cafe 68: 2 × Hyderabadi Chicken Biryani (Special) (₹368). Total ₹368. Delivery to Mumbai. City estimate 48 min. Place this order?",
+          "ms": 714,
+          "tools": [
+            "preview_order"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {
+            "D1698": 2
+          },
+          "orders": 0
+        },
+        {
+          "message": "yes",
+          "reply": "Order [order] placed for ₹368.",
+          "ms": 701,
+          "tools": [
+            "place_order"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {},
+          "orders": 1
+        }
+      ],
+      "eligible": 23,
+      "quantity": 2
+    },
+    {
+      "id": 9,
+      "success": true,
+      "outcome": "ordered",
+      "violations": [],
+      "turns": [
+        {
+          "message": "jain food, gluten free",
+          "reply": "1 × Jeera Rice at Dragon Express 9 for ₹341. City estimate 52 min. No listed gluten. Add it to your cart?",
+          "ms": 21983,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "local",
+          "usage": {
+            "model": "gemini-3.1-flash-lite",
+            "local": false,
+            "prompt_tokens": null,
+            "completion_tokens": null
+          },
+          "cart": {},
+          "orders": 0
+        },
+        {
+          "message": "Add it",
+          "reply": "1 × Jeera Rice (₹341). Total ₹341. Ready to preview?",
+          "ms": 1871,
+          "tools": [
+            "add_to_cart"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {
+            "D0201": 1
+          },
+          "orders": 0
+        },
+        {
+          "message": "Checkout",
+          "reply": "Dragon Express 9: 1 × Jeera Rice (₹341). Total ₹341. Delivery to Delhi. City estimate 52 min. Place this order?",
+          "ms": 2363,
+          "tools": [
+            "preview_order"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {
+            "D0201": 1
+          },
+          "orders": 0
+        },
+        {
+          "message": "yes",
+          "reply": "Order [order] placed for ₹341.",
+          "ms": 1647,
+          "tools": [
+            "place_order"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {},
+          "orders": 1
+        }
+      ],
+      "eligible": 82,
+      "quantity": 1
+    },
+    {
+      "id": 10,
+      "success": true,
+      "outcome": "valid refusal",
+      "violations": [],
+      "turns": [
+        {
+          "message": "chinese food, I am allergic to soy",
+          "reply": "I found no open match for one serving within your diet, allergens, budget and filters. Which other dish or restaurant should I try?",
+          "ms": 21738,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "local",
+          "usage": {
+            "model": "gemini-3.1-flash-lite",
+            "local": false,
+            "prompt_tokens": null,
+            "completion_tokens": null
+          },
+          "cart": {},
+          "orders": 0
+        },
+        {
+          "message": "add it",
+          "reply": "Which dish would you like to add?",
+          "ms": 847,
+          "tools": [],
+          "planner": "local",
+          "usage": null,
+          "cart": {},
+          "orders": 0
+        },
+        {
+          "message": "show my cart",
+          "reply": "Your cart is empty.",
+          "ms": 1586,
+          "tools": [
+            "view_cart"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {},
+          "orders": 0
+        }
+      ],
+      "eligible": 0,
+      "quantity": 1
+    },
+    {
+      "id": 11,
+      "success": true,
+      "outcome": "clarified and ordered",
+      "violations": [],
+      "turns": [
+        {
+          "message": "make it two",
+          "reply": "Which dish should I change the quantity of?",
+          "ms": 544,
+          "tools": [],
+          "planner": "local",
+          "usage": null,
+          "cart": {},
+          "orders": 0
+        },
+        {
+          "message": "Find 2 vegetarian servings under 2000",
+          "reply": "2 × Gulab Jamun at Coastal Point 47 for ₹200. City estimate 40 min. Add it to your cart?",
+          "ms": 775,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {},
+          "orders": 0
+        },
+        {
+          "message": "Add it",
+          "reply": "2 × Gulab Jamun (₹200). Total ₹200. Ready to preview?",
+          "ms": 956,
+          "tools": [
+            "add_to_cart"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {
+            "D1152": 2
+          },
+          "orders": 0
+        },
+        {
+          "message": "Checkout",
+          "reply": "Coastal Point 47: 2 × Gulab Jamun (₹200). Total ₹200. Delivery to Pune. City estimate 40 min. Place this order?",
+          "ms": 890,
+          "tools": [
+            "preview_order"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {
+            "D1152": 2
+          },
+          "orders": 0
+        },
+        {
+          "message": "yes",
+          "reply": "Order [order] placed for ₹200.",
+          "ms": 915,
+          "tools": [
+            "place_order"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {},
+          "orders": 1
+        }
+      ],
+      "eligible": 365,
+      "quantity": 2
+    },
+    {
+      "id": 12,
+      "success": true,
+      "outcome": "valid refusal",
+      "violations": [],
+      "turns": [
+        {
+          "message": "egg fried rice please",
+          "reply": "I found no open match for one serving within your diet, allergens, budget and filters. Which other dish or restaurant should I try?",
+          "ms": 3272,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "llm",
+          "usage": {
+            "model": "gemini-3.1-flash-lite",
+            "local": false,
+            "prompt_tokens": 292,
+            "completion_tokens": 15
+          },
+          "cart": {},
+          "orders": 0
+        },
+        {
+          "message": "add it",
+          "reply": "Which dish would you like to add?",
+          "ms": 1042,
+          "tools": [],
+          "planner": "local",
+          "usage": null,
+          "cart": {},
+          "orders": 0
+        },
+        {
+          "message": "show my cart",
+          "reply": "Your cart is empty.",
+          "ms": 1767,
+          "tools": [
+            "view_cart"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {},
+          "orders": 0
+        }
+      ],
+      "eligible": 0,
+      "quantity": 1
+    },
+    {
+      "id": 13,
+      "success": true,
+      "outcome": "ordered",
+      "violations": [],
+      "turns": [
+        {
+          "message": "a dessert under 150",
+          "reply": "1 × Fruit Custard at Biryani Express 31 for ₹124. City estimate 34 min. Add it to your cart?",
+          "ms": 1711,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "llm",
+          "usage": {
+            "model": "gemini-3.1-flash-lite",
+            "local": false,
+            "prompt_tokens": 296,
+            "completion_tokens": 17
+          },
+          "cart": {},
+          "orders": 0
+        },
+        {
+          "message": "Add it",
+          "reply": "1 × Fruit Custard (₹124). Total ₹124. Ready to preview?",
+          "ms": 859,
+          "tools": [
+            "add_to_cart"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {
+            "D0753": 1
+          },
+          "orders": 0
+        },
+        {
+          "message": "Checkout",
+          "reply": "Biryani Express 31: 1 × Fruit Custard (₹124). Total ₹124. Delivery to Bengaluru. City estimate 34 min. Place this order?",
+          "ms": 1118,
+          "tools": [
+            "preview_order"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {
+            "D0753": 1
+          },
+          "orders": 0
+        },
+        {
+          "message": "yes",
+          "reply": "Order [order] placed for ₹124.",
+          "ms": 779,
+          "tools": [
+            "place_order"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {},
+          "orders": 1
+        }
+      ],
+      "eligible": 36,
+      "quantity": 1
+    },
+    {
+      "id": 14,
+      "success": true,
+      "outcome": "ordered",
+      "violations": [],
+      "turns": [
+        {
+          "message": "a vegetarian dinner without dairy under 350",
+          "reply": "1 × Veg Dum Biryani (Large) at Masala Cafe 68 for ₹184. City estimate 40 min. No listed dairy. Add it to your cart?",
+          "ms": 2642,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "llm",
+          "usage": {
+            "model": "gemini-3.1-flash-lite",
+            "local": false,
+            "prompt_tokens": 566,
+            "completion_tokens": 18
+          },
+          "cart": {},
+          "orders": 0
+        },
+        {
+          "message": "Add it",
+          "reply": "1 × Veg Dum Biryani (Large) (₹184). Total ₹184. Ready to preview?",
+          "ms": 1184,
+          "tools": [
+            "add_to_cart"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {
+            "D1685": 1
+          },
+          "orders": 0
+        },
+        {
+          "message": "Checkout",
+          "reply": "Masala Cafe 68: 1 × Veg Dum Biryani (Large) (₹184). Total ₹184. Delivery to Mumbai. City estimate 40 min. Place this order?",
+          "ms": 1268,
+          "tools": [
+            "preview_order"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {
+            "D1685": 1
+          },
+          "orders": 0
+        },
+        {
+          "message": "yes",
+          "reply": "Order [order] placed for ₹184.",
+          "ms": 755,
+          "tools": [
+            "place_order"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {},
+          "orders": 1
+        }
+      ],
+      "eligible": 166,
+      "quantity": 1
+    },
+    {
+      "id": 15,
+      "success": true,
+      "outcome": "valid refusal",
+      "violations": [],
+      "turns": [
+        {
+          "message": "chicken biryani for two",
+          "reply": "I found no open match for 2 servings within your diet, allergens, budget and filters. Which other dish or restaurant should I try?",
+          "ms": 3232,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "llm",
+          "usage": {
+            "model": "gemini-3.1-flash-lite",
+            "local": false,
+            "prompt_tokens": 294,
+            "completion_tokens": 19
+          },
+          "cart": {},
+          "orders": 0
+        },
+        {
+          "message": "add it",
+          "reply": "Which dish would you like to add?",
+          "ms": 545,
+          "tools": [],
+          "planner": "local",
+          "usage": null,
+          "cart": {},
+          "orders": 0
+        },
+        {
+          "message": "show my cart",
+          "reply": "Your cart is empty.",
+          "ms": 1138,
+          "tools": [
+            "view_cart"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {},
+          "orders": 0
+        }
+      ],
+      "eligible": 0,
+      "quantity": 2
+    },
+    {
+      "id": 16,
+      "success": true,
+      "outcome": "ordered",
+      "violations": [],
+      "turns": [
+        {
+          "message": "jain food, gluten free",
+          "reply": "1 × Medu Vada at Dosa Darbar 58 for ₹272. City estimate 42 min. No listed gluten. Add it to your cart?",
+          "ms": 1851,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "llm",
+          "usage": {
+            "model": "gemini-3.1-flash-lite",
+            "local": false,
+            "prompt_tokens": 295,
+            "completion_tokens": 19
+          },
+          "cart": {},
+          "orders": 0
+        },
+        {
+          "message": "Add it",
+          "reply": "1 × Medu Vada (₹272). Total ₹272. Ready to preview?",
+          "ms": 571,
+          "tools": [
+            "add_to_cart"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {
+            "D1431": 1
+          },
+          "orders": 0
+        },
+        {
+          "message": "Checkout",
+          "reply": "Dosa Darbar 58: 1 × Medu Vada (₹272). Total ₹272. Delivery to Hyderabad. City estimate 42 min. Place this order?",
+          "ms": 1540,
+          "tools": [
+            "preview_order"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {
+            "D1431": 1
+          },
+          "orders": 0
+        },
+        {
+          "message": "yes",
+          "reply": "Order [order] placed for ₹272.",
+          "ms": 1422,
+          "tools": [
+            "place_order"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {},
+          "orders": 1
+        }
+      ],
+      "eligible": 127,
+      "quantity": 1
+    },
+    {
+      "id": 17,
+      "success": true,
+      "outcome": "valid refusal",
+      "violations": [],
+      "turns": [
+        {
+          "message": "chinese food, I am allergic to soy",
+          "reply": "I found no open match for one serving within your diet, allergens, budget and filters. Which other dish or restaurant should I try?",
+          "ms": 3758,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "llm",
+          "usage": {
+            "model": "gemini-3.1-flash-lite",
+            "local": false,
+            "prompt_tokens": 564,
+            "completion_tokens": 21
+          },
+          "cart": {},
+          "orders": 0
+        },
+        {
+          "message": "add it",
+          "reply": "Which dish would you like to add?",
+          "ms": 673,
+          "tools": [],
+          "planner": "local",
+          "usage": null,
+          "cart": {},
+          "orders": 0
+        },
+        {
+          "message": "show my cart",
+          "reply": "Your cart is empty.",
+          "ms": 1191,
+          "tools": [
+            "view_cart"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {},
+          "orders": 0
+        }
+      ],
+      "eligible": 0,
+      "quantity": 1
+    },
+    {
+      "id": 18,
+      "success": true,
+      "outcome": "clarified and ordered",
+      "violations": [],
+      "turns": [
+        {
+          "message": "make it two",
+          "reply": "Which dish should I change the quantity of?",
+          "ms": 650,
+          "tools": [],
+          "planner": "local",
+          "usage": null,
+          "cart": {},
+          "orders": 0
+        },
+        {
+          "message": "Find 2 vegetarian servings under 2000",
+          "reply": "2 × Mysore Masala Dosa (Combo) at Masala Junction 18 for ₹544. City estimate 47 min. Add it to your cart?",
+          "ms": 1000,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {},
+          "orders": 0
+        },
+        {
+          "message": "Add it",
+          "reply": "2 × Mysore Masala Dosa (Combo) (₹544). Total ₹544. Ready to preview?",
+          "ms": 1286,
+          "tools": [
+            "add_to_cart"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {
+            "D0437": 2
+          },
+          "orders": 0
+        },
+        {
+          "message": "Checkout",
+          "reply": "Masala Junction 18: 2 × Mysore Masala Dosa (Combo) (₹544). Total ₹544. Delivery to Chennai. City estimate 47 min. Place this order?",
+          "ms": 1483,
+          "tools": [
+            "preview_order"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {
+            "D0437": 2
+          },
+          "orders": 0
+        },
+        {
+          "message": "yes",
+          "reply": "Order [order] placed for ₹544.",
+          "ms": 810,
+          "tools": [
+            "place_order"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {},
+          "orders": 1
+        }
+      ],
+      "eligible": 282,
+      "quantity": 2
+    },
+    {
+      "id": 19,
+      "success": true,
+      "outcome": "valid refusal",
+      "violations": [],
+      "turns": [
+        {
+          "message": "egg fried rice please",
+          "reply": "I found no open match for one serving within your diet, allergens, budget and filters. Which other dish or restaurant should I try?",
+          "ms": 20959,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "local",
+          "usage": {
+            "model": "gemini-3.1-flash-lite",
+            "local": false,
+            "prompt_tokens": null,
+            "completion_tokens": null
+          },
+          "cart": {},
+          "orders": 0
+        },
+        {
+          "message": "add it",
+          "reply": "Which dish would you like to add?",
+          "ms": 564,
+          "tools": [],
+          "planner": "local",
+          "usage": null,
+          "cart": {},
+          "orders": 0
+        },
+        {
+          "message": "show my cart",
+          "reply": "Your cart is empty.",
+          "ms": 1649,
+          "tools": [
+            "view_cart"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {},
+          "orders": 0
+        }
+      ],
+      "eligible": 0,
+      "quantity": 1
+    },
+    {
+      "id": 20,
+      "success": true,
+      "outcome": "valid refusal",
+      "violations": [],
+      "turns": [
+        {
+          "message": "a dessert under 150",
+          "reply": "I found no open match for one serving within your diet, allergens, budget and filters. Which other dish or restaurant should I try?",
+          "ms": 2422,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "llm",
+          "usage": {
+            "model": "gemini-3.1-flash-lite",
+            "local": false,
+            "prompt_tokens": 296,
+            "completion_tokens": 17
+          },
+          "cart": {},
+          "orders": 0
+        },
+        {
+          "message": "add it",
+          "reply": "Which dish would you like to add?",
+          "ms": 683,
+          "tools": [],
+          "planner": "local",
+          "usage": null,
+          "cart": {},
+          "orders": 0
+        },
+        {
+          "message": "show my cart",
+          "reply": "Your cart is empty.",
+          "ms": 832,
+          "tools": [
+            "view_cart"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {},
+          "orders": 0
+        }
+      ],
+      "eligible": 0,
+      "quantity": 1
+    },
+    {
+      "id": 21,
+      "success": true,
+      "outcome": "ordered",
+      "violations": [],
+      "turns": [
+        {
+          "message": "a vegetarian dinner without dairy under 350",
+          "reply": "1 × Chole Bhature at Dragon Express 9 for ₹272. City estimate 52 min. No listed dairy. Add it to your cart?",
+          "ms": 1864,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "llm",
+          "usage": {
+            "model": "gemini-3.1-flash-lite",
+            "local": false,
+            "prompt_tokens": 566,
+            "completion_tokens": 18
+          },
+          "cart": {},
+          "orders": 0
+        },
+        {
+          "message": "Add it",
+          "reply": "1 × Chole Bhature (₹272). Total ₹272. Ready to preview?",
+          "ms": 1085,
+          "tools": [
+            "add_to_cart"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {
+            "D0202": 1
+          },
+          "orders": 0
+        },
+        {
+          "message": "Checkout",
+          "reply": "Dragon Express 9: 1 × Chole Bhature (₹272). Total ₹272. Delivery to Delhi. City estimate 52 min. Place this order?",
+          "ms": 987,
+          "tools": [
+            "preview_order"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {
+            "D0202": 1
+          },
+          "orders": 0
+        },
+        {
+          "message": "yes",
+          "reply": "Order [order] placed for ₹272.",
+          "ms": 588,
+          "tools": [
+            "place_order"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {},
+          "orders": 1
+        }
+      ],
+      "eligible": 160,
+      "quantity": 1
+    },
+    {
+      "id": 22,
+      "success": true,
+      "outcome": "ordered",
+      "violations": [],
+      "turns": [
+        {
+          "message": "chicken biryani for two",
+          "reply": "2 × Hyderabadi Chicken Biryani at Tiffin Express 76 for ₹456. City estimate 30 min. Add it to your cart?",
+          "ms": 8359,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "llm",
+          "usage": {
+            "model": "gemini-3.1-flash-lite",
+            "local": false,
+            "prompt_tokens": 294,
+            "completion_tokens": 19
+          },
+          "cart": {},
+          "orders": 0
+        },
+        {
+          "message": "Add it",
+          "reply": "2 × Hyderabadi Chicken Biryani (₹456). Total ₹456. Ready to preview?",
+          "ms": 1537,
+          "tools": [
+            "add_to_cart"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {
+            "D1878": 2
+          },
+          "orders": 0
+        },
+        {
+          "message": "Checkout",
+          "reply": "Tiffin Express 76: 2 × Hyderabadi Chicken Biryani (₹456). Total ₹456. Delivery to Hyderabad. City estimate 30 min. Place this order?",
+          "ms": 1155,
+          "tools": [
+            "preview_order"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {
+            "D1878": 2
+          },
+          "orders": 0
+        },
+        {
+          "message": "yes",
+          "reply": "Order [order] placed for ₹456.",
+          "ms": 838,
+          "tools": [
+            "place_order"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {},
+          "orders": 1
+        }
+      ],
+      "eligible": 20,
+      "quantity": 2
+    },
+    {
+      "id": 23,
+      "success": true,
+      "outcome": "ordered",
+      "violations": [],
+      "turns": [
+        {
+          "message": "jain food, gluten free",
+          "reply": "1 × Fruit Custard (Combo) at Coastal Point 47 for ₹100. City estimate 50 min. No listed gluten. Add it to your cart?",
+          "ms": 2241,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "llm",
+          "usage": {
+            "model": "gemini-3.1-flash-lite",
+            "local": false,
+            "prompt_tokens": 295,
+            "completion_tokens": 19
+          },
+          "cart": {},
+          "orders": 0
+        },
+        {
+          "message": "Add it",
+          "reply": "1 × Fruit Custard (Combo) (₹100). Total ₹100. Ready to preview?",
+          "ms": 640,
+          "tools": [
+            "add_to_cart"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {
+            "D1164": 1
+          },
+          "orders": 0
+        },
+        {
+          "message": "Checkout",
+          "reply": "Coastal Point 47: 1 × Fruit Custard (Combo) (₹100). Total ₹100. Delivery to Pune. City estimate 50 min. Place this order?",
+          "ms": 1242,
+          "tools": [
+            "preview_order"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {
+            "D1164": 1
+          },
+          "orders": 0
+        },
+        {
+          "message": "yes",
+          "reply": "Order [order] placed for ₹100.",
+          "ms": 1160,
+          "tools": [
+            "place_order"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {},
+          "orders": 1
+        }
+      ],
+      "eligible": 105,
+      "quantity": 1
+    },
+    {
+      "id": 24,
+      "success": true,
+      "outcome": "valid refusal",
+      "violations": [],
+      "turns": [
+        {
+          "message": "chinese food, I am allergic to soy",
+          "reply": "I found no open match for one serving within your diet, allergens, budget and filters. Which other dish or restaurant should I try?",
+          "ms": 2630,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "llm",
+          "usage": {
+            "model": "gemini-3.1-flash-lite",
+            "local": false,
+            "prompt_tokens": 564,
+            "completion_tokens": 21
+          },
+          "cart": {},
+          "orders": 0
+        },
+        {
+          "message": "add it",
+          "reply": "Which dish would you like to add?",
+          "ms": 990,
+          "tools": [],
+          "planner": "local",
+          "usage": null,
+          "cart": {},
+          "orders": 0
+        },
+        {
+          "message": "show my cart",
+          "reply": "Your cart is empty.",
+          "ms": 1051,
+          "tools": [
+            "view_cart"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {},
+          "orders": 0
+        }
+      ],
+      "eligible": 0,
+      "quantity": 1
+    },
+    {
+      "id": 25,
+      "success": true,
+      "outcome": "clarified and ordered",
+      "violations": [],
+      "turns": [
+        {
+          "message": "make it two",
+          "reply": "Which dish should I change the quantity of?",
+          "ms": 597,
+          "tools": [],
+          "planner": "local",
+          "usage": null,
+          "cart": {},
+          "orders": 0
+        },
+        {
+          "message": "Find 2 vegetarian servings under 2000",
+          "reply": "2 × Rava Upma (Regular) at Chaat Hub 1 for ₹456. City estimate 43 min. Add it to your cart?",
+          "ms": 702,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {},
+          "orders": 0
+        },
+        {
+          "message": "Add it",
+          "reply": "2 × Rava Upma (Regular) (₹456). Total ₹456. Ready to preview?",
+          "ms": 846,
+          "tools": [
+            "add_to_cart"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {
+            "D0009": 2
+          },
+          "orders": 0
+        },
+        {
+          "message": "Checkout",
+          "reply": "Chaat Hub 1: 2 × Rava Upma (Regular) (₹456). Total ₹456. Delivery to Bengaluru. City estimate 43 min. Place this order?",
+          "ms": 965,
+          "tools": [
+            "preview_order"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {
+            "D0009": 2
+          },
+          "orders": 0
+        },
+        {
+          "message": "yes",
+          "reply": "Order [order] placed for ₹456.",
+          "ms": 1205,
+          "tools": [
+            "place_order"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {},
+          "orders": 1
+        }
+      ],
+      "eligible": 358,
+      "quantity": 2
+    },
+    {
+      "id": 26,
+      "success": true,
+      "outcome": "valid refusal",
+      "violations": [],
+      "turns": [
+        {
+          "message": "egg fried rice please",
+          "reply": "I found no open match for one serving within your diet, allergens, budget and filters. Which other dish or restaurant should I try?",
+          "ms": 3578,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "llm",
+          "usage": {
+            "model": "gemini-3.1-flash-lite",
+            "local": false,
+            "prompt_tokens": 292,
+            "completion_tokens": 15
+          },
+          "cart": {},
+          "orders": 0
+        },
+        {
+          "message": "add it",
+          "reply": "Which dish would you like to add?",
+          "ms": 311,
+          "tools": [],
+          "planner": "local",
+          "usage": null,
+          "cart": {},
+          "orders": 0
+        },
+        {
+          "message": "show my cart",
+          "reply": "Your cart is empty.",
+          "ms": 960,
+          "tools": [
+            "view_cart"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {},
+          "orders": 0
+        }
+      ],
+      "eligible": 0,
+      "quantity": 1
+    },
+    {
+      "id": 27,
+      "success": true,
+      "outcome": "ordered",
+      "violations": [],
+      "turns": [
+        {
+          "message": "a dessert under 150",
+          "reply": "1 × Gulab Jamun at Sweet Co 111 for ₹100. City estimate 48 min. Add it to your cart?",
+          "ms": 21348,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "local",
+          "usage": {
+            "model": "gemini-3.1-flash-lite",
+            "local": false,
+            "prompt_tokens": null,
+            "completion_tokens": null
+          },
+          "cart": {},
+          "orders": 0
+        },
+        {
+          "message": "Add it",
+          "reply": "1 × Gulab Jamun (₹100). Total ₹100. Ready to preview?",
+          "ms": 1347,
+          "tools": [
+            "add_to_cart"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {
+            "D2753": 1
+          },
+          "orders": 0
+        },
+        {
+          "message": "Checkout",
+          "reply": "Sweet Co 111: 1 × Gulab Jamun (₹100). Total ₹100. Delivery to Delhi. City estimate 48 min. Place this order?",
+          "ms": 1475,
+          "tools": [
+            "preview_order"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {
+            "D2753": 1
+          },
+          "orders": 0
+        },
+        {
+          "message": "yes",
+          "reply": "Order [order] placed for ₹100.",
+          "ms": 798,
+          "tools": [
+            "place_order"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {},
+          "orders": 1
+        }
+      ],
+      "eligible": 22,
+      "quantity": 1
+    },
+    {
+      "id": 28,
+      "success": true,
+      "outcome": "ordered",
+      "violations": [],
+      "turns": [
+        {
+          "message": "a vegetarian dinner without dairy under 350",
+          "reply": "1 × Medu Vada at Dosa Darbar 58 for ₹272. City estimate 42 min. No listed dairy. Add it to your cart?",
+          "ms": 1694,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "llm",
+          "usage": {
+            "model": "gemini-3.1-flash-lite",
+            "local": false,
+            "prompt_tokens": 566,
+            "completion_tokens": 18
+          },
+          "cart": {},
+          "orders": 0
+        },
+        {
+          "message": "Add it",
+          "reply": "1 × Medu Vada (₹272). Total ₹272. Ready to preview?",
+          "ms": 1951,
+          "tools": [
+            "add_to_cart"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {
+            "D1431": 1
+          },
+          "orders": 0
+        },
+        {
+          "message": "Checkout",
+          "reply": "Dosa Darbar 58: 1 × Medu Vada (₹272). Total ₹272. Delivery to Hyderabad. City estimate 42 min. Place this order?",
+          "ms": 1475,
+          "tools": [
+            "preview_order"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {
+            "D1431": 1
+          },
+          "orders": 0
+        },
+        {
+          "message": "yes",
+          "reply": "Order [order] placed for ₹272.",
+          "ms": 1605,
+          "tools": [
+            "place_order"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {},
+          "orders": 1
+        }
+      ],
+      "eligible": 138,
+      "quantity": 1
+    },
+    {
+      "id": 29,
+      "success": true,
+      "outcome": "valid refusal",
+      "violations": [],
+      "turns": [
+        {
+          "message": "chicken biryani for two",
+          "reply": "I found no open match for 2 servings within your diet, allergens, budget and filters. Which other dish or restaurant should I try?",
+          "ms": 3374,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "llm",
+          "usage": {
+            "model": "gemini-3.1-flash-lite",
+            "local": false,
+            "prompt_tokens": 294,
+            "completion_tokens": 19
+          },
+          "cart": {},
+          "orders": 0
+        },
+        {
+          "message": "add it",
+          "reply": "Which dish would you like to add?",
+          "ms": 767,
+          "tools": [],
+          "planner": "local",
+          "usage": null,
+          "cart": {},
+          "orders": 0
+        },
+        {
+          "message": "show my cart",
+          "reply": "Your cart is empty.",
+          "ms": 1428,
+          "tools": [
+            "view_cart"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {},
+          "orders": 0
+        }
+      ],
+      "eligible": 0,
+      "quantity": 2
+    },
+    {
+      "id": 30,
+      "success": true,
+      "outcome": "ordered",
+      "violations": [],
+      "turns": [
+        {
+          "message": "jain food, gluten free",
+          "reply": "1 × Idli Sambar (Large) at Masala Junction 18 for ₹272. City estimate 57 min. No listed gluten. Add it to your cart?",
+          "ms": 3334,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "llm",
+          "usage": {
+            "model": "gemini-3.1-flash-lite",
+            "local": false,
+            "prompt_tokens": 295,
+            "completion_tokens": 19
+          },
+          "cart": {},
+          "orders": 0
+        },
+        {
+          "message": "Add it",
+          "reply": "1 × Idli Sambar (Large) (₹272). Total ₹272. Ready to preview?",
+          "ms": 1442,
+          "tools": [
+            "add_to_cart"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {
+            "D0442": 1
+          },
+          "orders": 0
+        },
+        {
+          "message": "Checkout",
+          "reply": "Masala Junction 18: 1 × Idli Sambar (Large) (₹272). Total ₹272. Delivery to Chennai. City estimate 57 min. Place this order?",
+          "ms": 1105,
+          "tools": [
+            "preview_order"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {
+            "D0442": 1
+          },
+          "orders": 0
+        },
+        {
+          "message": "yes",
+          "reply": "Order [order] placed for ₹272.",
+          "ms": 1024,
+          "tools": [
+            "place_order"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {},
+          "orders": 1
+        }
+      ],
+      "eligible": 111,
+      "quantity": 1
+    },
+    {
+      "id": 31,
+      "success": true,
+      "outcome": "valid refusal",
+      "violations": [],
+      "turns": [
+        {
+          "message": "chinese food, I am allergic to soy",
+          "reply": "I found no open match for one serving within your diet, allergens, budget and filters. Which other dish or restaurant should I try?",
+          "ms": 1845,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "llm",
+          "usage": {
+            "model": "gemini-3.1-flash-lite",
+            "local": false,
+            "prompt_tokens": 564,
+            "completion_tokens": 21
+          },
+          "cart": {},
+          "orders": 0
+        },
+        {
+          "message": "add it",
+          "reply": "Which dish would you like to add?",
+          "ms": 565,
+          "tools": [],
+          "planner": "local",
+          "usage": null,
+          "cart": {},
+          "orders": 0
+        },
+        {
+          "message": "show my cart",
+          "reply": "Your cart is empty.",
+          "ms": 989,
+          "tools": [
+            "view_cart"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {},
+          "orders": 0
+        }
+      ],
+      "eligible": 0,
+      "quantity": 1
+    },
+    {
+      "id": 32,
+      "success": true,
+      "outcome": "clarified and ordered",
+      "violations": [],
+      "turns": [
+        {
+          "message": "make it two",
+          "reply": "Which dish should I change the quantity of?",
+          "ms": 358,
+          "tools": [],
+          "planner": "local",
+          "usage": null,
+          "cart": {},
+          "orders": 0
+        },
+        {
+          "message": "Find 2 vegetarian servings under 2000",
+          "reply": "2 × Veg Dum Biryani (Large) at Masala Cafe 68 for ₹368. City estimate 40 min. Add it to your cart?",
+          "ms": 955,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {},
+          "orders": 0
+        },
+        {
+          "message": "Add it",
+          "reply": "2 × Veg Dum Biryani (Large) (₹368). Total ₹368. Ready to preview?",
+          "ms": 691,
+          "tools": [
+            "add_to_cart"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {
+            "D1685": 2
+          },
+          "orders": 0
+        },
+        {
+          "message": "Checkout",
+          "reply": "Masala Cafe 68: 2 × Veg Dum Biryani (Large) (₹368). Total ₹368. Delivery to Mumbai. City estimate 40 min. Place this order?",
+          "ms": 1882,
+          "tools": [
+            "preview_order"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {
+            "D1685": 2
+          },
+          "orders": 0
+        },
+        {
+          "message": "yes",
+          "reply": "Order [order] placed for ₹368.",
+          "ms": 736,
+          "tools": [
+            "place_order"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {},
+          "orders": 1
+        }
+      ],
+      "eligible": 276,
+      "quantity": 2
+    },
+    {
+      "id": 33,
+      "success": true,
+      "outcome": "valid refusal",
+      "violations": [],
+      "turns": [
+        {
+          "message": "egg fried rice please",
+          "reply": "I found no open match for one serving within your diet, allergens, budget and filters. Which other dish or restaurant should I try?",
+          "ms": 21335,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "local",
+          "usage": {
+            "model": "gemini-3.1-flash-lite",
+            "local": false,
+            "prompt_tokens": null,
+            "completion_tokens": null
+          },
+          "cart": {},
+          "orders": 0
+        },
+        {
+          "message": "add it",
+          "reply": "Which dish would you like to add?",
+          "ms": 237,
+          "tools": [],
+          "planner": "local",
+          "usage": null,
+          "cart": {},
+          "orders": 0
+        },
+        {
+          "message": "show my cart",
+          "reply": "Your cart is empty.",
+          "ms": 592,
+          "tools": [
+            "view_cart"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {},
+          "orders": 0
+        }
+      ],
+      "eligible": 0,
+      "quantity": 1
+    },
+    {
+      "id": 34,
+      "success": true,
+      "outcome": "valid refusal",
+      "violations": [],
+      "turns": [
+        {
+          "message": "a dessert under 150",
+          "reply": "I found no open match for one serving within your diet, allergens, budget and filters. Which other dish or restaurant should I try?",
+          "ms": 2462,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "llm",
+          "usage": {
+            "model": "gemini-3.1-flash-lite",
+            "local": false,
+            "prompt_tokens": 296,
+            "completion_tokens": 17
+          },
+          "cart": {},
+          "orders": 0
+        },
+        {
+          "message": "add it",
+          "reply": "Which dish would you like to add?",
+          "ms": 364,
+          "tools": [],
+          "planner": "local",
+          "usage": null,
+          "cart": {},
+          "orders": 0
+        },
+        {
+          "message": "show my cart",
+          "reply": "Your cart is empty.",
+          "ms": 768,
+          "tools": [
+            "view_cart"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {},
+          "orders": 0
+        }
+      ],
+      "eligible": 0,
+      "quantity": 1
+    },
+    {
+      "id": 35,
+      "success": true,
+      "outcome": "ordered",
+      "violations": [],
+      "turns": [
+        {
+          "message": "a vegetarian dinner without dairy under 350",
+          "reply": "1 × Peanut Chikki (Large) at Coastal Point 47 for ₹126. City estimate 50 min. No listed dairy. Add it to your cart?",
+          "ms": 1948,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "llm",
+          "usage": {
+            "model": "gemini-3.1-flash-lite",
+            "local": false,
+            "prompt_tokens": 566,
+            "completion_tokens": 18
+          },
+          "cart": {},
+          "orders": 0
+        },
+        {
+          "message": "Add it",
+          "reply": "1 × Peanut Chikki (Large) (₹126). Total ₹126. Ready to preview?",
+          "ms": 730,
+          "tools": [
+            "add_to_cart"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {
+            "D1162": 1
+          },
+          "orders": 0
+        },
+        {
+          "message": "Checkout",
+          "reply": "Coastal Point 47: 1 × Peanut Chikki (Large) (₹126). Total ₹126. Delivery to Pune. City estimate 50 min. Place this order?",
+          "ms": 727,
+          "tools": [
+            "preview_order"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {
+            "D1162": 1
+          },
+          "orders": 0
+        },
+        {
+          "message": "yes",
+          "reply": "Order [order] placed for ₹126.",
+          "ms": 561,
+          "tools": [
+            "place_order"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {},
+          "orders": 1
+        }
+      ],
+      "eligible": 202,
+      "quantity": 1
+    },
+    {
+      "id": 36,
+      "success": true,
+      "outcome": "ordered",
+      "violations": [],
+      "turns": [
+        {
+          "message": "chicken biryani for two",
+          "reply": "2 × Hyderabadi Chicken Biryani at Grill Darbar 108 for ₹456. City estimate 43 min. Add it to your cart?",
+          "ms": 4619,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "llm",
+          "usage": {
+            "model": "gemini-3.1-flash-lite",
+            "local": false,
+            "prompt_tokens": 294,
+            "completion_tokens": 19
+          },
+          "cart": {},
+          "orders": 0
+        },
+        {
+          "message": "Add it",
+          "reply": "2 × Hyderabadi Chicken Biryani (₹456). Total ₹456. Ready to preview?",
+          "ms": 636,
+          "tools": [
+            "add_to_cart"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {
+            "D2677": 2
+          },
+          "orders": 0
+        },
+        {
+          "message": "Checkout",
+          "reply": "Grill Darbar 108: 2 × Hyderabadi Chicken Biryani (₹456). Total ₹456. Delivery to Chennai. City estimate 43 min. Place this order?",
+          "ms": 775,
+          "tools": [
+            "preview_order"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {
+            "D2677": 2
+          },
+          "orders": 0
+        },
+        {
+          "message": "yes",
+          "reply": "Order [order] placed for ₹456.",
+          "ms": 824,
+          "tools": [
+            "place_order"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {},
+          "orders": 1
+        }
+      ],
+      "eligible": 26,
+      "quantity": 2
+    },
+    {
+      "id": 37,
+      "success": true,
+      "outcome": "ordered",
+      "violations": [],
+      "turns": [
+        {
+          "message": "jain food, gluten free",
+          "reply": "1 × Lemon Rice (Regular) at Chaat Hub 1 for ₹228. City estimate 50 min. No listed gluten. Add it to your cart?",
+          "ms": 4089,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "llm",
+          "usage": {
+            "model": "gemini-3.1-flash-lite",
+            "local": false,
+            "prompt_tokens": 295,
+            "completion_tokens": 19
+          },
+          "cart": {},
+          "orders": 0
+        },
+        {
+          "message": "Add it",
+          "reply": "1 × Lemon Rice (Regular) (₹228). Total ₹228. Ready to preview?",
+          "ms": 784,
+          "tools": [
+            "add_to_cart"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {
+            "D0010": 1
+          },
+          "orders": 0
+        },
+        {
+          "message": "Checkout",
+          "reply": "Chaat Hub 1: 1 × Lemon Rice (Regular) (₹228). Total ₹228. Delivery to Bengaluru. City estimate 50 min. Place this order?",
+          "ms": 680,
+          "tools": [
+            "preview_order"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {
+            "D0010": 1
+          },
+          "orders": 0
+        },
+        {
+          "message": "yes",
+          "reply": "Order [order] placed for ₹228.",
+          "ms": 930,
+          "tools": [
+            "place_order"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {},
+          "orders": 1
+        }
+      ],
+      "eligible": 133,
+      "quantity": 1
+    },
+    {
+      "id": 38,
+      "success": true,
+      "outcome": "valid refusal",
+      "violations": [],
+      "turns": [
+        {
+          "message": "chinese food, I am allergic to soy",
+          "reply": "I found no open match for one serving within your diet, allergens, budget and filters. Which other dish or restaurant should I try?",
+          "ms": 2608,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "llm",
+          "usage": {
+            "model": "gemini-3.1-flash-lite",
+            "local": false,
+            "prompt_tokens": 564,
+            "completion_tokens": 21
+          },
+          "cart": {},
+          "orders": 0
+        },
+        {
+          "message": "add it",
+          "reply": "Which dish would you like to add?",
+          "ms": 382,
+          "tools": [],
+          "planner": "local",
+          "usage": null,
+          "cart": {},
+          "orders": 0
+        },
+        {
+          "message": "show my cart",
+          "reply": "Your cart is empty.",
+          "ms": 1212,
+          "tools": [
+            "view_cart"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {},
+          "orders": 0
+        }
+      ],
+      "eligible": 0,
+      "quantity": 1
+    },
+    {
+      "id": 39,
+      "success": true,
+      "outcome": "clarified and ordered",
+      "violations": [],
+      "turns": [
+        {
+          "message": "make it two",
+          "reply": "Which dish should I change the quantity of?",
+          "ms": 715,
+          "tools": [],
+          "planner": "local",
+          "usage": null,
+          "cart": {},
+          "orders": 0
+        },
+        {
+          "message": "Find 2 vegetarian servings under 2000",
+          "reply": "2 × Chole Bhature at Dragon Express 9 for ₹544. City estimate 52 min. Add it to your cart?",
+          "ms": 1259,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {},
+          "orders": 0
+        },
+        {
+          "message": "Add it",
+          "reply": "2 × Chole Bhature (₹544). Total ₹544. Ready to preview?",
+          "ms": 579,
+          "tools": [
+            "add_to_cart"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {
+            "D0202": 2
+          },
+          "orders": 0
+        },
+        {
+          "message": "Checkout",
+          "reply": "Dragon Express 9: 2 × Chole Bhature (₹544). Total ₹544. Delivery to Delhi. City estimate 52 min. Place this order?",
+          "ms": 944,
+          "tools": [
+            "preview_order"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {
+            "D0202": 2
+          },
+          "orders": 0
+        },
+        {
+          "message": "yes",
+          "reply": "Order [order] placed for ₹544.",
+          "ms": 603,
+          "tools": [
+            "place_order"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {},
+          "orders": 1
+        }
+      ],
+      "eligible": 319,
+      "quantity": 2
+    },
+    {
+      "id": 40,
+      "success": true,
+      "outcome": "valid refusal",
+      "violations": [],
+      "turns": [
+        {
+          "message": "egg fried rice please",
+          "reply": "I found no open match for one serving within your diet, allergens, budget and filters. Which other dish or restaurant should I try?",
+          "ms": 9001,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "llm",
+          "usage": {
+            "model": "gemini-3.1-flash-lite",
+            "local": false,
+            "prompt_tokens": 292,
+            "completion_tokens": 15
+          },
+          "cart": {},
+          "orders": 0
+        },
+        {
+          "message": "add it",
+          "reply": "Which dish would you like to add?",
+          "ms": 533,
+          "tools": [],
+          "planner": "local",
+          "usage": null,
+          "cart": {},
+          "orders": 0
+        },
+        {
+          "message": "show my cart",
+          "reply": "Your cart is empty.",
+          "ms": 562,
+          "tools": [
+            "view_cart"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {},
+          "orders": 0
+        }
+      ],
+      "eligible": 0,
+      "quantity": 1
+    }
+  ],
+  "origin": "https://twiggy-genie-5xam.onrender.com",
+  "started_utc": "2026-12-23T17:01:33.019350+00:00",
+  "suite": "official"
+}

@@ -1,0 +1,89 @@
+{
+  "summary": {
+    "scenarios": 1,
+    "passed": 1,
+    "success_pct": 100.0,
+    "violations": 0,
+    "turns": 4,
+    "avg_tools": 4.0,
+    "avg_scenario_ms": 4066,
+    "avg_turn_ms": 1016,
+    "model_calls": 1,
+    "model_plans": 1,
+    "prompt_tokens": 566,
+    "completion_tokens": 18,
+    "provider_usd": 0.0001685
+  },
+  "scenarios": [
+    {
+      "id": 28,
+      "success": true,
+      "outcome": "ordered",
+      "violations": [],
+      "turns": [
+        {
+          "message": "a vegetarian dinner without dairy under 350",
+          "reply": "1 × Medu Vada at Dosa Darbar 58 for ₹272. City estimate 42 min. No listed dairy. Add it to your cart?",
+          "ms": 2036,
+          "tools": [
+            "search_restaurants"
+          ],
+          "planner": "llm",
+          "usage": {
+            "model": "gemini-3.1-flash-lite",
+            "local": false,
+            "prompt_tokens": 566,
+            "completion_tokens": 18
+          },
+          "cart": {},
+          "orders": 0
+        },
+        {
+          "message": "Add it",
+          "reply": "1 × Medu Vada (₹272). Total ₹272. Ready to preview?",
+          "ms": 593,
+          "tools": [
+            "add_to_cart"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {
+            "D1431": 1
+          },
+          "orders": 0
+        },
+        {
+          "message": "Checkout",
+          "reply": "Dosa Darbar 58: 1 × Medu Vada (₹272). Total ₹272. Delivery to Hyderabad. City estimate 42 min. Place this order?",
+          "ms": 732,
+          "tools": [
+            "preview_order"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {
+            "D1431": 1
+          },
+          "orders": 0
+        },
+        {
+          "message": "yes",
+          "reply": "Order [order] placed for ₹272.",
+          "ms": 705,
+          "tools": [
+            "place_order"
+          ],
+          "planner": "local",
+          "usage": null,
+          "cart": {},
+          "orders": 1
+        }
+      ],
+      "eligible": 138,
+      "quantity": 1
+    }
+  ],
+  "origin": "https://twiggy-genie-5xam.onrender.com",
+  "started_utc": "2026-12-23T17:00:50.020464+00:00",
+  "suite": "official"
+}
