@@ -60,3 +60,41 @@ Watch the timeline update in **Orders**. You can cancel any time before delivery
 <p align="center">
   <em>Twiggy Genie simulates ordering and delivery. No money changes hands and no food is delivered.</em>
 </p>
+
+---
+
+<details>
+<summary><strong>Evaluator access · Connect an MCP client</strong></summary>
+
+Run this in PowerShell to create a fresh user and store the bearer token in your current session.
+
+```powershell
+$base = 'https://twiggy-genie-5xam.onrender.com'
+$profile = '{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}'
+$token = (Invoke-RestMethod -Method Post -Uri "$base/api/eval/token" -ContentType 'application/json' -Body $profile).token
+```
+
+Choose **Streamable HTTP** in your MCP client and connect to `https://twiggy-genie-5xam.onrender.com/mcp`. Set the `Authorization` header to `Bearer <token>`, replacing `<token>` with the value of `$token`. Keep the token private.
+
+Supported diets are `veg`, `jain`, `eggetarian` and `nonveg`. Each token request creates a separate account, even with the same profile. Reuse the same token throughout a scenario to keep its cart and orders.
+
+</details>
+
+<details>
+<summary><strong>Live evaluation · 89 of 90 scenarios passed</strong></summary>
+
+The first live run on 23 December 2026 covered 262 conversation turns and 212 MCP tool calls. Success includes correct refusals and requests for clarification when required.
+
+| Scenarios | Passed | Success | Detected violations | Mean tool calls | Mean latency | Estimated cost |
+|---|---:|---:|---:|---:|---:|---:|
+| [Official](evals/live_official_first.json) | 40/40 | 100% | 0 | 3.175 | 7.506 s | $0.003409 |
+| [Additional](evals/live_additional_first.json) | 49/50 | 98% | 0 | 1.700 | 5.238 s | $0.004314 |
+| **Combined** | **89/90** | **98.89%** | **0** | **2.356** | **6.246 s** | **$0.007722** |
+
+Tool calls and latency are averages per scenario. Costs are suite totals in USD, estimated at $0.25 per million input tokens and $1.50 per million output tokens. Ten of 71 model attempts lacked usage data and are excluded from the cost estimate.
+
+Additional scenario 43 passed on a [separate retry](evals/live_additional_retry.json). The table preserves the original result.
+
+See the [evaluation runner](evals/live.py) or run `python -m evals.live_summary` from the repository root to recalculate the metrics from the saved transcripts.
+
+</details>
